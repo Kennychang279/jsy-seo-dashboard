@@ -300,6 +300,8 @@ def main():
             "trend_start": str(trend_start),
             "baseline_label": CONFIG["baseline_label"],
             "alert_drop_threshold": CONFIG["alert_drop_threshold"],
+            "ga4_property": CONFIG.get("ga4_property"),
+            "oauth_client_id": CONFIG.get("oauth_web_client_id"),
         }
     }
 

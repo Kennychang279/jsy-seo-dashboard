@@ -63,6 +63,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
 .ix{display:inline-block;width:18px;text-align:center}.lgcell{white-space:nowrap}.lgcell small{color:var(--mut)}
 .detail{background:#faf8f4;border-radius:12px;padding:14px;margin-top:10px}
 .g5{grid-template-columns:repeat(5,1fr)}@media(max-width:900px){.g5{grid-template-columns:1fr 1fr}}
+.rangebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:#555}.rangebar input{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:inherit}.btn{border:0;background:var(--g);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit}.btn.ghost{background:#f1ede6;color:#555}.btn:disabled{opacity:.5}
 #err{display:none;background:var(--redl);color:var(--red);padding:14px;border-radius:10px;margin:14px 0}
 </style>
 </head>
@@ -74,6 +75,10 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
     <h1>京盛宇（JSY Tea）SEO・AEO・轉換監測儀表板</h1>
     <div class="sub" id="range"></div>
     <div class="pill" id="sync"></div>
+    <div class="rangebar" id="rangeBar">自訂區間
+      <input type="date" id="rS"> – <input type="date" id="rE">
+      <button id="rApply" class="btn">套用</button><button id="rReset" class="btn ghost" style="display:none">回到近 28 天</button>
+      <span id="rStatus" class="hint" style="margin:0"></span></div>
   </div>
 </header>
 <div id="err"></div>
@@ -114,10 +119,10 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
     <div class="tools"><div class="seg" id="convRange"><button data-d="90" class="on">90 天</button><button data-d="180">180 天</button><button data-d="9999">全部</button></div><div class="seg" id="convMetric"><button data-d="2" class="on">工作階段</button><button data-d="5">購買次數</button><button data-d="6">營收</button></div></div>
     <div style="height:280px;position:relative"><canvas id="convChart"></canvas></div></div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>各通路轉換表現</h3><div class="hint">近 28 天，與前 28 天比較；轉換率 = 購買次數 ÷ 工作階段</div><div class="scroll"><table id="tChan"></table></div></div>
+    <div class="card"><h3>各通路轉換表現</h3><div class="hint"><span class="cl">近 28 天</span>，與<span class="pl">前 28 天</span>比較；轉換率 = 購買次數 ÷ 工作階段</div><div class="scroll"><table id="tChan"></table></div></div>
     <div class="card"><h3>🤖 AI 來源明細（AEO）</h3><div class="hint">依來源網域辨識 ChatGPT、Perplexity、Gemini、Copilot、Claude 等</div><div class="scroll"><table id="tAI"></table></div></div>
   </div>
-  <div class="card" style="margin-top:14px"><h3>帶來流量與訂單的著陸頁</h3><div class="hint">近 28 天，依工作階段排序</div>
+  <div class="card" style="margin-top:14px"><h3>帶來流量與訂單的著陸頁</h3><div class="hint"><span class="cl">近 28 天</span>，依工作階段排序</div>
     <div class="tools"><div class="seg" id="lpSeg"><button data-d="landing_organic" class="on">自然搜尋</button><button data-d="landing_ai">AI 來源</button></div></div>
     <div class="scroll"><table id="tLP"></table></div></div>
   <div class="grid g3" style="margin-top:14px">
@@ -148,7 +153,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <div class="grid g4" id="blogKpis"></div>
   <div class="card" style="margin-top:14px">
     <h3>各篇文章 × 四語系表現</h3>
-    <div class="hint">近 28 天點擊／曝光／平均排名；收錄狀態來自 Google 網址檢查（每天輪流檢查約 200 個網址，3 天全部更新一次）。✅ 已收錄　⚠️ 已檢索未收錄／已發現未收錄　❌ 其他問題　· 尚未檢查。點一列看細節。</div>
+    <div class="hint"><span class="cl">近 28 天</span>點擊／曝光／平均排名；收錄狀態來自 Google 網址檢查（每天輪流檢查約 200 個網址，3 天全部更新一次）。✅ 已收錄　⚠️ 已檢索未收錄／已發現未收錄　❌ 其他問題　· 尚未檢查。點一列看細節。</div>
     <div class="tools">
       <input class="search" id="bSearch" placeholder="搜尋文章標題或網址…">
       <div class="seg" id="bMetric"><button data-d="1" class="on">點擊</button><button data-d="2">曝光</button><button data-d="3">排名</button></div>
@@ -220,12 +225,91 @@ async function load(){
     D=window.__SEO_DATA__||await (await fetch('data/seo_data.json?v='+Date.now())).json();
   }catch(e){$('#err').style.display='block';$('#err').textContent='讀取資料失敗：'+e.message+'（請到 GitHub Actions 確認每日排程是否成功）';return}
   const m=D.meta;
-  $('#range').innerHTML=`資料區間：${m.cur[0]} – ${m.cur[1]}（近 28 天，對比前 28 天）｜更新時間：<b>${m.generated_at.replace('T',' ')}</b>`;
+  setRangeText();initRangeBar();
   $('#sync').textContent=`GSC 數據已同步（${m.site}）`;
   try{SH=window.__SHOP_DATA__||await (await fetch('data/shopline_utm.json?v='+Date.now())).json()}catch(e){SH=null}
   try{IX=window.__IX_DATA__||await (await fetch('data/index_status.json?v='+Date.now())).json()}catch(e){IX={titles:{},urls:{}}}
   renderOverview();renderConv();renderUtm();renderBlog();renderKw();renderChanges();renderAlerts();
 }
+
+/* ---------- Custom date range (live Google queries) ---------- */
+let RANGE=null, DEF=null, TOKEN=null, TOKCLIENT=null;
+const CL=()=>RANGE?'所選區間':'近 28 天', PL=()=>RANGE?'前一段同長度期間':'前 28 天';
+const SCOPES='https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/analytics.readonly';
+function setRangeText(){const m=D.meta;
+  $('#range').innerHTML=RANGE?`資料區間：<b>${RANGE.s} – ${RANGE.e}</b>（自訂，對比 ${RANGE.ps} – ${RANGE.pe}）｜即時向 Google 查詢`
+    :`資料區間：${m.cur[0]} – ${m.cur[1]}（近 28 天，對比前 28 天）｜更新時間：<b>${m.generated_at.replace('T',' ')}</b>`;
+  document.querySelectorAll('.cl').forEach(e=>e.textContent=CL());document.querySelectorAll('.pl').forEach(e=>e.textContent=PL());}
+function initRangeBar(){const m=D.meta;const y=new Date(Date.now()+8*3600e3-864e5).toISOString().slice(0,10);
+  $('#rS').value=m.cur[0];$('#rE').value=m.cur[1];['#rS','#rE'].forEach(k=>{$(k).max=y;$(k).min='2025-01-01'});
+  $('#rApply').onclick=applyRange;$('#rReset').onclick=resetRange;
+  if(!m.oauth_client_id){$('#rApply').disabled=true;$('#rStatus').textContent='（尚未設定登入用戶端）'}}
+function loadGIS(){return new Promise((ok,no)=>{if(window.google?.accounts?.oauth2)return ok();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=()=>ok();sc.onerror=()=>no(new Error('無法載入 Google 登入'));document.head.appendChild(sc)})}
+function getToken(){
+  try{const t=JSON.parse(localStorage.getItem('jsyTok')||'null');if(t&&t.exp>Date.now()+60e3){TOKEN=t.v;return Promise.resolve(TOKEN)}}catch(e){}
+  return loadGIS().then(()=>new Promise((ok,no)=>{
+    TOKCLIENT=TOKCLIENT||google.accounts.oauth2.initTokenClient({client_id:D.meta.oauth_client_id,scope:SCOPES,callback:()=>{}});
+    TOKCLIENT.callback=r=>{if(r.error)return no(new Error(r.error_description||r.error));TOKEN=r.access_token;try{localStorage.setItem('jsyTok',JSON.stringify({v:TOKEN,exp:Date.now()+(+r.expires_in||3600)*1000}))}catch(e){}ok(TOKEN)};
+    TOKCLIENT.error_callback=e=>no(new Error(e.type==='popup_closed'?'登入視窗被關閉':'登入失敗：'+(e.message||e.type)));
+    TOKCLIENT.requestAccessToken({prompt:''});}));}
+async function api(url,body){const r=await fetch(url,{method:'POST',headers:{Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===401){try{localStorage.removeItem('jsyTok')}catch(e){}throw new Error('登入已過期，請再按一次套用')}
+  if(!r.ok)throw new Error((await r.text()).slice(0,200));return r.json()}
+async function gsc(s,e,dims,max=25000){const url=`https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(D.meta.site)}/searchAnalytics/query`;let out=[],start=0;
+  while(true){const j=await api(url,{startDate:s,endDate:e,dimensions:dims,rowLimit:25000,startRow:start,dataState:'all'});const b=j.rows||[];out=out.concat(b);if(b.length<25000||out.length>=max)return out;start+=25000}}
+async function ga(body){const j=await api(`https://analyticsdata.googleapis.com/v1beta/properties/${D.meta.ga4_property}:runReport`,body);
+  return (j.rows||[]).map(r=>[...r.dimensionValues.map(d=>d.value),...r.metricValues.map(m=>+m.value)])}
+const PATH=u=>{try{return new URL(u).pathname||'/'}catch(e){return u}};
+const LANGOF=u=>{const p=PATH(u);for(const c of ['en','ja','ko','zh-hant'])if(p.startsWith('/'+c+'/')||p==='/'+c)return c;return 'zh'};
+const STRIP=p=>{for(const c of ['en','ja','ko','zh-hant']){if(p.startsWith('/'+c+'/'))return p.slice(c.length+1);if(p==='/'+c)return '/'}return p};
+const PTYPE=u=>{const p=STRIP(PATH(u));if(p===''||p==='/')return 'home';if(p.startsWith('/blog/posts/'))return 'blog';if(p.startsWith('/blog'))return 'blog_index';if(p.startsWith('/products/'))return 'product';if(p.startsWith('/categories/'))return 'category';if(p.startsWith('/pages/'))return 'page';return 'other'};
+const SLUG=u=>{const p=STRIP(PATH(u));return p.startsWith('/blog/posts/')?p.slice(12).replace(/\/+$/,''):null};
+const R2=x=>Math.round(x*100)/100;
+async function buildLive(s,e){
+  const n=Math.round((new Date(e)-new Date(s))/864e5)+1,pe=addDays(s,-1),ps=addDays(pe,-(n-1));
+  const X=JSON.parse(JSON.stringify(DEF));X.meta.cur=[s,e];X.meta.prev=[ps,pe];
+  const st=t=>$('#rStatus').textContent=t;
+  st('查詢 Search Console…');
+  const [cp,pp,qp,dev,ctry]=await Promise.all([gsc(s,e,['page']),gsc(ps,pe,['page']),gsc(s,e,['query','page'],75000),gsc(s,e,['device']),gsc(s,e,['country'])]);
+  const prevMap=Object.fromEntries(pp.map(r=>[r.keys[0],r]));
+  const lang={},blang={},pages=[];const L=lg=>lang[lg]=lang[lg]||{clicks:0,imp:0,pages:0,prev_clicks:0,prev_imp:0,types:{}};
+  cp.forEach(r=>{const p=r.keys[0],lg=LANGOF(p),o=L(lg);o.clicks+=r.clicks;o.imp+=r.impressions;o.pages++;const t=o.types[PTYPE(p)]=o.types[PTYPE(p)]||[0,0,0];t[0]+=r.clicks;t[1]+=r.impressions;t[2]++;
+    if(p.includes('/blog/')){const b=blang[lg]=blang[lg]||{clicks:0,imp:0,pages:0};b.clicks+=r.clicks;b.imp+=r.impressions;b.pages++}
+    const v=prevMap[p];pages.push([PATH(p),lg,r.clicks,r.impressions,R2(r.position),v?v.clicks:null,v?R2(v.position):null])});
+  pp.forEach(r=>{const o=L(LANGOF(r.keys[0]));o.prev_clicks+=r.clicks;o.prev_imp+=r.impressions});
+  pages.sort((a,b)=>b[3]-a[3]);X.pages=pages.slice(0,1500);X.lang=lang;X.blog_lang=blang;
+  const agg={};qp.forEach(r=>{const[q,p]=r.keys,k=LANGOF(p)+'\u0001'+q,a=agg[k]=agg[k]||[0,0,0];a[0]+=r.clicks;a[1]+=r.impressions;a[2]+=r.position*r.impressions});
+  const ql={};Object.entries(agg).forEach(([k,a])=>{const[lg,q]=k.split('\u0001');(ql[lg]=ql[lg]||[]).push([q,a[0],a[1],a[1]?R2(a[2]/a[1]):null])});
+  X.queries=Object.fromEntries(Object.entries(ql).map(([lg,v])=>[lg,v.sort((a,b)=>b[1]-a[1]||b[2]-a[2]).slice(0,400)]));
+  const blog={};Object.entries(DEF.blog||{}).forEach(([sl,b])=>blog[sl]={langs:{},queries:{},in_sitemap:b.in_sitemap});
+  cp.forEach(r=>{const sl=SLUG(r.keys[0]);if(!sl)return;const b=blog[sl]=blog[sl]||{langs:{},queries:{},in_sitemap:false};const v=prevMap[r.keys[0]];b.langs[LANGOF(r.keys[0])]=[r.clicks,r.impressions,R2(r.position),v?v.clicks:0,v?R2(v.position):null]});
+  pp.forEach(r=>{const sl=SLUG(r.keys[0]),lg=LANGOF(r.keys[0]);if(sl&&blog[sl]&&!blog[sl].langs[lg])blog[sl].langs[lg]=[0,0,null,r.clicks,R2(r.position)]});
+  const bq={};qp.forEach(r=>{const sl=SLUG(r.keys[1]);if(!sl)return;const k=sl+'\u0001'+LANGOF(r.keys[1]);(bq[k]=bq[k]||[]).push([r.keys[0],r.clicks,r.impressions,R2(r.position)])});
+  Object.entries(bq).forEach(([k,v])=>{const[sl,lg]=k.split('\u0001');if(blog[sl])blog[sl].queries[lg]=v.sort((a,b)=>b[1]-a[1]||b[2]-a[2]).slice(0,6)});
+  X.blog=blog;X.gsc_device=dev.map(r=>[r.keys[0],r.clicks,r.impressions,R2(r.position)]);
+  X.gsc_country=ctry.map(r=>[r.keys[0],r.clicks,r.impressions,R2(r.position)]).sort((a,b)=>b[2]-a[2]).slice(0,20);
+  if(DEF.ga4&&D.meta.ga4_property){st('查詢 GA4…');
+    const M=['sessions','totalUsers','engagedSessions','transactions','purchaseRevenue'].map(n=>({name:n}));
+    const rng=[{startDate:s,endDate:e,name:'cur'},{startDate:ps,endDate:pe,name:'prev'}];
+    const AI={filter:{fieldName:'sessionSource',stringFilter:{matchType:'PARTIAL_REGEXP',value:'chatgpt|openai|perplexity|gemini\\.google|bard\\.google|copilot|claude\\.ai|anthropic|you\\.com|poe\\.com|deepseek|grok|x\\.ai|meta\\.ai|doubao|kimi|moonshot|mistral|phind|felo|genspark',caseSensitive:false}}};
+    const ORG={filter:{fieldName:'sessionDefaultChannelGroup',stringFilter:{matchType:'EXACT',value:'Organic Search'}}};
+    const LP=f=>ga({dateRanges:[rng[0]],dimensions:[{name:'landingPagePlusQueryString'}],metrics:M,dimensionFilter:f,limit:150,orderBys:[{metric:{metricName:'sessions'},desc:true}]});
+    const [ch,ai,lo,la,dv,utm]=await Promise.all([ga({dateRanges:rng,dimensions:[{name:'sessionDefaultChannelGroup'}],metrics:M,limit:100}),
+      ga({dateRanges:rng,dimensions:[{name:'sessionSource'}],metrics:M,dimensionFilter:AI,limit:100}),LP(ORG),LP(AI),
+      ga({dateRanges:[rng[0]],dimensions:[{name:'deviceCategory'},{name:'sessionDefaultChannelGroup'}],metrics:M,limit:200}),
+      ga({dateRanges:[{startDate:s,endDate:e}],dimensions:['date','sessionSource','sessionMedium','sessionCampaignName','sessionDefaultChannelGroup'].map(n=>({name:n})),metrics:['sessions','transactions','purchaseRevenue'].map(n=>({name:n})),limit:250000})]);
+    Object.assign(X.ga4,{channels:ch,ai_sources:ai,landing_organic:lo,landing_ai:la,device_channel:dv});
+    X.ga4_utm={start:s,end:e,rows:utm.map(r=>[`${r[0].slice(0,4)}-${r[0].slice(4,6)}-${r[0].slice(6)}`,r[1],r[2],r[3],r[4],r[5],r[6],Math.round(r[7])])};}
+  return {X,ps,pe};}
+function rerender(){setRangeText();renderOverview();renderConv();renderUtm();renderBlog();Object.values(Chart.instances).forEach(c=>c.resize())}
+async function applyRange(){const s=$('#rS').value,e=$('#rE').value;
+  if(!s||!e||s>e){$('#rStatus').textContent='請選擇正確的起訖日期';return}
+  $('#rApply').disabled=true;
+  try{$('#rStatus').textContent='登入 Google…';await getToken();
+    DEF=DEF||D;const {X,ps,pe}=await buildLive(s,e);D=X;RANGE={s,e,ps,pe};rerender();
+    $('#rStatus').textContent='已套用。關鍵字、改版追蹤、警示分頁仍是每天自動更新的資料。';$('#rReset').style.display='';
+  }catch(err){$('#rStatus').textContent='查詢失敗：'+err.message}finally{$('#rApply').disabled=false}}
+function resetRange(){if(!DEF)return;D=DEF;RANGE=null;$('#rS').value=D.meta.cur[0];$('#rE').value=D.meta.cur[1];$('#rReset').style.display='none';$('#rStatus').textContent='';rerender()}
 
 /* ---------- Tab 1 ---------- */
 function renderOverview(){
@@ -234,7 +318,7 @@ function renderOverview(){
   const total=Object.values(L).reduce((s,v)=>s+v.clicks,0);
   const prevTotal=Object.values(L).reduce((s,v)=>s+(v.prev_clicks||0),0);
   const dup=L['zh-hant']?.clicks||0;
-  $('#insight').innerHTML=`近 28 天全站共 <b>${fmt(total)}</b> 次點擊（前 28 天 ${fmt(prevTotal)}，${total>=prevTotal?'成長':'減少'} ${prevTotal?Math.abs((total-prevTotal)/prevTotal*100).toFixed(1):'—'}%）。EN / JA / KO 三語系合計 <b>${fmt(foreign)}</b> 次點擊，佔 <b>${total?(foreign/total*100).toFixed(1):0}%</b>。`+(dup?` /zh-hant/ 重複路徑仍有 <b>${fmt(dup)}</b> 次點擊，建議持續觀察 canonical 是否收斂。`:'');
+  $('#insight').innerHTML=`${CL()}全站共 <b>${fmt(total)}</b> 次點擊（${PL()} ${fmt(prevTotal)}，${total>=prevTotal?'成長':'減少'} ${prevTotal?Math.abs((total-prevTotal)/prevTotal*100).toFixed(1):'—'}%）。EN / JA / KO 三語系合計 <b>${fmt(foreign)}</b> 次點擊，佔 <b>${total?(foreign/total*100).toFixed(1):0}%</b>。`+(dup?` /zh-hant/ 重複路徑仍有 <b>${fmt(dup)}</b> 次點擊，建議持續觀察 canonical 是否收斂。`:'');
   const TYPES=[['blog','部落格'],['product','商品'],['category','分類'],['page','頁面'],['home','首頁']];
   const SM=D.sitemap||{};
   const card=(lg,title,path)=>{const o=L[lg]||{clicks:0,imp:0,pages:0,types:{}};const d=o.prev_clicks?((o.clicks-o.prev_clicks)/o.prev_clicks*100):null;const sm=SM[lg]?.total;
@@ -243,7 +327,7 @@ function renderOverview(){
     <div class="row"><div>曝光<b>${fmt(o.imp)}</b></div><div>CTR<b>${pct(o.clicks,o.imp)}</b></div><div>有曝光頁<b>${fmt(o.pages)}${sm?' / '+fmt(sm):''}</b></div></div>
     <div class="types">${TYPES.map(([k,n])=>{const t=(o.types||{})[k];return t?`<span>${n} <b>${fmt(t[0])}</b></span>`:''}).join('')}</div></div>`};
   $('#kpis').innerHTML=card('zh','🇹🇼 繁中主站','/')+card('en','🇬🇧 英文','/en/')+card('ja','🇯🇵 日文','/ja/')+card('ko','🇰🇷 韓文','/ko/');
-  $('#kpis').insertAdjacentHTML('afterend',`<div class="hint" style="margin:6px 2px 0">「有曝光頁 / Sitemap」= 近 28 天在 Google 有曝光的網址數 / 該語系 Sitemap 網址總數；下方小標為各頁面類型的點擊數。</div>`);
+  document.getElementById('kpiHint')?.remove();$('#kpis').insertAdjacentHTML('afterend',`<div class="hint" id="kpiHint" style="margin:6px 2px 0">「有曝光頁 / Sitemap」= 所選期間在 Google 有曝光的網址數 / 該語系 Sitemap 網址總數；下方小標為各頁面類型的點擊數。</div>`);
   // donut
   const keys=Object.keys(L).sort((a,b)=>L[b].clicks-L[a].clicks);
   $('#donutHint').textContent=`全站 ${fmt(total)} 次點擊，依網址語系分組`;
@@ -280,11 +364,14 @@ const srcKey=s=>{s=(s||'').trim().toLowerCase();return SRC_ALIAS[s]||s};
 function renderUtm(){
   const G=D.ga4_utm, S=SH;
   if(!S&&!G){$('#utmInsight').innerHTML='UTM 資料尚未產生（需要 GA4 授權與 Shopline 訂單資料）。';return}
-  const last=[G?.end,S?.last_date].filter(Boolean).sort()[0];
+  const lastD=[G?.end,S?.last_date].filter(Boolean).sort()[0];
   const first=[G?.start,S?.first_date].filter(Boolean).sort().reverse()[0];
+  const shNote=RANGE&&S&&RANGE.s<S.first_date?`（Shopline 訂單資料從 ${S.first_date} 開始，之前的日期只有 GA4）`:'';
   let days=28, roll=1;
+  $('#utmRange').style.display=RANGE?'none':'';
   const draw=()=>{
-    const from=days>=9999?first:[addDays(last,-(days-1)),first].sort().reverse()[0];
+    const last=RANGE?RANGE.e:lastD;
+    const from=RANGE?RANGE.s:days>=9999?first:[addDays(last,-(days-1)),first].sort().reverse()[0];
     const inR=d=>d>=from&&d<=last;
     const key=(src,med,camp)=>{const k=[srcKey(src)||'（無 UTM）'];if(roll>=2)k.push((med||'').trim().toLowerCase()||'—');if(roll>=3)k.push((camp||'').trim()||'—');return k.join('\u0001')};
     const NOUTM=()=>'（無 UTM：直接／自然搜尋／推薦）'+(roll>=2?'\u0001—':'')+(roll>=3?'\u0001—':'');
@@ -301,7 +388,7 @@ function renderUtm(){
       const sk=srcKey(src)||'（無 UTM）';daily[d]=daily[d]||{};daily[d][sk]=(daily[d][sk]||0)+o});
     // insight + kpis
     const top=[...M.values()].sort((a,b)=>b.so-a.so).filter(x=>!x.k.startsWith('（'))[0];
-    $('#utmInsight').innerHTML=`${from} – ${last}：Shopline 實際成立 <b>${fmt(sO)}</b> 筆訂單、營收 <b>${NT(sR)}</b>；同期 GA4 記到 <b>${fmt(gT)}</b> 筆購買（約為實際的 <b>${sO?Math.round(gT/sO*100):'—'}%</b>）。帶 UTM 的訂單佔 <b>${sO?Math.round(sU/sO*100):0}%</b>`+(top?`，最大來源是 <b>${esc(top.k.split('\u0001')[0])}</b>（${fmt(top.so)} 筆）`:'')+`。`+(sO&&gT/sO<0.9?'GA4 少記的部分多半來自擋 Cookie、LINE 內建瀏覽器跳轉與付款頁跨網域。':'')+`訂單數與營收請以 Shopline 為準，GA4 用來看「哪個來源帶來多少流量、轉換率如何」。`;
+    $('#utmInsight').innerHTML=`${from} – ${last}：Shopline 實際成立 <b>${fmt(sO)}</b> 筆訂單、營收 <b>${NT(sR)}</b>；同期 GA4 記到 <b>${fmt(gT)}</b> 筆購買（約為實際的 <b>${sO?Math.round(gT/sO*100):'—'}%</b>）。帶 UTM 的訂單佔 <b>${sO?Math.round(sU/sO*100):0}%</b>`+(top?`，最大來源是 <b>${esc(top.k.split('\u0001')[0])}</b>（${fmt(top.so)} 筆）`:'')+`。`+(sO&&gT/sO<0.9?'GA4 少記的部分多半來自擋 Cookie、LINE 內建瀏覽器跳轉與付款頁跨網域。':'')+`訂單數與營收請以 Shopline 為準，GA4 用來看「哪個來源帶來多少流量、轉換率如何」。`+shNote;
     const kpi=(t,v,sub)=>`<div class="card kpi"><div class="top"><span>${t}</span></div><div class="big">${v}</div><div class="hint" style="margin:0">${sub}</div></div>`;
     $('#utmKpis').innerHTML=kpi('Shopline 實際訂單',fmt(sO),`營收 ${NT(sR)}｜客單價 ${sO?NT(sR/sO):'—'}`)+kpi('GA4 記到的購買',fmt(gT),`GA4 營收 ${NT(gR)}｜工作階段 ${fmt(gS)}`)+kpi('帶 UTM 的訂單',sO?Math.round(sU/sO*100)+'%':'—',`${fmt(sU)} / ${fmt(sO)} 筆`)+kpi('取消訂單',fmt(sC),`佔全部 ${sO+sC?(sC/(sO+sC)*100).toFixed(1):0}%`);
     // chart
@@ -357,7 +444,7 @@ function renderConv(){
     <div class="row"><div>購買<b>${fmt(o.t)}</b></div><div>轉換率<b>${CVR(o.t,o.s)}</b></div><div>營收<b>${NT(o.r)}</b></div></div>
     <div class="types"><span>前期轉換率 <b>${CVR(p.t,p.s)}</b></span><span>前期營收 <b>${NT(p.r)}</b></span></div></div>`;
   $('#convKpis').innerHTML=card('🔍 自然搜尋（SEO）',org,orgP,'Organic Search')+card('🤖 AI 來源（AEO）',ai,aiP,'ChatGPT・Perplexity…')+card('🌐 全站',tot,totP,'所有通路');
-  $('#convInsight').innerHTML=`近 28 天自然搜尋帶來 <b>${fmt(org.s)}</b> 個工作階段、<b>${fmt(org.t)}</b> 筆訂單（佔全站訂單 ${tot.t?(org.t/tot.t*100).toFixed(1):0}%），轉換率 <b>${CVR(org.t,org.s)}</b>；全站轉換率 ${CVR(tot.t,tot.s)}。AI 來源 <b>${fmt(ai.s)}</b> 個工作階段、${fmt(ai.t)} 筆訂單。`;
+  $('#convInsight').innerHTML=`${CL()}自然搜尋帶來 <b>${fmt(org.s)}</b> 個工作階段、<b>${fmt(org.t)}</b> 筆訂單（佔全站訂單 ${tot.t?(org.t/tot.t*100).toFixed(1):0}%），轉換率 <b>${CVR(org.t,org.s)}</b>；全站轉換率 ${CVR(tot.t,tot.s)}。AI 來源 <b>${fmt(ai.s)}</b> 個工作階段、${fmt(ai.t)} 筆訂單。`;
   // channel table
   const names=[...new Set(ch.map(r=>r[0]))];const CR=names.map(n=>{const c=sumRows(ch,r=>cur(r)&&r[0]===n),p=sumRows(ch,r=>prv(r)&&r[0]===n);return {n,c,p}});
   sortable($('#tChan'),CR,[{h:'通路',v:r=>r.n},{h:'工作階段',n:1,def:1,v:r=>r.c.s},{h:'vs 前期',n:1,v:r=>r.p.s?(r.c.s-r.p.s)/r.p.s:null},{h:'購買',n:1,v:r=>r.c.t},{h:'轉換率',n:1,v:r=>r.c.s?r.c.t/r.c.s:0},{h:'營收',n:1,v:r=>r.c.r}],
@@ -365,7 +452,7 @@ function renderConv(){
   const an=[...new Set(G.ai_sources.map(r=>r[0]))];const AR=an.map(n=>({n,c:sumRows(G.ai_sources,r=>cur(r)&&r[0]===n),p:sumRows(G.ai_sources,r=>prv(r)&&r[0]===n)}));
   if(AR.length)sortable($('#tAI'),AR,[{h:'來源',v:r=>r.n},{h:'工作階段',n:1,def:1,v:r=>r.c.s},{h:'前期',n:1,v:r=>r.p.s},{h:'購買',n:1,v:r=>r.c.t},{h:'轉換率',n:1,v:r=>r.c.s?r.c.t/r.c.s:0},{h:'營收',n:1,v:r=>r.c.r}],
     r=>`<tr><td class="mono">${esc(r.n)}</td><td class="n"><b>${fmt(r.c.s)}</b></td><td class="n">${fmt(r.p.s)}</td><td class="n">${fmt(r.c.t)}</td><td class="n">${CVR(r.c.t,r.c.s)}</td><td class="n">${NT(r.c.r)}</td></tr>`);
-  else $('#tAI').innerHTML='<tr><td class="empty">近 56 天沒有 AI 來源流量</td></tr>';
+  else $('#tAI').innerHTML='<tr><td class="empty">這段期間沒有 AI 來源流量</td></tr>';
   // landing pages
   let lp='landing_organic';const drawLP=()=>{const R=(G[lp]||[]).map(r=>({p:r[0],s:r[1],t:r[4],r:r[5]}));
     sortable($('#tLP'),R,[{h:'著陸頁',v:r=>r.p},{h:'工作階段',n:1,def:1,v:r=>r.s},{h:'購買',n:1,v:r=>r.t},{h:'轉換率',n:1,v:r=>r.s?r.t/r.s:0},{h:'營收',n:1,v:r=>r.r}],
@@ -398,7 +485,7 @@ function renderBlog(){
     <div class="big">${fmt(p.c)}<small>點擊</small> ${p.pc?deltaTag((p.c-p.pc)/p.pc*100):''}</div>
     <div class="row"><div>曝光<b>${fmt(p.i)}</b></div><div>有曝光文章<b>${p.withImp} / ${n}</b></div><div>已收錄<b>${p.checked?p.indexed+' / '+p.checked:'檢查中'}</b></div></div></div>`).join('');
   const notIdx=per.reduce((s,p)=>s+(p.checked-p.indexed),0);const canonN=rows.filter(r=>r.canon).length;
-  $('#blogInsight').innerHTML=`共 <b>${n}</b> 篇文章（Sitemap），每篇有中／英／日／韓四個版本。近 28 天部落格點擊：${per.map(p=>BLN[p.lg]+' <b>'+fmt(p.c)+'</b>').join('、')}。`+(notIdx?` 已檢查的網址中有 <b>${notIdx}</b> 個未被 Google 收錄。`:'')+(canonN?` 有 <b>${canonN}</b> 篇文章的某語系版本，Google 選的 canonical 和網站設定不同。`:'')+(IX.updated?`（收錄資料更新：${IX.updated}）`:'');
+  $('#blogInsight').innerHTML=`共 <b>${n}</b> 篇文章（Sitemap），每篇有中／英／日／韓四個版本。${CL()}部落格點擊：${per.map(p=>BLN[p.lg]+' <b>'+fmt(p.c)+'</b>').join('、')}。`+(notIdx?` 已檢查的網址中有 <b>${notIdx}</b> 個未被 Google 收錄。`:'')+(canonN?` 有 <b>${canonN}</b> 篇文章的某語系版本，Google 選的 canonical 和網站設定不同。`:'')+(IX.updated?`（收錄資料更新：${IX.updated}）`:'');
   let metric=1,filter='all',sel=null;
   const draw=()=>{const s=$('#bSearch').value.trim().toLowerCase();
     const R=rows.filter(r=>(!s||r.t.toLowerCase().includes(s)||r.sl.includes(s))&&(filter==='all'||filter==='noindex'&&r.noIdx||filter==='zero'&&r.zero||filter==='canon'&&r.canon));
@@ -410,7 +497,7 @@ function renderBlog(){
     $('#bDetail').innerHTML=`<div class="detail"><h3 style="margin:0 0 8px">${esc(r.t)}</h3><div class="grid g4">${BL.map(lg=>{const v=r.L[lg];const x=ixOf(r.sl,lg);const pre=lg==='zh'?'':'/'+lg;const q=r.b.queries?.[lg]||[];
       return `<div class="card" style="padding:12px"><div class="top" style="display:flex;justify-content:space-between"><b>${LANG[lg]}</b><a class="mono" href="https://www.jsy-tea.com${pre}/blog/posts/${esc(r.sl)}" target="_blank">開啟 ↗</a></div>
       <div class="chg" style="grid-template-columns:repeat(3,1fr)"><div><small>點擊</small><b>${fmt(v[0])}</b></div><div><small>曝光</small><b>${fmt(v[1])}</b></div><div><small>排名</small><b>${f1(v[2])}</b></div></div>
-      <div style="font-size:12px;line-height:1.7">前 28 天點擊 ${fmt(v[3])}，排名 ${f1(v[4])}<br>收錄：${x?ixIcon(x)+' '+esc(x.coverage||x.verdict||'—'):'尚未檢查'}<br>最後檢索：${x?.last_crawl||'—'}${x?`｜檢查日 ${x.checked}`:''}${canonBad(r.sl,lg)?`<br><span class="tag t-red">canonical 不一致</span> Google 選：<span class="mono">${esc(x.google_canonical.replace('https://www.jsy-tea.com',''))}</span>`:''}</div>
+      <div style="font-size:12px;line-height:1.7">${PL()}點擊 ${fmt(v[3])}，排名 ${f1(v[4])}<br>收錄：${x?ixIcon(x)+' '+esc(x.coverage||x.verdict||'—'):'尚未檢查'}<br>最後檢索：${x?.last_crawl||'—'}${x?`｜檢查日 ${x.checked}`:''}${canonBad(r.sl,lg)?`<br><span class="tag t-red">canonical 不一致</span> Google 選：<span class="mono">${esc(x.google_canonical.replace('https://www.jsy-tea.com',''))}</span>`:''}</div>
       ${q.length?`<table style="margin-top:6px"><tr><th>搜尋詞</th><th class="n">曝光</th><th class="n">排名</th></tr>${q.map(z=>`<tr><td>${esc(z[0])}</td><td class="n">${fmt(z[2])}</td><td class="n">${f1(z[3])}</td></tr>`).join('')}</table>`:'<div class="empty" style="padding:10px">近 28 天無搜尋詞</div>'}</div>`}).join('')}</div></div>`};
   segBind('#bMetric',d=>{metric=+d;draw()});segBind('#bFilter',d=>{filter=d;draw()});$('#bSearch').oninput=draw;
   $('#tBlog').onclick=e=>{const tr=e.target.closest('tr[data-s]');if(!tr)return;sel=tr.dataset.s;$('#tBlog').querySelectorAll('tr').forEach(x=>x.classList.toggle('sel',x.dataset.s===sel));detail();$('#bDetail').scrollIntoView({behavior:'smooth',block:'nearest'})};
