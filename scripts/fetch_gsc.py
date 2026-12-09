@@ -205,6 +205,20 @@ def fetch_ga4(cur_start, end, prev_start, prev_end, trend_start):
     return out
 
 
+def fetch_ga4_utm(today):
+    """Daily GA4 sessions/orders by source / medium / campaign (+ GA4's channel), for the UTM tab."""
+    end = today - timedelta(days=1)
+    start = max(date.fromisoformat(CONFIG.get("utm_start", "2026-11-01")), end - timedelta(days=CONFIG.get("utm_days", 120) - 1))
+    _, _, rows = ga4({"dateRanges": [{"startDate": str(start), "endDate": str(end)}],
+                      "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "sessionMedium"},
+                                     {"name": "sessionCampaignName"}, {"name": "sessionDefaultChannelGroup"}],
+                      "metrics": [{"name": "sessions"}, {"name": "transactions"}, {"name": "purchaseRevenue"}],
+                      "limit": 250000})
+    # date -> YYYY-MM-DD, metrics as ints
+    rows = [[f"{r[0][:4]}-{r[0][4:6]}-{r[0][6:]}", r[1], r[2], r[3], r[4], int(r[5]), int(r[6]), round(r[7])] for r in rows]
+    return {"start": str(start), "end": str(end), "rows": rows}
+
+
 UA = {"User-Agent": "Mozilla/5.0 (JSY SEO dashboard bot)"}
 
 
@@ -457,6 +471,8 @@ def main():
         try:
             out["ga4"] = fetch_ga4(cur_start, end, prev_start, prev_end, trend_start)
             log("ga4 done")
+            out["ga4_utm"] = fetch_ga4_utm(today)
+            log(f"ga4 utm done ({len(out['ga4_utm']['rows'])} rows)")
         except Exception as e:  # noqa: BLE001
             out["ga4_error"] = str(e)[:300]
             log(f"ga4 failed: {e}")

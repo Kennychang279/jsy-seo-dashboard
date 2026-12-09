@@ -80,6 +80,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
 <nav id="nav">
   <button data-t="t1" class="on">🌏 多語系總覽</button>
   <button data-t="tc">💰 流量與轉換</button>
+  <button data-t="tu">🔗 UTM 成效</button>
   <button data-t="tb">📝 部落格</button>
   <button data-t="t2">📈 關鍵字排名追蹤</button>
   <button data-t="t3">🛠 12/8 改版追蹤</button>
@@ -126,6 +127,22 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   </div>
 </section>
 
+<section class="tab" id="tu">
+  <div class="insight" id="utmInsight"></div>
+  <div class="grid g4" id="utmKpis"></div>
+  <div class="card" style="margin-top:14px"><h3>每日實際訂單（Shopline，依來源）</h3><div class="hint">已排除取消訂單；依台北時間歸日</div>
+    <div class="tools"><div class="seg" id="utmRange"><button data-d="7">7 天</button><button data-d="28" class="on">28 天</button><button data-d="90">90 天</button><button data-d="9999">全部</button></div></div>
+    <div style="height:260px;position:relative"><canvas id="utmChart"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><h3>UTM 成效對照：GA4 流量 × Shopline 實際訂單</h3>
+    <div class="hint">GA4 = 工作階段、GA4 記到的購買與轉換率；Shopline = 後台實際成立訂單（不含取消）。來源名稱大小寫會合併（Line = line）。<span class="tag t-amb">媒介不標準</span> 表示 GA4 可能把它歸錯通路，命名方式請參考 UTM 命名規範。</div>
+    <div class="tools"><div class="seg" id="utmRoll"><button data-d="1" class="on">依來源</button><button data-d="2">來源＋媒介</button><button data-d="3">完整（含活動）</button></div><input class="search" id="utmSearch" placeholder="搜尋來源、媒介或活動…"></div>
+    <div class="scroll" style="max-height:560px"><table id="tUtm"></table></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>命名需要整理的地方</h3><div class="hint">同一平台出現多種寫法，或 utm_medium 不是 GA4 認得的值</div><div id="utmIssues"></div></div>
+    <div class="card"><h3>GA4 怎麼歸類這些 UTM</h3><div class="hint">各 GA4 預設通路的工作階段與購買（同區間）</div><div class="scroll" style="max-height:320px"><table id="tUtmChan"></table></div></div>
+  </div>
+</section>
+
 <section class="tab" id="tb">
   <div class="insight" id="blogInsight"></div>
   <div class="grid g4" id="blogKpis"></div>
@@ -164,7 +181,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <div class="card"><h3>🚨 警示</h3><div class="hint" id="alertHint"></div><div id="alerts"></div></div>
 </section>
 
-<footer>資料來源：Google Search Console API（sc-domain:jsy-tea.com）、GA4 Data API（京盛宇品牌官網）。每天台北時間早上 6 點自動更新；GSC 資料約有 2–3 天延遲。</footer>
+<footer>資料來源：Google Search Console API（sc-domain:jsy-tea.com）、GA4 Data API（京盛宇品牌官網）、Shopline 訂單（僅彙總數字，不含個人資料）。每天台北時間早上 6 點自動更新；GSC 資料約有 2–3 天延遲。</footer>
 </div>
 
 <script>
@@ -175,7 +192,7 @@ const pct=(c,i)=>i?(c/i*100).toFixed(2)+'%':'—';
 const LANG={zh:'🇹🇼 繁中主站',en:'🇬🇧 英文',ja:'🇯🇵 日文',ko:'🇰🇷 韓文','zh-hant':'⚠️ 繁中重複路徑'};
 const LCOL={zh:'#3d5a45',en:'#3b6fd8',ja:'#d9822b',ko:'#8a5a2b','zh-hant':'#a8a29e'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D,IX={titles:{},urls:{}},charts={};Chart.defaults.maintainAspectRatio=false;Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
+let D,SH=null,IX={titles:{},urls:{}},charts={};Chart.defaults.maintainAspectRatio=false;Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
 
 function wavg(rows,from,to){ // rows [date,clicks,imp,pos]
   let c=0,i=0,pw=0;for(const r of rows){if(r[0]>=from&&r[0]<=to){c+=r[1];i+=r[2];pw+=r[3]*r[2]}}
@@ -205,8 +222,9 @@ async function load(){
   const m=D.meta;
   $('#range').innerHTML=`資料區間：${m.cur[0]} – ${m.cur[1]}（近 28 天，對比前 28 天）｜更新時間：<b>${m.generated_at.replace('T',' ')}</b>`;
   $('#sync').textContent=`GSC 數據已同步（${m.site}）`;
+  try{SH=window.__SHOP_DATA__||await (await fetch('data/shopline_utm.json?v='+Date.now())).json()}catch(e){SH=null}
   try{IX=window.__IX_DATA__||await (await fetch('data/index_status.json?v='+Date.now())).json()}catch(e){IX={titles:{},urls:{}}}
-  renderOverview();renderConv();renderBlog();renderKw();renderChanges();renderAlerts();
+  renderOverview();renderConv();renderUtm();renderBlog();renderKw();renderChanges();renderAlerts();
 }
 
 /* ---------- Tab 1 ---------- */
@@ -253,6 +271,73 @@ function renderOverview(){
   segBind('#langSeg',k=>{cur=k;draw()});$('#qSearch').oninput=draw;draw();
 }
 function segBind(sel,fn){document.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(sel+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.d)})}
+
+
+/* ---------- UTM tab ---------- */
+const STD_MED=/^(cpc|ppc|paidsearch|paid|cpm|cpv|cpa|display|banner|social|social-network|social-media|sm|social network|email|e-mail|e_mail|e mail|referral|organic|affiliate|sms|push|mobile|notification|video|retargeting|\(none\)|\(not set\)|line)$/i;
+const SRC_ALIAS={fb:'facebook','m.facebook.com':'facebook','l.facebook.com':'facebook','lm.facebook.com':'facebook',ig:'instagram','l.instagram.com':'instagram'};
+const srcKey=s=>{s=(s||'').trim().toLowerCase();return SRC_ALIAS[s]||s};
+function renderUtm(){
+  const G=D.ga4_utm, S=SH;
+  if(!S&&!G){$('#utmInsight').innerHTML='UTM 資料尚未產生（需要 GA4 授權與 Shopline 訂單資料）。';return}
+  const last=[G?.end,S?.last_date].filter(Boolean).sort()[0];
+  const first=[G?.start,S?.first_date].filter(Boolean).sort().reverse()[0];
+  let days=28, roll=1;
+  const draw=()=>{
+    const from=days>=9999?first:[addDays(last,-(days-1)),first].sort().reverse()[0];
+    const inR=d=>d>=from&&d<=last;
+    const key=(src,med,camp)=>{const k=[srcKey(src)||'（無 UTM）'];if(roll>=2)k.push((med||'').trim().toLowerCase()||'—');if(roll>=3)k.push((camp||'').trim()||'—');return k.join('\u0001')};
+    const NOUTM=()=>'（無 UTM：直接／自然搜尋／推薦）'+(roll>=2?'\u0001—':'')+(roll>=3?'\u0001—':'');
+    const M=new Map();const get=k=>{if(!M.has(k))M.set(k,{k,gs:0,gt:0,gr:0,ch:{},so:0,sr:0,sc:0,raw:new Set()});return M.get(k)};
+    let gS=0,gT=0,gR=0;const chan={};
+    (G?.rows||[]).forEach(r=>{if(!inR(r[0]))return;const[d,src,med,camp,ch,se,tr,rev]=r;gS+=se;gT+=tr;gR+=rev;
+      chan[ch]=chan[ch]||[0,0,0];chan[ch][0]+=se;chan[ch][1]+=tr;chan[ch][2]+=rev;
+      const noUtm=/^\((direct|organic|referral)\)$/.test(camp)&&!/chatgpt|perplexity|gemini|copilot|claude/i.test(src);const o=get(noUtm?NOUTM():key(src,med,camp==='(not set)'?'':camp));
+      o.gs+=se;o.gt+=tr;o.gr+=rev;o.ch[ch]=(o.ch[ch]||0)+se;o.raw.add(src+' / '+med)});
+    let sO=0,sR=0,sC=0,sU=0;const daily={};
+    (S?.rows||[]).forEach(r=>{if(!inR(r[0]))return;const[d,src,med,camp,o,rev,c]=r;sO+=o;sR+=rev;sC+=c;if(src)sU+=o;
+      const kk=src?key(src,med,camp):NOUTM();
+      const x=get(kk);x.so+=o;x.sr+=rev;x.sc+=c;x.raw.add((src||'—')+' / '+(med||'—'));
+      const sk=srcKey(src)||'（無 UTM）';daily[d]=daily[d]||{};daily[d][sk]=(daily[d][sk]||0)+o});
+    // insight + kpis
+    const top=[...M.values()].sort((a,b)=>b.so-a.so).filter(x=>!x.k.startsWith('（'))[0];
+    $('#utmInsight').innerHTML=`${from} – ${last}：Shopline 實際成立 <b>${fmt(sO)}</b> 筆訂單、營收 <b>${NT(sR)}</b>；同期 GA4 記到 <b>${fmt(gT)}</b> 筆購買（約為實際的 <b>${sO?Math.round(gT/sO*100):'—'}%</b>）。帶 UTM 的訂單佔 <b>${sO?Math.round(sU/sO*100):0}%</b>`+(top?`，最大來源是 <b>${esc(top.k.split('\u0001')[0])}</b>（${fmt(top.so)} 筆）`:'')+`。`+(sO&&gT/sO<0.9?'GA4 少記的部分多半來自擋 Cookie、LINE 內建瀏覽器跳轉與付款頁跨網域。':'')+`訂單數與營收請以 Shopline 為準，GA4 用來看「哪個來源帶來多少流量、轉換率如何」。`;
+    const kpi=(t,v,sub)=>`<div class="card kpi"><div class="top"><span>${t}</span></div><div class="big">${v}</div><div class="hint" style="margin:0">${sub}</div></div>`;
+    $('#utmKpis').innerHTML=kpi('Shopline 實際訂單',fmt(sO),`營收 ${NT(sR)}｜客單價 ${sO?NT(sR/sO):'—'}`)+kpi('GA4 記到的購買',fmt(gT),`GA4 營收 ${NT(gR)}｜工作階段 ${fmt(gS)}`)+kpi('帶 UTM 的訂單',sO?Math.round(sU/sO*100)+'%':'—',`${fmt(sU)} / ${fmt(sO)} 筆`)+kpi('取消訂單',fmt(sC),`佔全部 ${sO+sC?(sC/(sO+sC)*100).toFixed(1):0}%`);
+    // chart
+    const dates=[];for(let d=from;d<=last;d=addDays(d,1))dates.push(d);
+    const tot={};Object.values(daily).forEach(o=>Object.entries(o).forEach(([k,v])=>tot[k]=(tot[k]||0)+v));
+    const srcs=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]);const main=srcs.slice(0,6);
+    const PAL=['#3d5a45','#06c755','#a8a29e','#3b6fd8','#d9822b','#8a5a2b','#c9b79c'];
+    const sets=main.map((k,i)=>({label:k,data:dates.map(d=>daily[d]?.[k]||0),backgroundColor:k==='（無 UTM）'?'#cfc8bd':PAL[i%PAL.length]}));
+    if(srcs.length>6)sets.push({label:'其他',data:dates.map(d=>srcs.slice(6).reduce((s,k)=>s+(daily[d]?.[k]||0),0)),backgroundColor:'#e7dccb'});
+    charts.utm?.destroy();charts.utm=new Chart($('#utmChart'),{type:'bar',data:{labels:dates,datasets:sets},options:{interaction:{mode:'index',intersect:false},scales:{x:{stacked:true,ticks:{maxTicksLimit:10}},y:{stacked:true,title:{display:true,text:'訂單'}}}}});
+    // table
+    const s=$('#utmSearch').value.trim().toLowerCase();
+    const rows=[...M.values()].filter(x=>!s||x.k.toLowerCase().includes(s)||[...x.raw].join(' ').toLowerCase().includes(s));
+    const chOf=x=>{const e=Object.entries(x.ch).sort((a,b)=>b[1]-a[1])[0];return e?e[0]:''};
+    const medBad=x=>{const p=x.k.split('\u0001');if(p[0].startsWith('（'))return false;if(roll>=2)return !STD_MED.test(p[1]==='—'?'':p[1]);return [...x.raw].some(r=>{const m=r.split(' / ')[1];return m&&m!=='—'&&!STD_MED.test(m)})};
+    const cols=[{h:'來源',v:x=>x.k.split('\u0001')[0]}];
+    if(roll>=2)cols.push({h:'媒介',v:x=>x.k.split('\u0001')[1]});
+    if(roll>=3)cols.push({h:'活動',v:x=>x.k.split('\u0001')[2]});
+    cols.push({h:'GA4 歸類',v:chOf},{h:'GA4 工作階段',n:1,v:x=>x.gs},{h:'GA4 購買',n:1,v:x=>x.gt},{h:'GA4 轉換率',n:1,v:x=>x.gs?x.gt/x.gs:null},{h:'Shopline 訂單',n:1,def:1,v:x=>x.so},{h:'Shopline 營收',n:1,v:x=>x.sr},{h:'客單價',n:1,v:x=>x.so?x.sr/x.so:null},{h:'取消',n:1,v:x=>x.sc},{h:'GA4 捕捉率',n:1,v:x=>x.so?x.gt/x.so:null});
+    sortable($('#tUtm'),rows,cols,x=>{const p=x.k.split('\u0001');const ch=chOf(x);const bad=medBad(x);
+      return `<tr title="${esc([...x.raw].join('、'))}"><td><b>${esc(p[0])}</b>${bad?' <span class="tag t-amb">媒介不標準</span>':''}</td>${roll>=2?`<td class="mono">${esc(p[1])}</td>`:''}${roll>=3?`<td class="mono">${esc(p[2])}</td>`:''}<td>${ch?`<span class="tag ${ch==='Unassigned'?'t-red':'t-zh'}">${esc(CHN[ch]||ch)}</span>`:'<span class="tag t-zh">GA4 無紀錄</span>'}</td><td class="n">${fmt(x.gs)}</td><td class="n">${fmt(x.gt)}</td><td class="n">${CVR(x.gt,x.gs)}</td><td class="n"><b>${fmt(x.so)}</b></td><td class="n">${NT(x.sr)}</td><td class="n">${x.so?NT(x.sr/x.so):'—'}</td><td class="n">${x.sc||''}</td><td class="n">${x.so?Math.round(x.gt/x.so*100)+'%':'—'}</td></tr>`});
+    // channel table
+    sortable($('#tUtmChan'),Object.entries(chan),[{h:'GA4 通路',v:r=>r[0]},{h:'工作階段',n:1,def:1,v:r=>r[1][0]},{h:'購買',n:1,v:r=>r[1][1]},{h:'轉換率',n:1,v:r=>r[1][0]?r[1][1]/r[1][0]:0},{h:'營收',n:1,v:r=>r[1][2]}],
+      r=>`<tr><td>${esc(CHN[r[0]]||r[0])}</td><td class="n">${fmt(r[1][0])}</td><td class="n">${fmt(r[1][1])}</td><td class="n">${CVR(r[1][1],r[1][0])}</td><td class="n">${NT(r[1][2])}</td></tr>`);
+    // naming issues (from Shopline + GA4 raw values in range)
+    const variants={},meds={};
+    const note=(src,med,n)=>{if(!src)return;const k=srcKey(src);(variants[k]=variants[k]||{})[src.trim()]=(variants[k][src.trim()]||0)+n;if(med&&!STD_MED.test(med.trim())){const mk=k+'\u0001'+med.trim();meds[mk]=(meds[mk]||0)+n}};
+    (S?.rows||[]).forEach(r=>{if(inR(r[0]))note(r[1],r[2],r[4]+r[6])});
+    (G?.rows||[]).forEach(r=>{if(inR(r[0])&&r[1]!=='(direct)'&&r[2]!=='organic'&&r[2]!=='referral')note(r[1],r[2],0)});
+    const vv=Object.entries(variants).filter(([k,o])=>Object.keys(o).length>1);
+    const mm=Object.entries(meds).sort((a,b)=>b[1]-a[1]).slice(0,15);
+    $('#utmIssues').innerHTML=(vv.length?'<b>同一來源有多種寫法</b><div style="margin:6px 0 12px">'+vv.map(([k,o])=>`<div>• ${esc(k)}：${Object.keys(o).map(v=>`<span class="tag t-amb mono">${esc(v)}</span>`).join(' ')}</div>`).join('')+'</div>':'')+
+      (mm.length?'<b>GA4 不認得的 utm_medium</b>（依訂單數）<table style="margin-top:6px"><tr><th>來源</th><th>utm_medium</th><th class="n">訂單</th></tr>'+mm.map(([k,n])=>{const[a,b]=k.split('\u0001');return `<tr><td>${esc(a)}</td><td class="mono">${esc(b)}</td><td class="n">${n||'—'}</td></tr>`}).join('')+'</table>':'')||'<div class="empty">目前沒有發現命名問題 🎉</div>';
+  };
+  segBind('#utmRange',d=>{days=+d;draw()});segBind('#utmRoll',d=>{roll=+d;draw()});$('#utmSearch').oninput=draw;draw();
+}
 
 /* ---------- Conversion tab ---------- */
 const NT=n=>n==null?'—':'NT$'+Math.round(n).toLocaleString('en-US');
