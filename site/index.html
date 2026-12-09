@@ -257,7 +257,7 @@ function segBind(sel,fn){document.querySelectorAll(sel+' button').forEach(b=>b.o
 /* ---------- Conversion tab ---------- */
 const NT=n=>n==null?'—':'NT$'+Math.round(n).toLocaleString('en-US');
 const CVR=(t,s)=>s?(t/s*100).toFixed(2)+'%':'—';
-const CHN={'Organic Search':'自然搜尋','Paid Search':'付費搜尋','Direct':'直接流量','Organic Social':'自然社群','Paid Social':'付費社群','Referral':'推薦連結','Email':'電子郵件','Cross-network':'跨網路（PMax）','Display':'多媒體廣告','Organic Shopping':'自然購物','Paid Shopping':'付費購物','Unassigned':'未分類','Organic Video':'自然影片','Paid Video':'付費影片','Paid Other':'其他付費','Affiliates':'聯盟','SMS':'簡訊','Mobile Push Notifications':'推播'};
+const CHN={'Organic Search':'自然搜尋','Paid Search':'付費搜尋','Direct':'直接流量','Organic Social':'自然社群','Paid Social':'付費社群','Referral':'推薦連結','Email':'電子郵件','Cross-network':'跨網路（PMax）','Display':'多媒體廣告','Organic Shopping':'自然購物','Paid Shopping':'付費購物','Unassigned':'未分類','Organic Video':'自然影片','Paid Video':'付費影片','Paid Other':'其他付費','Affiliates':'聯盟','SMS':'簡訊','Mobile Push Notifications':'推播','AI Assistant':'🤖 AI 助理'};
 function sumRows(rows,pred){const o={s:0,u:0,e:0,t:0,r:0};rows.filter(pred).forEach(x=>{const m=x.slice(-5);o.s+=m[0];o.u+=m[1];o.e+=m[2];o.t+=m[3];o.r+=m[4]});return o}
 function renderConv(){
   $('#tGDev').innerHTML='<tr><th>裝置</th><th class="n">點擊</th><th class="n">曝光</th><th class="n">排名</th></tr>'+(D.gsc_device||[]).map(r=>`<tr><td>${{MOBILE:'手機',DESKTOP:'電腦',TABLET:'平板'}[r[0]]||r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${fmt(r[2])}</td><td class="n">${f1(r[3])}</td></tr>`).join('');
