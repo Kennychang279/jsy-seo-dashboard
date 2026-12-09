@@ -11,6 +11,7 @@ import os
 import sys
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urlparse
@@ -136,6 +137,13 @@ def blog_slug(page):
     return p[len("/blog/posts/"):].strip("/") if p.startswith("/blog/posts/") else None
 
 
+T0 = time.time()
+
+
+def log(msg):
+    print(f"[{time.time() - T0:6.0f}s] {msg}", flush=True)
+
+
 UA = {"User-Agent": "Mozilla/5.0 (JSY SEO dashboard bot)"}
 
 
@@ -226,6 +234,7 @@ def main():
         for r in query(trend_start, end, ["date"])
     ]
 
+    log("daily done")
     # 2. Pages, current vs previous window
     def page_map(a, b):
         return {r["keys"][0]: r for r in query(a, b, ["page"])}
@@ -260,6 +269,7 @@ def main():
     out["lang"] = lang_tot
     out["blog_lang"] = blog_tot
 
+    log("pages done")
     # 3. Queries by language (query x page)
     qp = query(cur_start, end, ["query", "page"], max_rows=75000)
     agg = defaultdict(lambda: [0, 0, 0.0])  # clicks, imp, pos*imp
@@ -275,6 +285,7 @@ def main():
         by_lang[lg].append([q, c, i, r4(pw / i) if i else None])
     out["queries"] = {lg: sorted(v, key=lambda x: (-x[1], -x[2]))[:400] for lg, v in by_lang.items()}
 
+    log("queries done")
     # 3b. Blog: every article x language (current & previous window, top queries)
     sitemaps = fetch_sitemaps()
     out["sitemap"] = {lg: {"total": len(urls), "types": dict(Counter(ptype(u) for u in urls))}
@@ -309,11 +320,12 @@ def main():
     # 3c. Titles + URL Inspection (cached across runs, rotated within a daily cap)
     prev = load_previous()
     titles = prev.get("titles", {})
-    for sl in list(blog)[:400]:
-        if sl not in titles:
-            t = fetch_title(f"{CONFIG['site_origin']}/blog/posts/{sl}")
+    missing = [sl for sl in list(blog)[:400] if sl not in titles]
+    with ThreadPoolExecutor(8) as ex:
+        for sl, t in zip(missing, ex.map(lambda x: fetch_title(f"{CONFIG['site_origin']}/blog/posts/{x}"), missing)):
             if t:
                 titles[sl] = t
+    log(f"titles fetched: {len(missing)}")
     status = prev.get("urls", {})
     cand = []
     for sl, b in blog.items():
@@ -323,22 +335,25 @@ def main():
             pre = "" if lg == "zh" else f"/{lg}"
             cand.append(f"{CONFIG['site_origin']}{pre}/blog/posts/{sl}")
     cand.sort(key=lambda u: (status.get(u) or {}).get("checked", ""))
-    done = 0
-    for u in cand[: CONFIG.get("inspect_per_day", 200)]:
+    def one(u):
         try:
-            status[u] = {**inspect(u), "checked": str(today)}
-            done += 1
-        except RuntimeError:
-            print("URL inspection quota reached")
-            break
+            return u, {**inspect(u), "checked": str(today)}
         except Exception as e:  # noqa: BLE001
-            print("inspect failed", u, e)
-    print(f"inspected {done} URLs")
+            print("inspect failed", u, e, flush=True)
+            return u, None
+    done = 0
+    with ThreadPoolExecutor(6) as ex:
+        for u, res in ex.map(one, cand[: CONFIG.get("inspect_per_day", 200)]):
+            if res:
+                status[u] = res
+                done += 1
+    log(f"inspected {done} URLs")
     (OUT.parent).mkdir(parents=True, exist_ok=True)
     (OUT.parent / "index_status.json").write_text(
         json.dumps({"titles": titles, "urls": status, "updated": str(today)}, ensure_ascii=False), encoding="utf-8")
     out["blog"] = blog
 
+    log("blog + inspection done")
     # 4. Tracked keywords: daily trend + page split (cannibalization)
     tracked = []
     for kw in CONFIG["tracked_keywords"]:
@@ -355,6 +370,7 @@ def main():
         })
     out["tracked"] = tracked
 
+    log("tracked keywords done")
     # 5. Change log: per-page daily series around the change date
     changes = []
     for ch in CONFIG["changes"]:
