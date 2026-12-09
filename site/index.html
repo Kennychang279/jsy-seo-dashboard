@@ -316,7 +316,7 @@ function renderUtm(){
     const s=$('#utmSearch').value.trim().toLowerCase();
     const rows=[...M.values()].filter(x=>!s||x.k.toLowerCase().includes(s)||[...x.raw].join(' ').toLowerCase().includes(s));
     const chOf=x=>{const e=Object.entries(x.ch).sort((a,b)=>b[1]-a[1])[0];return e?e[0]:''};
-    const medBad=x=>{const p=x.k.split('\u0001');if(p[0].startsWith('（'))return false;if(roll>=2)return !STD_MED.test(p[1]==='—'?'':p[1]);return [...x.raw].some(r=>{const m=r.split(' / ')[1];return m&&m!=='—'&&!STD_MED.test(m)})};
+    const medBad=x=>{const p=x.k.split('\u0001');if(p[0].startsWith('（')||/chatgpt|perplexity|gemini|copilot|claude|^shopline$/i.test(p[0]))return false;if(roll>=2)return !STD_MED.test(p[1]==='—'?'':p[1]);return [...x.raw].some(r=>{const m=r.split(' / ')[1];return m&&m!=='—'&&!STD_MED.test(m)})};
     const cols=[{h:'來源',v:x=>x.k.split('\u0001')[0]}];
     if(roll>=2)cols.push({h:'媒介',v:x=>x.k.split('\u0001')[1]});
     if(roll>=3)cols.push({h:'活動',v:x=>x.k.split('\u0001')[2]});
