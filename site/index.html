@@ -134,7 +134,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
     <div class="tools"><div class="seg" id="utmRange"><button data-d="7">7 天</button><button data-d="28" class="on">28 天</button><button data-d="90">90 天</button><button data-d="9999">全部</button></div></div>
     <div style="height:260px;position:relative"><canvas id="utmChart"></canvas></div></div>
   <div class="card" style="margin-top:14px"><h3>UTM 成效對照：GA4 流量 × Shopline 實際訂單</h3>
-    <div class="hint">GA4 = 工作階段、GA4 記到的購買與轉換率；Shopline = 後台實際成立訂單（不含取消）。來源名稱大小寫會合併（Line = line）。<span class="tag t-amb">媒介不標準</span> 表示 GA4 可能把它歸錯通路，命名方式請參考 UTM 命名規範。</div>
+    <div class="hint">GA4 = 工作階段、GA4 記到的購買與轉換率；Shopline = 後台實際成立訂單（不含取消）。來源名稱大小寫會合併（Line = line）。<span class="tag t-amb">媒介不標準</span> 表示 GA4 可能把它歸錯通路，命名方式請參考 <a href="https://claude.ai/artifact/EbK6Aj296EJwicbYvELDHq" target="_blank">京盛宇 UTM 命名規範</a>。</div>
     <div class="tools"><div class="seg" id="utmRoll"><button data-d="1" class="on">依來源</button><button data-d="2">來源＋媒介</button><button data-d="3">完整（含活動）</button></div><input class="search" id="utmSearch" placeholder="搜尋來源、媒介或活動…"></div>
     <div class="scroll" style="max-height:560px"><table id="tUtm"></table></div></div>
   <div class="grid g2" style="margin-top:14px">
@@ -274,7 +274,7 @@ function segBind(sel,fn){document.querySelectorAll(sel+' button').forEach(b=>b.o
 
 
 /* ---------- UTM tab ---------- */
-const STD_MED=/^(cpc|ppc|paidsearch|paid|cpm|cpv|cpa|display|banner|social|social-network|social-media|sm|social network|email|e-mail|e_mail|e mail|referral|organic|affiliate|sms|push|mobile|notification|video|retargeting|\(none\)|\(not set\)|line)$/i;
+const STD_MED=/^(cpc|ppc|paidsearch|paid.*|qrcode|cpm|cpv|cpa|display|banner|social|social-network|social-media|sm|social network|email|e-mail|e_mail|e mail|referral|organic|affiliate|sms|push|mobile|notification|video|retargeting|\(none\)|\(not set\)|line)$/i;
 const SRC_ALIAS={fb:'facebook','m.facebook.com':'facebook','l.facebook.com':'facebook','lm.facebook.com':'facebook',ig:'instagram','l.instagram.com':'instagram'};
 const srcKey=s=>{s=(s||'').trim().toLowerCase();return SRC_ALIAS[s]||s};
 function renderUtm(){
