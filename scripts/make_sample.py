@@ -15,7 +15,8 @@ for i in range(trend - 1, -1, -1):
     imp = base * 38 * random.uniform(.85, 1.15)
     daily.append([D(i), round(base * random.uniform(.8, 1.2)), round(imp), round(random.uniform(8, 11), 2)])
 langs = {"zh": (2840, 120000, 380), "en": (287, 35704, 160), "ja": (253, 29793, 150), "ko": (117, 15936, 140), "zh-hant": (199, 9000, 60)}
-lang = {k: {"clicks": c, "imp": i, "pages": p, "prev_clicks": round(c * random.uniform(.8, 1.1)), "prev_imp": round(i * .95)} for k, (c, i, p) in langs.items()}
+lang = {k: {"clicks": c, "imp": i, "pages": p, "prev_clicks": round(c * random.uniform(.8, 1.1)), "prev_imp": round(i * .95),
+            "types": {"blog": [round(c*.6), round(i*.7), 110], "product": [round(c*.2), round(i*.15), 60], "category": [round(c*.1), round(i*.08), 20], "page": [round(c*.05), round(i*.05), 30], "home": [round(c*.05), round(i*.02), 1]}} for k, (c, i, p) in langs.items()}
 blog = {k: {"clicks": round(v["clicks"] * .9), "imp": round(v["imp"] * .92), "pages": 118 if k in ("en", "ja") else 117} for k, v in lang.items()}
 slugs = ["jingsyuan", "oriental-beauty", "tea-type", "tea-caffeine", "ruby-brew", "black-tea-type", "teathing", "cover-cup", "origin-of-tea", "tea-drunk", "tea-cultivar", "dbl-tea", "lishan-tea", "cold-brew-tea", "si-ji-chun-tea", "tieguanyin", "baojhong-tea"]
 pages = []
@@ -49,7 +50,23 @@ changes = []
 for ch in CFG["changes"]:
     dd = [[D(i), random.randint(0, 10), random.randint(40, 300), round(random.uniform(4, 12), 2)] for i in range(56, -1, -1)]
     changes.append({**ch, "daily": dd, "top_queries": [["示範搜尋詞", 2, 120, 6.4]]})
-out = {"meta": {"site": "sc-domain:jsy-tea.com（示範資料）", "generated_at": "2026-12-09T06:17", "end": str(end), "cur": [D(27), str(end)], "prev": [D(55), D(28)],
+blog = {}
+ixu = {}
+for sl in slugs:
+    b = {"langs": {}, "queries": {}, "in_sitemap": True}
+    for lg in ("zh", "en", "ja", "ko", "zh-hant"):
+        if random.random() < .9:
+            imp = random.randint(0, 3000); b["langs"][lg] = [round(imp * random.uniform(0, .05)), imp, round(random.uniform(2, 20), 2), random.randint(0, 50), round(random.uniform(2, 20), 2)]
+        b["queries"][lg] = [["示範搜尋詞 " + lg, 3, 120, 5.5], ["另一個詞", 1, 80, 8.1]]
+        pre = "" if lg == "zh" else f"/{lg}"
+        if lg != "zh-hant":
+            v = random.choice(["PASS", "PASS", "PASS", "NEUTRAL"])
+            ixu[f"https://www.jsy-tea.com{pre}/blog/posts/{sl}"] = {"verdict": v, "coverage": "已提交並建立索引" if v == "PASS" else "已檢索 - 目前未建立索引", "last_crawl": "2026-12-01", "google_canonical": f"https://www.jsy-tea.com{pre}/blog/posts/{sl}" if random.random() < .9 else f"https://www.jsy-tea.com/blog/posts/{sl}", "user_canonical": f"https://www.jsy-tea.com{pre}/blog/posts/{sl}", "checked": "2026-12-09"}
+    blog[sl] = b
+sitemap = {lg: {"total": 790, "types": {"blog": 120, "product": 400, "category": 160, "page": 100, "home": 1}} for lg in ("zh", "en", "ja", "ko", "zh-hant")}
+(ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)
+(ROOT / "site" / "data" / "index_status.json").write_text(json.dumps({"titles": {s: "示範文章：" + s for s in slugs}, "urls": ixu, "updated": "2026-12-09"}, ensure_ascii=False), encoding="utf-8")
+out = {"blog": blog, "sitemap": sitemap, "meta": {"site": "sc-domain:jsy-tea.com（示範資料）", "generated_at": "2026-12-09T06:17", "end": str(end), "cur": [D(27), str(end)], "prev": [D(55), D(28)],
                 "trend_start": D(trend - 1), "baseline_label": CFG["baseline_label"], "alert_drop_threshold": 2},
        "daily": daily, "pages": pages, "lang": lang, "blog_lang": blog, "queries": queries, "tracked": tracked, "changes": changes}
 (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)

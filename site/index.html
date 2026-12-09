@@ -59,6 +59,10 @@ a{color:var(--g)}
 .alert:last-child{border:0}
 .empty{color:var(--mut);padding:30px;text-align:center}
 footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
+.types{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}.types span{font-size:11px;background:#f4f1ec;border-radius:6px;padding:2px 6px;color:#555}.types b{color:var(--ink)}
+.ix{display:inline-block;width:18px;text-align:center}.lgcell{white-space:nowrap}.lgcell small{color:var(--mut)}
+.detail{background:#faf8f4;border-radius:12px;padding:14px;margin-top:10px}
+.g5{grid-template-columns:repeat(5,1fr)}@media(max-width:900px){.g5{grid-template-columns:1fr 1fr}}
 #err{display:none;background:var(--redl);color:var(--red);padding:14px;border-radius:10px;margin:14px 0}
 </style>
 </head>
@@ -75,6 +79,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
 <div id="err"></div>
 <nav id="nav">
   <button data-t="t1" class="on">🌏 多語系總覽</button>
+  <button data-t="tb">📝 部落格</button>
   <button data-t="t2">📈 關鍵字排名追蹤</button>
   <button data-t="t3">🛠 12/8 改版追蹤</button>
   <button data-t="t4">🚨 警示<span class="badge" id="alertCount" style="display:none"></span></button>
@@ -96,6 +101,22 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
       <div><b>表 A：熱門頁面</b><div class="scroll"><table id="tPages"></table></div></div>
       <div><b>表 B：熱門搜尋詞</b><div class="scroll"><table id="tQueries"></table></div></div>
     </div>
+  </div>
+</section>
+
+<section class="tab" id="tb">
+  <div class="insight" id="blogInsight"></div>
+  <div class="grid g4" id="blogKpis"></div>
+  <div class="card" style="margin-top:14px">
+    <h3>各篇文章 × 四語系表現</h3>
+    <div class="hint">近 28 天點擊／曝光／平均排名；收錄狀態來自 Google 網址檢查（每天輪流檢查約 200 個網址，3 天全部更新一次）。✅ 已收錄　⚠️ 已檢索未收錄／已發現未收錄　❌ 其他問題　· 尚未檢查。點一列看細節。</div>
+    <div class="tools">
+      <input class="search" id="bSearch" placeholder="搜尋文章標題或網址…">
+      <div class="seg" id="bMetric"><button data-d="1" class="on">點擊</button><button data-d="2">曝光</button><button data-d="3">排名</button></div>
+      <div class="seg" id="bFilter"><button data-d="all" class="on">全部</button><button data-d="noindex">有語系未收錄</button><button data-d="zero">有語系零曝光</button><button data-d="canon">canonical 不一致</button></div>
+    </div>
+    <div class="scroll" style="max-height:620px"><table id="tBlog"></table></div>
+    <div id="bDetail"></div>
   </div>
 </section>
 
@@ -132,7 +153,7 @@ const pct=(c,i)=>i?(c/i*100).toFixed(2)+'%':'—';
 const LANG={zh:'🇹🇼 繁中主站',en:'🇬🇧 英文',ja:'🇯🇵 日文',ko:'🇰🇷 韓文','zh-hant':'⚠️ 繁中重複路徑'};
 const LCOL={zh:'#3d5a45',en:'#3b6fd8',ja:'#d9822b',ko:'#8a5a2b','zh-hant':'#a8a29e'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D,charts={};Chart.defaults.maintainAspectRatio=false;Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
+let D,IX={titles:{},urls:{}},charts={};Chart.defaults.maintainAspectRatio=false;Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
 
 function wavg(rows,from,to){ // rows [date,clicks,imp,pos]
   let c=0,i=0,pw=0;for(const r of rows){if(r[0]>=from&&r[0]<=to){c+=r[1];i+=r[2];pw+=r[3]*r[2]}}
@@ -162,7 +183,8 @@ async function load(){
   const m=D.meta;
   $('#range').innerHTML=`資料區間：${m.cur[0]} – ${m.cur[1]}（近 28 天，對比前 28 天）｜更新時間：<b>${m.generated_at.replace('T',' ')}</b>`;
   $('#sync').textContent=`GSC 數據已同步（${m.site}）`;
-  renderOverview();renderKw();renderChanges();renderAlerts();
+  try{IX=window.__IX_DATA__||await (await fetch('data/index_status.json?v='+Date.now())).json()}catch(e){IX={titles:{},urls:{}}}
+  renderOverview();renderBlog();renderKw();renderChanges();renderAlerts();
 }
 
 /* ---------- Tab 1 ---------- */
@@ -173,11 +195,15 @@ function renderOverview(){
   const prevTotal=Object.values(L).reduce((s,v)=>s+(v.prev_clicks||0),0);
   const dup=L['zh-hant']?.clicks||0;
   $('#insight').innerHTML=`近 28 天全站共 <b>${fmt(total)}</b> 次點擊（前 28 天 ${fmt(prevTotal)}，${total>=prevTotal?'成長':'減少'} ${prevTotal?Math.abs((total-prevTotal)/prevTotal*100).toFixed(1):'—'}%）。EN / JA / KO 三語系合計 <b>${fmt(foreign)}</b> 次點擊，佔 <b>${total?(foreign/total*100).toFixed(1):0}%</b>。`+(dup?` /zh-hant/ 重複路徑仍有 <b>${fmt(dup)}</b> 次點擊，建議持續觀察 canonical 是否收斂。`:'');
-  const card=(lg,title,path,o,prevC)=>{const d=prevC?((o.clicks-prevC)/prevC*100):null;
+  const TYPES=[['blog','部落格'],['product','商品'],['category','分類'],['page','頁面'],['home','首頁']];
+  const SM=D.sitemap||{};
+  const card=(lg,title,path)=>{const o=L[lg]||{clicks:0,imp:0,pages:0,types:{}};const d=o.prev_clicks?((o.clicks-o.prev_clicks)/o.prev_clicks*100):null;const sm=SM[lg]?.total;
     return `<div class="card kpi"><div class="top"><span>${title}</span><span class="path">${path}</span></div>
     <div class="big">${fmt(o.clicks)}<small>點擊</small> ${d==null?'':deltaTag(d)}</div>
-    <div class="row"><div>曝光<b>${fmt(o.imp)}</b></div><div>CTR<b>${pct(o.clicks,o.imp)}</b></div><div>有曝光頁<b>${fmt(o.pages)}</b></div></div></div>`};
-  $('#kpis').innerHTML=card('en','🇬🇧 英文部落格','/en/blog/',B.en||{clicks:0,imp:0,pages:0})+card('ja','🇯🇵 日文部落格','/ja/blog/',B.ja||{clicks:0,imp:0,pages:0})+card('ko','🇰🇷 韓文部落格','/ko/blog/',B.ko||{clicks:0,imp:0,pages:0})+card('zh','🇹🇼 繁中主站（全站）','/',L.zh||{clicks:0,imp:0,pages:0},L.zh?.prev_clicks);
+    <div class="row"><div>曝光<b>${fmt(o.imp)}</b></div><div>CTR<b>${pct(o.clicks,o.imp)}</b></div><div>有曝光頁<b>${fmt(o.pages)}${sm?' / '+fmt(sm):''}</b></div></div>
+    <div class="types">${TYPES.map(([k,n])=>{const t=(o.types||{})[k];return t?`<span>${n} <b>${fmt(t[0])}</b></span>`:''}).join('')}</div></div>`};
+  $('#kpis').innerHTML=card('zh','🇹🇼 繁中主站','/')+card('en','🇬🇧 英文','/en/')+card('ja','🇯🇵 日文','/ja/')+card('ko','🇰🇷 韓文','/ko/');
+  $('#kpis').insertAdjacentHTML('afterend',`<div class="hint" style="margin:6px 2px 0">「有曝光頁 / Sitemap」= 近 28 天在 Google 有曝光的網址數 / 該語系 Sitemap 網址總數；下方小標為各頁面類型的點擊數。</div>`);
   // donut
   const keys=Object.keys(L).sort((a,b)=>L[b].clicks-L[a].clicks);
   $('#donutHint').textContent=`全站 ${fmt(total)} 次點擊，依網址語系分組`;
@@ -205,6 +231,41 @@ function renderOverview(){
   segBind('#langSeg',k=>{cur=k;draw()});$('#qSearch').oninput=draw;draw();
 }
 function segBind(sel,fn){document.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(sel+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.d)})}
+
+/* ---------- Blog tab ---------- */
+const BL=['zh','en','ja','ko'];const BLN={zh:'中',en:'EN',ja:'JA',ko:'KO'};
+function ixOf(sl,lg){const pre=lg==='zh'?'':'/'+lg;return IX.urls?.['https://www.jsy-tea.com'+pre+'/blog/posts/'+sl]}
+function ixIcon(x){if(!x)return '<span class="ix" title="尚未檢查">·</span>';const c=x.coverage||'';if(x.verdict==='PASS'||/已編入索引|indexed/i.test(c)&&!/not|未/i.test(c))return `<span class="ix" title="${esc(c)}｜最後檢索 ${x.last_crawl||'—'}">✅</span>`;if(/檢索|發現|Crawled|Discovered/i.test(c))return `<span class="ix" title="${esc(c)}">⚠️</span>`;return `<span class="ix" title="${esc(c||x.verdict||'')}">❌</span>`}
+function canonBad(sl,lg){const x=ixOf(sl,lg);return x&&x.google_canonical&&x.user_canonical&&x.google_canonical!==x.user_canonical}
+function renderBlog(){
+  const B=D.blog||{};const rows=Object.entries(B).map(([sl,b])=>{const t=IX.titles?.[sl]||sl;const L={};let tc=0,ti=0;BL.forEach(lg=>{const v=b.langs[lg]||[0,0,null,0,null];L[lg]=v;tc+=v[0];ti+=v[1]});const dup=b.langs['zh-hant']?.[0]||0;
+    const noIdx=BL.some(lg=>{const x=ixOf(sl,lg);return x&&x.verdict&&x.verdict!=='PASS'});const zero=BL.some(lg=>!(L[lg][1]>0));const canon=BL.some(lg=>canonBad(sl,lg));
+    return {sl,t,L,tc,ti,dup,noIdx,zero,canon,b}});
+  // KPIs per language
+  const per=BL.map(lg=>{let c=0,i=0,pc=0,withImp=0,checked=0,indexed=0;rows.forEach(r=>{const v=r.L[lg];c+=v[0];i+=v[1];pc+=v[3]||0;if(v[1]>0)withImp++;const x=ixOf(r.sl,lg);if(x){checked++;if(x.verdict==='PASS')indexed++}});return {lg,c,i,pc,withImp,checked,indexed}});
+  const n=rows.filter(r=>r.b.in_sitemap).length;
+  $('#blogKpis').innerHTML=per.map(p=>`<div class="card kpi"><div class="top"><span>${LANG[p.lg]} 部落格</span><span class="path">${p.lg==='zh'?'':'/'+p.lg}/blog/</span></div>
+    <div class="big">${fmt(p.c)}<small>點擊</small> ${p.pc?deltaTag((p.c-p.pc)/p.pc*100):''}</div>
+    <div class="row"><div>曝光<b>${fmt(p.i)}</b></div><div>有曝光文章<b>${p.withImp} / ${n}</b></div><div>已收錄<b>${p.checked?p.indexed+' / '+p.checked:'檢查中'}</b></div></div></div>`).join('');
+  const notIdx=per.reduce((s,p)=>s+(p.checked-p.indexed),0);const canonN=rows.filter(r=>r.canon).length;
+  $('#blogInsight').innerHTML=`共 <b>${n}</b> 篇文章（Sitemap），每篇有中／英／日／韓四個版本。近 28 天部落格點擊：${per.map(p=>BLN[p.lg]+' <b>'+fmt(p.c)+'</b>').join('、')}。`+(notIdx?` 已檢查的網址中有 <b>${notIdx}</b> 個未被 Google 收錄。`:'')+(canonN?` 有 <b>${canonN}</b> 篇文章的某語系版本，Google 選的 canonical 和網站設定不同。`:'')+(IX.updated?`（收錄資料更新：${IX.updated}）`:'');
+  let metric=1,filter='all',sel=null;
+  const draw=()=>{const s=$('#bSearch').value.trim().toLowerCase();
+    const R=rows.filter(r=>(!s||r.t.toLowerCase().includes(s)||r.sl.includes(s))&&(filter==='all'||filter==='noindex'&&r.noIdx||filter==='zero'&&r.zero||filter==='canon'&&r.canon));
+    const cell=(r,lg)=>{const v=r.L[lg];const val=metric===3?f1(v[2]):fmt(v[metric-1]);return `<td class="n lgcell">${ixIcon(ixOf(r.sl,lg))} ${v[1]>0||metric!==3?val:'—'}</td>`};
+    sortable($('#tBlog'),R,[{h:'文章',v:r=>r.t},...BL.map(lg=>({h:BLN[lg]+(metric===1?' 點擊':metric===2?' 曝光':' 排名'),n:1,v:r=>metric===3?r.L[lg][2]:r.L[lg][metric-1]})),{h:'合計點擊',n:1,def:1,v:r=>r.tc},{h:'合計曝光',n:1,v:r=>r.ti},{h:'/zh-hant 重複',n:1,v:r=>r.dup}],
+      r=>`<tr class="click ${r.sl===sel?'sel':''}" data-s="${esc(r.sl)}"><td><b>${esc(r.t)}</b><div class="mono" style="color:var(--mut)">${esc(r.sl)}${r.b.in_sitemap?'':' <span class="tag t-amb">不在 Sitemap</span>'}</div></td>${BL.map(lg=>cell(r,lg)).join('')}<td class="n"><b>${fmt(r.tc)}</b></td><td class="n">${fmt(r.ti)}</td><td class="n">${r.dup?fmt(r.dup):'—'}</td></tr>`);
+  };
+  const detail=()=>{const r=rows.find(x=>x.sl===sel);if(!r){$('#bDetail').innerHTML='';return}
+    $('#bDetail').innerHTML=`<div class="detail"><h3 style="margin:0 0 8px">${esc(r.t)}</h3><div class="grid g4">${BL.map(lg=>{const v=r.L[lg];const x=ixOf(r.sl,lg);const pre=lg==='zh'?'':'/'+lg;const q=r.b.queries?.[lg]||[];
+      return `<div class="card" style="padding:12px"><div class="top" style="display:flex;justify-content:space-between"><b>${LANG[lg]}</b><a class="mono" href="https://www.jsy-tea.com${pre}/blog/posts/${esc(r.sl)}" target="_blank">開啟 ↗</a></div>
+      <div class="chg" style="grid-template-columns:repeat(3,1fr)"><div><small>點擊</small><b>${fmt(v[0])}</b></div><div><small>曝光</small><b>${fmt(v[1])}</b></div><div><small>排名</small><b>${f1(v[2])}</b></div></div>
+      <div style="font-size:12px;line-height:1.7">前 28 天點擊 ${fmt(v[3])}，排名 ${f1(v[4])}<br>收錄：${x?ixIcon(x)+' '+esc(x.coverage||x.verdict||'—'):'尚未檢查'}<br>最後檢索：${x?.last_crawl||'—'}${x?`｜檢查日 ${x.checked}`:''}${canonBad(r.sl,lg)?`<br><span class="tag t-red">canonical 不一致</span> Google 選：<span class="mono">${esc(x.google_canonical.replace('https://www.jsy-tea.com',''))}</span>`:''}</div>
+      ${q.length?`<table style="margin-top:6px"><tr><th>搜尋詞</th><th class="n">曝光</th><th class="n">排名</th></tr>${q.map(z=>`<tr><td>${esc(z[0])}</td><td class="n">${fmt(z[2])}</td><td class="n">${f1(z[3])}</td></tr>`).join('')}</table>`:'<div class="empty" style="padding:10px">近 28 天無搜尋詞</div>'}</div>`}).join('')}</div></div>`};
+  segBind('#bMetric',d=>{metric=+d;draw()});segBind('#bFilter',d=>{filter=d;draw()});$('#bSearch').oninput=draw;
+  $('#tBlog').onclick=e=>{const tr=e.target.closest('tr[data-s]');if(!tr)return;sel=tr.dataset.s;$('#tBlog').querySelectorAll('tr').forEach(x=>x.classList.toggle('sel',x.dataset.s===sel));detail();$('#bDetail').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  draw();
+}
 
 /* ---------- Tab 2 ---------- */
 let KW=[];

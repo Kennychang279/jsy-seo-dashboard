@@ -4,11 +4,13 @@ Runs daily in GitHub Actions. Auth: a Google Cloud service account whose JSON ke
 is passed in the GSC_SA_KEY environment variable (a GitHub secret). The service
 account's email must be added as a user on the Search Console property.
 """
+import html
 import json
+import re
 import os
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urlparse
@@ -100,6 +102,99 @@ def r4(x):
     return round(x, 2)
 
 
+LANG_PREFIX = ("en", "ja", "ko", "zh-hant")
+
+
+def strip_lang(path):
+    for code in LANG_PREFIX:
+        if path.startswith(f"/{code}/"):
+            return path[len(code) + 1:]
+        if path == f"/{code}":
+            return "/"
+    return path
+
+
+def ptype(page):
+    p = strip_lang(urlparse(page).path or "/")
+    if p in ("", "/"):
+        return "home"
+    if p.startswith("/blog/posts/"):
+        return "blog"
+    if p.startswith("/blog"):
+        return "blog_index"
+    if p.startswith("/products/"):
+        return "product"
+    if p.startswith("/categories/"):
+        return "category"
+    if p.startswith("/pages/"):
+        return "page"
+    return "other"
+
+
+def blog_slug(page):
+    p = strip_lang(urlparse(page).path or "/")
+    return p[len("/blog/posts/"):].strip("/") if p.startswith("/blog/posts/") else None
+
+
+UA = {"User-Agent": "Mozilla/5.0 (JSY SEO dashboard bot)"}
+
+
+def fetch_sitemaps():
+    """Per-locale sitemap URL lists (public)."""
+    out = {}
+    locmap = {"default": "zh", "en": "en", "ja": "ja", "ko": "ko", "zh-hant": "zh-hant"}
+    for loc, lg in locmap.items():
+        try:
+            r = requests.get(f"{CONFIG['site_origin']}/sitemap.xml?locale={loc}", headers=UA, timeout=60)
+            r.raise_for_status()
+            out[lg] = [u.replace("&amp;", "&") for u in re.findall(r"<loc>([^<]+)</loc>", r.text)]
+        except Exception as e:  # noqa: BLE001
+            print("sitemap failed", loc, e)
+            out[lg] = []
+    return out
+
+
+def load_previous():
+    base = CONFIG.get("pages_base_url")
+    if not base:
+        return {}
+    try:
+        r = requests.get(base.rstrip("/") + "/data/index_status.json", timeout=60)
+        return r.json() if r.ok else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def fetch_title(url):
+    try:
+        r = requests.get(url, headers=UA, timeout=30)
+        m = re.search(r"<title>([^<]*)</title>", r.text)
+        if not m:
+            return None
+        t = html.unescape(m.group(1)).strip()
+        return re.sub(r"\s*[|｜]\s*京盛宇.*$", "", t)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def inspect(url):
+    body = {"inspectionUrl": url, "siteUrl": CONFIG["site_url"], "languageCode": "zh-TW"}
+    r = SESSION.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", json=body, timeout=60)
+    if r.status_code == 429:
+        raise RuntimeError("quota")
+    r.raise_for_status()
+    ir = r.json().get("inspectionResult", {}).get("indexStatusResult", {})
+    return {
+        "verdict": ir.get("verdict"),
+        "coverage": ir.get("coverageState"),
+        "indexing": ir.get("indexingState"),
+        "last_crawl": (ir.get("lastCrawlTime") or "")[:10] or None,
+        "google_canonical": ir.get("googleCanonical"),
+        "user_canonical": ir.get("userCanonical"),
+        "fetch": ir.get("pageFetchState"),
+    }
+
+
 def main():
     global SESSION
     SESSION = get_session()
@@ -136,7 +231,8 @@ def main():
         return {r["keys"][0]: r for r in query(a, b, ["page"])}
 
     cur_pages, prev_pages = page_map(cur_start, end), page_map(prev_start, prev_end)
-    lang_tot = defaultdict(lambda: {"clicks": 0, "imp": 0, "pages": 0, "prev_clicks": 0, "prev_imp": 0})
+    lang_tot = defaultdict(lambda: {"clicks": 0, "imp": 0, "pages": 0, "prev_clicks": 0, "prev_imp": 0,
+                                    "types": defaultdict(lambda: [0, 0, 0])})
     blog_tot = defaultdict(lambda: {"clicks": 0, "imp": 0, "pages": 0})
     pages = []
     for p, r in cur_pages.items():
@@ -144,6 +240,10 @@ def main():
         lang_tot[lg]["clicks"] += r["clicks"]
         lang_tot[lg]["imp"] += r["impressions"]
         lang_tot[lg]["pages"] += 1
+        t = lang_tot[lg]["types"][ptype(p)]
+        t[0] += r["clicks"]
+        t[1] += r["impressions"]
+        t[2] += 1
         if "/blog/" in p:
             blog_tot[lg]["clicks"] += r["clicks"]
             blog_tot[lg]["imp"] += r["impressions"]
@@ -174,6 +274,70 @@ def main():
     for (lg, q), (c, i, pw) in agg.items():
         by_lang[lg].append([q, c, i, r4(pw / i) if i else None])
     out["queries"] = {lg: sorted(v, key=lambda x: (-x[1], -x[2]))[:400] for lg, v in by_lang.items()}
+
+    # 3b. Blog: every article x language (current & previous window, top queries)
+    sitemaps = fetch_sitemaps()
+    out["sitemap"] = {lg: {"total": len(urls), "types": dict(Counter(ptype(u) for u in urls))}
+                      for lg, urls in sitemaps.items()}
+    blog = {}
+    for u in sitemaps.get("zh", []):
+        sl = blog_slug(u)
+        if sl:
+            blog.setdefault(sl, {"langs": {}, "queries": {}, "in_sitemap": True})
+    for p, r in cur_pages.items():
+        sl = blog_slug(p)
+        if not sl:
+            continue
+        b = blog.setdefault(sl, {"langs": {}, "queries": {}, "in_sitemap": False})
+        pv = prev_pages.get(p)
+        b["langs"][lang_of(p)] = [r["clicks"], r["impressions"], r4(r["position"]),
+                                  pv["clicks"] if pv else 0, r4(pv["position"]) if pv else None]
+    for p, r in prev_pages.items():
+        sl = blog_slug(p)
+        if sl and sl in blog and lang_of(p) not in blog[sl]["langs"]:
+            blog[sl]["langs"][lang_of(p)] = [0, 0, None, r["clicks"], r4(r["position"])]
+    bq = defaultdict(list)
+    for r in qp:
+        q, p = r["keys"]
+        sl = blog_slug(p)
+        if sl:
+            bq[(sl, lang_of(p))].append([q, r["clicks"], r["impressions"], r4(r["position"])])
+    for (sl, lg), rows in bq.items():
+        if sl in blog:
+            blog[sl]["queries"][lg] = sorted(rows, key=lambda x: (-x[1], -x[2]))[:6]
+
+    # 3c. Titles + URL Inspection (cached across runs, rotated within a daily cap)
+    prev = load_previous()
+    titles = prev.get("titles", {})
+    for sl in list(blog)[:400]:
+        if sl not in titles:
+            t = fetch_title(f"{CONFIG['site_origin']}/blog/posts/{sl}")
+            if t:
+                titles[sl] = t
+    status = prev.get("urls", {})
+    cand = []
+    for sl, b in blog.items():
+        if not b["in_sitemap"]:
+            continue
+        for lg in ("zh", "en", "ja", "ko"):
+            pre = "" if lg == "zh" else f"/{lg}"
+            cand.append(f"{CONFIG['site_origin']}{pre}/blog/posts/{sl}")
+    cand.sort(key=lambda u: (status.get(u) or {}).get("checked", ""))
+    done = 0
+    for u in cand[: CONFIG.get("inspect_per_day", 200)]:
+        try:
+            status[u] = {**inspect(u), "checked": str(today)}
+            done += 1
+        except RuntimeError:
+            print("URL inspection quota reached")
+            break
+        except Exception as e:  # noqa: BLE001
+            print("inspect failed", u, e)
+    print(f"inspected {done} URLs")
+    (OUT.parent).mkdir(parents=True, exist_ok=True)
+    (OUT.parent / "index_status.json").write_text(
+        json.dumps({"titles": titles, "urls": status, "updated": str(today)}, ensure_ascii=False), encoding="utf-8")
+    out["blog"] = blog
 
     # 4. Tracked keywords: daily trend + page split (cannibalization)
     tracked = []
