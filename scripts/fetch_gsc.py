@@ -151,7 +151,8 @@ AI_REGEX = (r"chatgpt|openai|perplexity|gemini\.google|bard\.google|copilot|clau
 def ga4(body):
     prop = CONFIG["ga4_property"]
     r = SESSION.post(f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport", json=body, timeout=120)
-    r.raise_for_status()
+    if not r.ok:
+        raise RuntimeError(f"GA4 {r.status_code}: {r.text[:400]}")
     j = r.json()
     dims = [d["name"] for d in j.get("dimensionHeaders", [])]
     mets = [m["name"] for m in j.get("metricHeaders", [])]
