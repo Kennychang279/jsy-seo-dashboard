@@ -97,7 +97,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <div class="grid g4" id="kpis"></div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><h3>各語系點擊佔比</h3><div class="hint" id="donutHint"></div><div style="height:260px;position:relative"><canvas id="donut"></canvas></div></div>
-    <div class="card"><h3>全站每日趨勢</h3><div class="hint">點擊與曝光，可看最長約 16 個月（7 日平均）</div>
+    <div class="card"><h3>全站每日趨勢</h3><div class="hint" id="trendHint">點擊與曝光，可看最長約 16 個月（7 日平均）</div>
       <div class="tools"><div class="seg" id="trendRange"><button data-d="90" class="on">90 天</button><button data-d="180">180 天</button><button data-d="9999">全部</button></div></div>
       <div style="height:260px;position:relative"><canvas id="trend"></canvas></div></div>
   </div>
@@ -334,9 +334,11 @@ function renderOverview(){
   charts.donut?.destroy();
   charts.donut=new Chart($('#donut'),{type:'doughnut',data:{labels:keys.map(k=>`${LANG[k]||k}（${fmt(L[k].clicks)}）`),datasets:[{data:keys.map(k=>L[k].clicks),backgroundColor:keys.map(k=>LCOL[k]||'#999'),borderWidth:0}]},options:{cutout:'62%',plugins:{legend:{position:'right'}}}});
   // trend
-  const drawTrend=days=>{const rows=D.daily.slice(-days);const ma=(arr,i,k)=>{let s=0,n=0;for(let j=Math.max(0,i-6);j<=i;j++){s+=arr[j][k];n++}return s/n};
+  const FRESH=(D.daily_fresh||[]).filter(r=>r[0]>D.meta.end);
+  const drawTrend=days=>{const rows=D.daily.concat(FRESH).slice(-days);const fi=rows.length-FRESH.length;const dash={borderDash:c=>c.p1DataIndex>=fi?[5,4]:undefined};const ma=(arr,i,k)=>{let s=0,n=0;for(let j=Math.max(0,i-6);j<=i;j++){s+=arr[j][k];n++}return s/n};
     charts.trend?.destroy();
-    charts.trend=new Chart($('#trend'),{type:'line',data:{labels:rows.map(r=>r[0]),datasets:[{label:'點擊（7日均）',data:rows.map((r,i)=>ma(rows,i,1)),borderColor:'#3d5a45',yAxisID:'y',pointRadius:0,tension:.3},{label:'曝光（7日均）',data:rows.map((r,i)=>ma(rows,i,2)),borderColor:'#d9a441',yAxisID:'y1',pointRadius:0,tension:.3}]},options:{interaction:{mode:'index',intersect:false},scales:{x:{ticks:{maxTicksLimit:8}},y:{position:'left',title:{display:true,text:'點擊'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'曝光'}}}}});};
+    charts.trend=new Chart($('#trend'),{type:'line',data:{labels:rows.map(r=>r[0]),datasets:[{label:'點擊（7日均）',data:rows.map((r,i)=>ma(rows,i,1)),borderColor:'#3d5a45',yAxisID:'y',pointRadius:0,tension:.3,segment:dash},{label:'曝光（7日均）',data:rows.map((r,i)=>ma(rows,i,2)),borderColor:'#d9a441',yAxisID:'y1',pointRadius:0,tension:.3,segment:dash}]},options:{interaction:{mode:'index',intersect:false},scales:{x:{ticks:{maxTicksLimit:8}},y:{position:'left',title:{display:true,text:'點擊'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'曝光'}}}}});};
+  if(FRESH.length)$('#trendHint').textContent=`點擊與曝光，可看最長約 16 個月（7 日平均）。虛線是 ${FRESH[0][0].slice(5)}–${FRESH[FRESH.length-1][0].slice(5)} 的初步數字，Google 之後還會補，通常會往上修。`;
   segBind('#trendRange',d=>drawTrend(+d));drawTrend(90);
   // lang tables
   const langs=['en','ja','ko','zh','zh-hant'].filter(k=>D.queries[k]||D.pages.some(p=>p[1]===k));

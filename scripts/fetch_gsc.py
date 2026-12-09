@@ -57,7 +57,7 @@ SESSION = None
 API = "https://searchconsole.googleapis.com/webmasters/v3/sites/{}/searchAnalytics/query"
 
 
-def query(start, end, dims, filters=None, row_limit=25000, max_rows=100000):
+def query(start, end, dims, filters=None, row_limit=25000, max_rows=100000, data_state="final"):
     url = API.format(quote(CONFIG["site_url"], safe=""))
     rows, start_row = [], 0
     while True:
@@ -67,7 +67,7 @@ def query(start, end, dims, filters=None, row_limit=25000, max_rows=100000):
             "dimensions": dims,
             "rowLimit": row_limit,
             "startRow": start_row,
-            "dataState": "final",
+            "dataState": data_state,
         }
         if filters:
             body["dimensionFilterGroups"] = [{"filters": filters}]
@@ -311,6 +311,16 @@ def main():
         for r in query(trend_start, end, ["date"])
     ]
 
+    # 1b. Provisional days after the final cutoff (shown dashed on the trend chart)
+    try:
+        out["daily_fresh"] = [
+            [r["keys"][0], r["clicks"], r["impressions"], r4(r["position"])]
+            for r in query(end + timedelta(days=1), today - timedelta(days=1), ["date"], data_state="all")
+            if r["keys"][0] > str(end)
+        ]
+    except Exception as e:  # noqa: BLE001
+        print("fresh daily failed", e)
+        out["daily_fresh"] = []
     log("daily done")
     # 2. Pages, current vs previous window
     def page_map(a, b):
