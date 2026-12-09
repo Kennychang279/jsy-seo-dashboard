@@ -24,7 +24,7 @@ from google.auth.transport.requests import Request
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 OUT = ROOT / "site" / "data" / "seo_data.json"
-SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly"]
+SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly", "https://www.googleapis.com/auth/analytics.readonly"]
 TPE = timezone(timedelta(hours=8))
 
 
@@ -42,7 +42,7 @@ def get_session():
             sys.exit("GSC_REFRESH_TOKEN is set but GSC_CLIENT_ID / GSC_CLIENT_SECRET are missing")
         creds = user_credentials.Credentials(
             token=None, refresh_token=rt, client_id=cid, client_secret=csec,
-            token_uri="https://oauth2.googleapis.com/token", scopes=SCOPES)
+            token_uri="https://oauth2.googleapis.com/token")
     elif raw:
         creds = service_account.Credentials.from_service_account_info(json.loads(raw), scopes=SCOPES)
     else:
@@ -142,6 +142,66 @@ T0 = time.time()
 
 def log(msg):
     print(f"[{time.time() - T0:6.0f}s] {msg}", flush=True)
+
+
+AI_REGEX = (r"chatgpt|openai|perplexity|gemini\.google|bard\.google|copilot|claude\.ai|anthropic|you\.com|"
+            r"poe\.com|deepseek|grok|x\.ai|meta\.ai|doubao|kimi|moonshot|mistral|phind|felo|genspark")
+
+
+def ga4(body):
+    prop = CONFIG["ga4_property"]
+    r = SESSION.post(f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport", json=body, timeout=120)
+    r.raise_for_status()
+    j = r.json()
+    dims = [d["name"] for d in j.get("dimensionHeaders", [])]
+    mets = [m["name"] for m in j.get("metricHeaders", [])]
+    rows = []
+    for row in j.get("rows", []):
+        rows.append([d["value"] for d in row.get("dimensionValues", [])] +
+                    [float(m["value"]) for m in row.get("metricValues", [])])
+    return dims, mets, rows
+
+
+GA_METRICS = [{"name": n} for n in ("sessions", "totalUsers", "engagedSessions", "transactions", "purchaseRevenue")]
+
+
+def ga_ai_filter():
+    return {"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "PARTIAL_REGEXP", "value": AI_REGEX, "caseSensitive": False}}}
+
+
+def fetch_ga4(cur_start, end, prev_start, prev_end, trend_start):
+    rng = [{"startDate": str(cur_start), "endDate": str(end), "name": "cur"},
+           {"startDate": str(prev_start), "endDate": str(prev_end), "name": "prev"}]
+    out = {}
+    # channels, current vs previous
+    _, _, rows = ga4({"dateRanges": rng, "dimensions": [{"name": "sessionDefaultChannelGroup"}],
+                      "metrics": GA_METRICS, "limit": 100})
+    out["channels"] = rows  # [channel, dateRange, sessions, users, engaged, transactions, revenue]
+    # AI sources, current vs previous
+    _, _, rows = ga4({"dateRanges": rng, "dimensions": [{"name": "sessionSource"}], "metrics": GA_METRICS,
+                      "dimensionFilter": ga_ai_filter(), "limit": 100})
+    out["ai_sources"] = rows
+    # daily by channel (long trend)
+    _, _, rows = ga4({"dateRanges": [{"startDate": str(trend_start), "endDate": str(end)}],
+                      "dimensions": [{"name": "date"}, {"name": "sessionDefaultChannelGroup"}],
+                      "metrics": GA_METRICS, "limit": 100000})
+    out["daily_channel"] = rows
+    _, _, rows = ga4({"dateRanges": [{"startDate": str(trend_start), "endDate": str(end)}],
+                      "dimensions": [{"name": "date"}], "metrics": GA_METRICS,
+                      "dimensionFilter": ga_ai_filter(), "limit": 100000})
+    out["daily_ai"] = rows
+    # landing pages: organic search and AI
+    org = {"filter": {"fieldName": "sessionDefaultChannelGroup", "stringFilter": {"matchType": "EXACT", "value": "Organic Search"}}}
+    for key, flt in (("landing_organic", org), ("landing_ai", ga_ai_filter())):
+        _, _, rows = ga4({"dateRanges": [rng[0]], "dimensions": [{"name": "landingPagePlusQueryString"}],
+                          "metrics": GA_METRICS, "dimensionFilter": flt, "limit": 150,
+                          "orderBys": [{"metric": {"metricName": "sessions"}, "desc": True}]})
+        out[key] = rows
+    # device for organic search
+    _, _, rows = ga4({"dateRanges": [rng[0]], "dimensions": [{"name": "deviceCategory"}, {"name": "sessionDefaultChannelGroup"}],
+                      "metrics": GA_METRICS, "limit": 200})
+    out["device_channel"] = rows
+    return out
 
 
 UA = {"User-Agent": "Mozilla/5.0 (JSY SEO dashboard bot)"}
@@ -383,6 +443,22 @@ def main():
                         "daily": [[r["keys"][0], r["clicks"], r["impressions"], r4(r["position"])] for r in days],
                         "top_queries": [[r["keys"][0], r["clicks"], r["impressions"], r4(r["position"])] for r in top_q]})
     out["changes"] = changes
+
+    # 6. Search Console: device + country
+    out["gsc_device"] = [[r["keys"][0], r["clicks"], r["impressions"], r4(r["position"])]
+                         for r in query(cur_start, end, ["device"])]
+    out["gsc_country"] = sorted([[r["keys"][0], r["clicks"], r["impressions"], r4(r["position"])]
+                                 for r in query(cur_start, end, ["country"])], key=lambda x: -x[2])[:20]
+    log("gsc device/country done")
+
+    # 7. GA4: traffic & conversions (optional; needs analytics.readonly on the token)
+    if CONFIG.get("ga4_property"):
+        try:
+            out["ga4"] = fetch_ga4(cur_start, end, prev_start, prev_end, trend_start)
+            log("ga4 done")
+        except Exception as e:  # noqa: BLE001
+            out["ga4_error"] = str(e)[:300]
+            log(f"ga4 failed: {e}")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

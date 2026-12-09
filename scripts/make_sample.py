@@ -66,7 +66,17 @@ for sl in slugs:
 sitemap = {lg: {"total": 790, "types": {"blog": 120, "product": 400, "category": 160, "page": 100, "home": 1}} for lg in ("zh", "en", "ja", "ko", "zh-hant")}
 (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)
 (ROOT / "site" / "data" / "index_status.json").write_text(json.dumps({"titles": {s: "示範文章：" + s for s in slugs}, "urls": ixu, "updated": "2026-12-09"}, ensure_ascii=False), encoding="utf-8")
-out = {"blog": blog, "sitemap": sitemap, "meta": {"site": "sc-domain:jsy-tea.com（示範資料）", "generated_at": "2026-12-09T06:17", "end": str(end), "cur": [D(27), str(end)], "prev": [D(55), D(28)],
+chs = ["Organic Search", "Direct", "Paid Search", "Organic Social", "Referral", "Cross-network", "Email"]
+m = lambda k: [k*1.0, k*0.8, k*0.6, round(k*random.uniform(.005, .03)), round(k*random.uniform(.005, .03))*1200]
+ga4 = {"channels": [[c, rg] + m(random.randint(300, 5000)) for c in chs for rg in ("cur", "prev")],
+       "ai_sources": [[src, rg] + m(random.randint(5, 120)) for src in ("chatgpt.com", "perplexity.ai", "gemini.google.com") for rg in ("cur", "prev")],
+       "daily_channel": [[D(i).replace("-", ""), c] + m(random.randint(50, 200)) for i in range(200) for c in ("Organic Search", "Direct")],
+       "daily_ai": [[D(i).replace("-", "")] + m(random.randint(0, 8)) for i in range(200)],
+       "landing_organic": [[f"/blog/posts/{sl}"] + m(random.randint(20, 900)) for sl in slugs],
+       "landing_ai": [[f"/blog/posts/{sl}"] + m(random.randint(1, 40)) for sl in slugs[:6]],
+       "device_channel": [[d, "Organic Search"] + m(random.randint(100, 3000)) for d in ("mobile", "desktop", "tablet")]}
+out = {"ga4": ga4, "gsc_device": [["MOBILE", 4000, 250000, 7.1], ["DESKTOP", 2200, 120000, 6.2], ["TABLET", 80, 6000, 8.0]],
+       "gsc_country": [["twn", 6000, 300000, 6.5], ["hkg", 300, 30000, 8.0], ["usa", 120, 20000, 12.1]], "blog": blog, "sitemap": sitemap, "meta": {"site": "sc-domain:jsy-tea.com（示範資料）", "generated_at": "2026-12-09T06:17", "end": str(end), "cur": [D(27), str(end)], "prev": [D(55), D(28)],
                 "trend_start": D(trend - 1), "baseline_label": CFG["baseline_label"], "alert_drop_threshold": 2},
        "daily": daily, "pages": pages, "lang": lang, "blog_lang": blog, "queries": queries, "tracked": tracked, "changes": changes}
 (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)

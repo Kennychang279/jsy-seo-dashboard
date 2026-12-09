@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>京盛宇 SEO 排名監測儀表板</title>
+<title>京盛宇 SEO・AEO・轉換監測儀表板</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{--g:#3d5a45;--g2:#5f7f67;--gl:#e7efe8;--bg:#f6f3ee;--card:#fff;--ink:#2b2b2b;--mut:#7a7a7a;--line:#ece7df;--red:#c0504d;--redl:#fbeaea;--amb:#b7791f;--ambl:#fdf3e1;--blue:#3b6fd8}
@@ -71,7 +71,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
 <header>
   <div class="logo">京</div>
   <div>
-    <h1>京盛宇（JSY Tea）SEO 排名監測儀表板</h1>
+    <h1>京盛宇（JSY Tea）SEO・AEO・轉換監測儀表板</h1>
     <div class="sub" id="range"></div>
     <div class="pill" id="sync"></div>
   </div>
@@ -79,6 +79,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
 <div id="err"></div>
 <nav id="nav">
   <button data-t="t1" class="on">🌏 多語系總覽</button>
+  <button data-t="tc">💰 流量與轉換</button>
   <button data-t="tb">📝 部落格</button>
   <button data-t="t2">📈 關鍵字排名追蹤</button>
   <button data-t="t3">🛠 12/8 改版追蹤</button>
@@ -101,6 +102,27 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
       <div><b>表 A：熱門頁面</b><div class="scroll"><table id="tPages"></table></div></div>
       <div><b>表 B：熱門搜尋詞</b><div class="scroll"><table id="tQueries"></table></div></div>
     </div>
+  </div>
+</section>
+
+<section class="tab" id="tc">
+  <div id="gaErr" class="insight" style="display:none"></div>
+  <div class="insight" id="convInsight"></div>
+  <div class="grid g3" id="convKpis"></div>
+  <div class="card" style="margin-top:14px"><h3>自然搜尋 vs AI 來源（AEO）趨勢</h3><div class="hint">GA4 工作階段與購買次數，7 日平均</div>
+    <div class="tools"><div class="seg" id="convRange"><button data-d="90" class="on">90 天</button><button data-d="180">180 天</button><button data-d="9999">全部</button></div><div class="seg" id="convMetric"><button data-d="2" class="on">工作階段</button><button data-d="5">購買次數</button><button data-d="6">營收</button></div></div>
+    <div style="height:280px;position:relative"><canvas id="convChart"></canvas></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>各通路轉換表現</h3><div class="hint">近 28 天，與前 28 天比較；轉換率 = 購買次數 ÷ 工作階段</div><div class="scroll"><table id="tChan"></table></div></div>
+    <div class="card"><h3>🤖 AI 來源明細（AEO）</h3><div class="hint">依來源網域辨識 ChatGPT、Perplexity、Gemini、Copilot、Claude 等</div><div class="scroll"><table id="tAI"></table></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>帶來流量與訂單的著陸頁</h3><div class="hint">近 28 天，依工作階段排序</div>
+    <div class="tools"><div class="seg" id="lpSeg"><button data-d="landing_organic" class="on">自然搜尋</button><button data-d="landing_ai">AI 來源</button></div></div>
+    <div class="scroll"><table id="tLP"></table></div></div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>自然搜尋：裝置</h3><div class="hint">GA4 工作階段與轉換率</div><table id="tDev"></table></div>
+    <div class="card"><h3>Search Console：裝置</h3><div class="hint">點擊、曝光、平均排名</div><table id="tGDev"></table></div>
+    <div class="card"><h3>Search Console：國家／地區</h3><div class="hint">前 20 名，依曝光</div><div class="scroll" style="max-height:300px"><table id="tCountry"></table></div></div>
   </div>
 </section>
 
@@ -142,7 +164,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <div class="card"><h3>🚨 警示</h3><div class="hint" id="alertHint"></div><div id="alerts"></div></div>
 </section>
 
-<footer>資料來源：Google Search Console API（sc-domain:jsy-tea.com）。每天台北時間早上 6 點自動更新；GSC 資料約有 2–3 天延遲。</footer>
+<footer>資料來源：Google Search Console API（sc-domain:jsy-tea.com）、GA4 Data API（京盛宇品牌官網）。每天台北時間早上 6 點自動更新；GSC 資料約有 2–3 天延遲。</footer>
 </div>
 
 <script>
@@ -184,7 +206,7 @@ async function load(){
   $('#range').innerHTML=`資料區間：${m.cur[0]} – ${m.cur[1]}（近 28 天，對比前 28 天）｜更新時間：<b>${m.generated_at.replace('T',' ')}</b>`;
   $('#sync').textContent=`GSC 數據已同步（${m.site}）`;
   try{IX=window.__IX_DATA__||await (await fetch('data/index_status.json?v='+Date.now())).json()}catch(e){IX={titles:{},urls:{}}}
-  renderOverview();renderBlog();renderKw();renderChanges();renderAlerts();
+  renderOverview();renderConv();renderBlog();renderKw();renderChanges();renderAlerts();
 }
 
 /* ---------- Tab 1 ---------- */
@@ -231,6 +253,49 @@ function renderOverview(){
   segBind('#langSeg',k=>{cur=k;draw()});$('#qSearch').oninput=draw;draw();
 }
 function segBind(sel,fn){document.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(sel+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.d)})}
+
+/* ---------- Conversion tab ---------- */
+const NT=n=>n==null?'—':'NT$'+Math.round(n).toLocaleString('en-US');
+const CVR=(t,s)=>s?(t/s*100).toFixed(2)+'%':'—';
+const CHN={'Organic Search':'自然搜尋','Paid Search':'付費搜尋','Direct':'直接流量','Organic Social':'自然社群','Paid Social':'付費社群','Referral':'推薦連結','Email':'電子郵件','Cross-network':'跨網路（PMax）','Display':'多媒體廣告','Organic Shopping':'自然購物','Paid Shopping':'付費購物','Unassigned':'未分類','Organic Video':'自然影片','Paid Video':'付費影片','Paid Other':'其他付費','Affiliates':'聯盟','SMS':'簡訊','Mobile Push Notifications':'推播'};
+function sumRows(rows,pred){const o={s:0,u:0,e:0,t:0,r:0};rows.filter(pred).forEach(x=>{const m=x.slice(-5);o.s+=m[0];o.u+=m[1];o.e+=m[2];o.t+=m[3];o.r+=m[4]});return o}
+function renderConv(){
+  $('#tGDev').innerHTML='<tr><th>裝置</th><th class="n">點擊</th><th class="n">曝光</th><th class="n">排名</th></tr>'+(D.gsc_device||[]).map(r=>`<tr><td>${{MOBILE:'手機',DESKTOP:'電腦',TABLET:'平板'}[r[0]]||r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${fmt(r[2])}</td><td class="n">${f1(r[3])}</td></tr>`).join('');
+  $('#tCountry').innerHTML='<tr><th>國家</th><th class="n">點擊</th><th class="n">曝光</th><th class="n">排名</th></tr>'+(D.gsc_country||[]).map(r=>`<tr><td>${esc(r[0].toUpperCase())}</td><td class="n">${fmt(r[1])}</td><td class="n">${fmt(r[2])}</td><td class="n">${f1(r[3])}</td></tr>`).join('');
+  const G=D.ga4;
+  if(!G){$('#gaErr').style.display='block';$('#gaErr').innerHTML='GA4 資料尚未接上'+(D.ga4_error?`：<span class="mono">${esc(D.ga4_error)}</span>`:'')+'。請確認授權碼包含 analytics.readonly 權限，且授權帳號能看到 GA4 資源。';return}
+  const ch=G.channels;const cur=r=>r[1]==='cur',prv=r=>r[1]==='prev';
+  const tot=sumRows(ch,cur),totP=sumRows(ch,prv),org=sumRows(ch,r=>cur(r)&&r[0]==='Organic Search'),orgP=sumRows(ch,r=>prv(r)&&r[0]==='Organic Search');
+  const ai=sumRows(G.ai_sources,cur),aiP=sumRows(G.ai_sources,prv);
+  const chg=(a,b)=>b?deltaTag((a-b)/b*100):'';
+  const card=(t,o,p,sub)=>`<div class="card kpi"><div class="top"><span>${t}</span><span class="path">${sub}</span></div><div class="big">${fmt(o.s)}<small>工作階段</small> ${chg(o.s,p.s)}</div>
+    <div class="row"><div>購買<b>${fmt(o.t)}</b></div><div>轉換率<b>${CVR(o.t,o.s)}</b></div><div>營收<b>${NT(o.r)}</b></div></div>
+    <div class="types"><span>前期轉換率 <b>${CVR(p.t,p.s)}</b></span><span>前期營收 <b>${NT(p.r)}</b></span></div></div>`;
+  $('#convKpis').innerHTML=card('🔍 自然搜尋（SEO）',org,orgP,'Organic Search')+card('🤖 AI 來源（AEO）',ai,aiP,'ChatGPT・Perplexity…')+card('🌐 全站',tot,totP,'所有通路');
+  $('#convInsight').innerHTML=`近 28 天自然搜尋帶來 <b>${fmt(org.s)}</b> 個工作階段、<b>${fmt(org.t)}</b> 筆訂單（佔全站訂單 ${tot.t?(org.t/tot.t*100).toFixed(1):0}%），轉換率 <b>${CVR(org.t,org.s)}</b>；全站轉換率 ${CVR(tot.t,tot.s)}。AI 來源 <b>${fmt(ai.s)}</b> 個工作階段、${fmt(ai.t)} 筆訂單。`;
+  // channel table
+  const names=[...new Set(ch.map(r=>r[0]))];const CR=names.map(n=>{const c=sumRows(ch,r=>cur(r)&&r[0]===n),p=sumRows(ch,r=>prv(r)&&r[0]===n);return {n,c,p}});
+  sortable($('#tChan'),CR,[{h:'通路',v:r=>r.n},{h:'工作階段',n:1,def:1,v:r=>r.c.s},{h:'vs 前期',n:1,v:r=>r.p.s?(r.c.s-r.p.s)/r.p.s:null},{h:'購買',n:1,v:r=>r.c.t},{h:'轉換率',n:1,v:r=>r.c.s?r.c.t/r.c.s:0},{h:'營收',n:1,v:r=>r.c.r}],
+    r=>`<tr><td>${CHN[r.n]||esc(r.n)}</td><td class="n"><b>${fmt(r.c.s)}</b></td><td class="n">${r.p.s?deltaTag((r.c.s-r.p.s)/r.p.s*100):'—'}</td><td class="n">${fmt(r.c.t)}</td><td class="n">${CVR(r.c.t,r.c.s)}</td><td class="n">${NT(r.c.r)}</td></tr>`);
+  const an=[...new Set(G.ai_sources.map(r=>r[0]))];const AR=an.map(n=>({n,c:sumRows(G.ai_sources,r=>cur(r)&&r[0]===n),p:sumRows(G.ai_sources,r=>prv(r)&&r[0]===n)}));
+  if(AR.length)sortable($('#tAI'),AR,[{h:'來源',v:r=>r.n},{h:'工作階段',n:1,def:1,v:r=>r.c.s},{h:'前期',n:1,v:r=>r.p.s},{h:'購買',n:1,v:r=>r.c.t},{h:'轉換率',n:1,v:r=>r.c.s?r.c.t/r.c.s:0},{h:'營收',n:1,v:r=>r.c.r}],
+    r=>`<tr><td class="mono">${esc(r.n)}</td><td class="n"><b>${fmt(r.c.s)}</b></td><td class="n">${fmt(r.p.s)}</td><td class="n">${fmt(r.c.t)}</td><td class="n">${CVR(r.c.t,r.c.s)}</td><td class="n">${NT(r.c.r)}</td></tr>`);
+  else $('#tAI').innerHTML='<tr><td class="empty">近 56 天沒有 AI 來源流量</td></tr>';
+  // landing pages
+  let lp='landing_organic';const drawLP=()=>{const R=(G[lp]||[]).map(r=>({p:r[0],s:r[1],t:r[4],r:r[5]}));
+    sortable($('#tLP'),R,[{h:'著陸頁',v:r=>r.p},{h:'工作階段',n:1,def:1,v:r=>r.s},{h:'購買',n:1,v:r=>r.t},{h:'轉換率',n:1,v:r=>r.s?r.t/r.s:0},{h:'營收',n:1,v:r=>r.r}],
+      r=>`<tr><td class="mono"><a href="https://www.jsy-tea.com${esc(r.p)}" target="_blank">${esc(decodeURIComponent(r.p).slice(0,80))}</a></td><td class="n"><b>${fmt(r.s)}</b></td><td class="n">${fmt(r.t)}</td><td class="n">${CVR(r.t,r.s)}</td><td class="n">${NT(r.r)}</td></tr>`)};
+  segBind('#lpSeg',d=>{lp=d;drawLP()});drawLP();
+  // device (organic)
+  const dv=['mobile','desktop','tablet'];$('#tDev').innerHTML='<tr><th>裝置</th><th class="n">工作階段</th><th class="n">購買</th><th class="n">轉換率</th></tr>'+dv.map(d=>{const o=sumRows(G.device_channel,r=>r[0]===d&&r[1]==='Organic Search');return o.s?`<tr><td>${{mobile:'手機',desktop:'電腦',tablet:'平板'}[d]}</td><td class="n">${fmt(o.s)}</td><td class="n">${fmt(o.t)}</td><td class="n">${CVR(o.t,o.s)}</td></tr>`:''}).join('');
+  // trend
+  const byDay={};G.daily_channel.forEach(r=>{if(r[1]!=='Organic Search')return;byDay[r[0]]=r});const aiDay={};G.daily_ai.forEach(r=>aiDay[r[0]]=r);
+  const days=[...new Set([...Object.keys(byDay),...Object.keys(aiDay)])].sort();
+  let range=90,met=2;const drawT=()=>{const L=days.slice(-range);const idx={2:0,5:3,6:4}[met];const val=(o,d)=>o[d]?o[d].slice(-5)[idx]:0;
+    const ma=(o)=>L.map((d,i)=>{let s=0,n=0;for(let j=Math.max(0,i-6);j<=i;j++){s+=val(o,L[j]);n++}return s/n});
+    charts.conv?.destroy();charts.conv=new Chart($('#convChart'),{type:'line',data:{labels:L.map(d=>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)),datasets:[{label:'自然搜尋',data:ma(byDay),borderColor:'#3d5a45',pointRadius:0,tension:.3,yAxisID:'y'},{label:'AI 來源',data:ma(aiDay),borderColor:'#7c4dff',pointRadius:0,tension:.3,yAxisID:'y1'}]},options:{interaction:{mode:'index',intersect:false},scales:{x:{ticks:{maxTicksLimit:8}},y:{title:{display:true,text:'自然搜尋'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'AI 來源'}}}}})};
+  segBind('#convRange',d=>{range=+d;drawT()});segBind('#convMetric',d=>{met=+d;drawT()});drawT();
+}
 
 /* ---------- Blog tab ---------- */
 const BL=['zh','en','ja','ko'];const BLN={zh:'中',en:'EN',ja:'JA',ko:'KO'};

@@ -8,6 +8,8 @@
   "baseline_label": "2026/12/01–12/06 基準",
   "pages_base_url": "https://kennychang279.github.io/jsy-seo-dashboard/",
   "inspect_per_day": 200,
+  "ga4_property": "374520947",
+  "currency": "TWD",
   "tracked_keywords": [
     {
       "q": "金萱茶",
