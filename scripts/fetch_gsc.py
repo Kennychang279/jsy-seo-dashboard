@@ -198,7 +198,7 @@ def main():
         start = max(trend_start, d0 - timedelta(days=56))
         f = [{"dimension": "page", "operator": "equals", "expression": CONFIG["site_origin"] + ch["path"]}]
         days = query(start, end, ["date"], f)
-        top_q = query(max(d0, cur_start), end, ["query"], f, row_limit=10, max_rows=10)
+        top_q = query(max(d0, cur_start), end, ["query"], f, row_limit=10, max_rows=10) if max(d0, cur_start) <= end else []
         changes.append({**ch,
                         "daily": [[r["keys"][0], r["clicks"], r["impressions"], r4(r["position"])] for r in days],
                         "top_queries": [[r["keys"][0], r["clicks"], r["impressions"], r4(r["position"])] for r in top_q]})
