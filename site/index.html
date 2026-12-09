@@ -211,7 +211,7 @@ let KW=[];
 function kwStats(){
   const end=D.meta.end;const l7=addDays(end,-6),p7e=addDays(end,-7),p7=addDays(end,-13);
   KW=D.tracked.map(t=>{const a=wavg(t.daily,l7,end),b=wavg(t.daily,p7,p7e),w=wavg(t.daily,D.meta.cur[0],end);
-    const totalImp=t.pages.reduce((s,p)=>s+p[2],0);const rivals=t.pages.filter(p=>totalImp&&p[2]/totalImp>=0.15);
+    const totalImp=t.pages.reduce((s,p)=>s+p[2],0);const grp={};t.pages.forEach(p=>{const k=p[0].replace(/^\/(en|ja|ko|zh-hant)(?=\/)/,'');grp[k]=(grp[k]||0)+p[2]});const rivals=Object.entries(grp).filter(([k,v])=>totalImp&&v/totalImp>=0.15).map(([k,v])=>[k,0,v]);
     const best=t.pages[0];
     const drop=(a.pos!=null&&b.pos!=null)?a.pos-b.pos:null;
     const vsBase=(a.pos!=null&&t.baseline!=null)?a.pos-t.baseline:null;
@@ -236,7 +236,7 @@ function renderKw(){
   function chart(){const t=KW.find(k=>k.q===sel);if(!t)return;$('#kwChartTitle').textContent=`排名走勢：${t.q}`;
     const start=addDays(D.meta.end,-(Math.min(days,9999))+1);const map=Object.fromEntries(t.daily.map(r=>[r[0],r]));
     const labels=[];for(let d=days>=9999?D.meta.trend_start:start;d<=D.meta.end;d=addDays(d,1))labels.push(d);
-    const pos=labels.map(d=>map[d]?map[d][3]:null);
+    const pos=labels.map(d=>map[d]&&map[d][2]>0?map[d][3]:null);
     const ma=labels.map((d,i)=>{const w=wavg(t.daily,addDays(d,-6),d);return w.pos});
     const chIdx=labels.indexOf('2026-12-08');
     charts.kw?.destroy();
@@ -263,7 +263,7 @@ function renderChanges(){
       <div style="height:130px;position:relative"><canvas id="chg${i}"></canvas></div>
       ${c.top_queries.length?`<div style="margin-top:8px"><b style="font-size:12px">改版後主要搜尋詞</b><table>${c.top_queries.slice(0,5).map(q=>`<tr><td>${esc(q[0])}</td><td class="n">${fmt(q[2])} 曝光</td><td class="n">#${f1(q[3])}</td></tr>`).join('')}</table></div>`:''}</div>`}).join('');
   D.changes.forEach((c,i)=>{const labels=c.daily.map(r=>r[0]);const idx=labels.findIndex(d=>d>=c.date);
-    new Chart($('#chg'+i),{type:'bar',data:{labels,datasets:[{type:'bar',label:'曝光',data:c.daily.map(r=>r[2]),backgroundColor:labels.map(d=>d>=c.date?'#9db8a3':'#e3ddd2'),yAxisID:'y'},{type:'line',label:'排名',data:c.daily.map(r=>r[3]),borderColor:'#3d5a45',pointRadius:0,yAxisID:'y1',tension:.3}]},
+    new Chart($('#chg'+i),{type:'bar',data:{labels,datasets:[{type:'bar',label:'曝光',data:c.daily.map(r=>r[2]),backgroundColor:labels.map(d=>d>=c.date?'#9db8a3':'#e3ddd2'),yAxisID:'y'},{type:'line',label:'排名',data:c.daily.map(r=>r[2]>0?r[3]:null),spanGaps:true,borderColor:'#3d5a45',pointRadius:0,yAxisID:'y1',tension:.3}]},
       options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false},y1:{reverse:true,position:'right',ticks:{font:{size:10}}}}}})});
   $('#chgInsight').innerHTML=n?`12/8 改版共 ${D.changes.length} 個頁面，其中 <b>${better}</b> / ${n} 頁平均排名比改版前進步。改版未滿 2 週時波動大，建議以 2–4 週後的數字為準。`:'改版資料累積中。';
 }
