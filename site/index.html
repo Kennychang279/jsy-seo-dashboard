@@ -516,7 +516,7 @@ function kwStats(){
     const AL=D.meta.alert||{};const share=AL.cannibal_share??0.15,cMin=AL.cannibal_min_imp??0;
     const totalImp=t.pages.reduce((s,p)=>s+p[2],0);const grp={};t.pages.forEach(p=>{const k=p[0].replace(/^\/(en|ja|ko|zh-hant)(?=\/)/,'');grp[k]=(grp[k]||0)+p[2]});
     let rivals=totalImp>=cMin?Object.entries(grp).filter(([k,v])=>totalImp&&v/totalImp>=share).map(([k,v])=>[k,0,v]):[];
-    const okPair=rivals.length===2&&(AL.cannibal_ok||[]).some(pr=>rivals.every(r=>pr.includes(r[0])));
+    const okPair=rivals.length>=2&&rivals.every((a,i)=>rivals.every((b,j)=>j<=i||(AL.cannibal_ok||[]).some(pr=>pr.includes(a[0])&&pr.includes(b[0]))));
     const best=t.pages[0];
     const rMin=(D.meta.alert||{}).rank_min_imp??0;const enough=a.i>=rMin&&b.i>=rMin;
     const drop=(a.pos!=null&&b.pos!=null)?a.pos-b.pos:null;
@@ -614,7 +614,7 @@ function renderAlerts(){
   const AL=D.meta.alert||{};const T=D.meta.alert_drop_threshold;
   const age=Math.round((new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'}))-new Date(D.meta.end))/864e5);
   if(age>(AL.stale_days??5))out.push(['t-red','資料沒有更新',`最新 GSC 資料停在 ${D.meta.end}（${age} 天前）`,'到 GitHub 的 Actions 頁看每日更新是否失敗；常見原因是 Google 授權過期。']);
-  const mainOf=k=>{const r=k.rivals.map(x=>x[0]);const know=/是什麼|怎麼|差別|比例|功效|意思/.test(k.q);const blog=r.find(x=>x.startsWith('/blog/')),page=r.find(x=>x.startsWith('/pages/'));return know?(blog||r[0]):(page||r[0])};
+  const mainOf=k=>{const mp=(AL.main_pages||{})[k.q];if(mp)return mp;const r=k.rivals.map(x=>x[0]);const know=/是什麼|怎麼|差別|比例|功效|意思/.test(k.q);const blog=r.find(x=>x.startsWith('/blog/')),page=r.find(x=>x.startsWith('/pages/'));return know?(blog||r[0]):(page||r[0])};
   KW.forEach(k=>{if(k.enough&&k.drop!=null&&k.drop>=T)out.push(['t-red','排名下滑',`「${k.q}」近 7 天平均 ${f1(k.l7)}，比前 7 天退步 ${k.drop.toFixed(1)} 名`,`檢查主要頁面 ${k.best?k.best[0]:''} 最近是否被改過（標題、開頭、商品區塊）；用無痕視窗搜尋這個字，看排在前面的頁面回答了什麼我們沒寫到的內容，補進開頭或 FAQ。`]);
     if(k.enough&&k.vsBase!=null&&k.vsBase>=T)out.push(['t-red','低於基準',`「${k.q}」近 7 天 ${f1(k.l7)}，比基準 ${k.baseline} 差 ${k.vsBase.toFixed(1)} 名`,`和「排名下滑」同樣處理；若剛改版未滿 2 週，可先觀察。`]);
     if(k.rivals.length>=2&&!k.okPair){const mn=mainOf(k);out.push(['t-amb','多頁互搶',`「${k.q}」有 ${k.rivals.length} 個頁面各佔 ${Math.round((AL.cannibal_share??0.15)*100)}% 以上曝光：${k.rivals.map(r=>r[0]).join('、')}`,`建議主頁：${mn}。其他頁面的 SEO 標題與 H1 拿掉「${k.q}」，內文加一句連結到主頁；確定是分工（知識 vs 購買）就加到 config 的 cannibal_ok。`])}

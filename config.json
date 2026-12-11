@@ -237,6 +237,14 @@
       [
         "/blog/posts/mountaintea-meaning",
         "/pages/alpine-tea"
+      ],
+      [
+        "/blog/posts/tea-plantation",
+        "/blog/posts/mountaintea-meaning"
+      ],
+      [
+        "/blog/posts/tea-plantation",
+        "/pages/alpine-tea"
       ]
     ],
     "lang_drop": 0.2,
@@ -245,6 +253,13 @@
     "lang_skip": [
       "zh-hant"
     ],
-    "stale_days": 5
+    "stale_days": 5,
+    "main_pages": {
+      "四季春": "/blog/posts/si-ji-chun-tea",
+      "東方美人茶是什麼茶": "/blog/posts/oriental-beauty",
+      "高山烏龍茶": "/pages/alpine-tea",
+      "高山茶": "/blog/posts/mountaintea-meaning",
+      "梨山茶": "/pages/divine-lishan-oolong"
+    }
   }
 }
