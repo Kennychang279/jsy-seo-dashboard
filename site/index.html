@@ -549,7 +549,7 @@ function renderKw(){
     charts.kw=new Chart($('#kwChart'),{type:'line',data:{labels,datasets:[{label:'每日排名',data:pos,borderColor:'#c9c2b6',pointRadius:2,showLine:false},{label:'7 日平均',data:ma,borderColor:'#3d5a45',pointRadius:0,tension:.3,spanGaps:true},...(t.baseline!=null?[{label:'基準 '+t.baseline,data:labels.map(()=>t.baseline),borderColor:'#999',borderDash:[6,4],pointRadius:0}]:[])]},
       options:{interaction:{mode:'index',intersect:false},scales:{y:{reverse:true,suggestedMin:1,title:{display:true,text:'排名'}},x:{ticks:{maxTicksLimit:10}}},plugins:{legend:{position:'bottom'}}},
       plugins:[{id:'mark',afterDraw(c){const a=c.chartArea,g=c.ctx;chDays.forEach((ix,n)=>{const x=c.scales.x.getPixelForValue(ix);g.save();g.strokeStyle='#c0504d';g.setLineDash([4,3]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.fillStyle='#c0504d';g.font='11px sans-serif';const d=labels[ix].slice(5).replace('-','/').replace(/^0/,'');g.fillText(d,x+3,a.top+12+n*12);g.restore()})}}]});
-    $('#kwPages').innerHTML=t.pages.length?`<b>近 28 天出現在這個字的頁面</b>${t.rivals.length>=2?' <span class="tag t-amb">有 '+t.rivals.length+' 頁各佔 15% 以上曝光，可能互搶</span>':''}<table style="margin-top:6px"><tr><th>頁面</th><th class="n">點擊</th><th class="n">曝光</th><th class="n">排名</th></tr>${t.pages.map(p=>`<tr><td class="mono">${esc(p[0])}</td><td class="n">${fmt(p[1])}</td><td class="n">${fmt(p[2])}</td><td class="n">${f1(p[3])}</td></tr>`).join('')}</table>`:'<div class="empty">近 28 天沒有曝光資料</div>';
+    $('#kwPages').innerHTML=t.pages.length?`<b>近 28 天出現在這個字的頁面</b>${t.rivals.length>=2?' <span class="tag t-amb">有 '+t.rivals.length+' 頁各佔 '+Math.round(((D.meta.alert||{}).cannibal_share??0.15)*100)+'% 以上曝光，可能互搶</span>':''}<table style="margin-top:6px"><tr><th>頁面</th><th class="n">點擊</th><th class="n">曝光</th><th class="n">排名</th></tr>${t.pages.map(p=>`<tr><td class="mono">${esc(p[0])}</td><td class="n">${fmt(p[1])}</td><td class="n">${fmt(p[2])}</td><td class="n">${f1(p[3])}</td></tr>`).join('')}</table>`:'<div class="empty">近 28 天沒有曝光資料</div>';
   }
   chart();
 }
@@ -582,7 +582,7 @@ function renderAlerts(){
   if(age>(AL.stale_days??5))out.push(['t-red','資料沒有更新',`最新 GSC 資料停在 ${D.meta.end}（${age} 天前），請檢查 GitHub Actions 每日更新是否失敗`]);
   KW.forEach(k=>{if(k.enough&&k.drop!=null&&k.drop>=T)out.push(['t-red','排名下滑',`「${k.q}」近 7 天平均 ${f1(k.l7)}，比前 7 天退步 ${k.drop.toFixed(1)} 名`]);
     if(k.enough&&k.vsBase!=null&&k.vsBase>=T)out.push(['t-red','低於基準',`「${k.q}」近 7 天 ${f1(k.l7)}，比基準 ${k.baseline} 差 ${k.vsBase.toFixed(1)} 名`]);
-    if(k.rivals.length>=2&&!k.okPair)out.push(['t-amb','多頁互搶',`「${k.q}」有 ${k.rivals.length} 個頁面各佔 15% 以上曝光：${k.rivals.map(r=>r[0]).join('、')}`]);
+    if(k.rivals.length>=2&&!k.okPair)out.push(['t-amb','多頁互搶',`「${k.q}」有 ${k.rivals.length} 個頁面各佔 ${Math.round((AL.cannibal_share??0.15)*100)}% 以上曝光：${k.rivals.map(r=>r[0]).join('、')}`]);
     if(k.l7!=null&&k.l7<=3&&k.baseline!=null&&k.baseline>3)out.push(['t-grn','進入前三',`「${k.q}」近 7 天平均 ${f1(k.l7)}（基準 ${k.baseline}）`]);});
   const L=D.lang,ld=AL.lang_drop??0.2,ly=AL.lang_yoy_drop??0.15,lm=AL.lang_min_clicks??50,skip=AL.lang_skip||[];
   Object.entries(L).forEach(([k,v])=>{if(v.prev_clicks<lm||v.clicks>=v.prev_clicks*(1-ld))return;
