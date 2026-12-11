@@ -300,6 +300,7 @@ def main():
             "trend_start": str(trend_start),
             "baseline_label": CONFIG["baseline_label"],
             "alert_drop_threshold": CONFIG["alert_drop_threshold"],
+            "alert": CONFIG.get("alert", {}),
             "ga4_property": CONFIG.get("ga4_property"),
             "oauth_client_id": CONFIG.get("oauth_web_client_id"),
         }
@@ -328,6 +329,7 @@ def main():
 
     cur_pages, prev_pages = page_map(cur_start, end), page_map(prev_start, prev_end)
     lang_tot = defaultdict(lambda: {"clicks": 0, "imp": 0, "pages": 0, "prev_clicks": 0, "prev_imp": 0,
+                                    "yoy_clicks": 0, "yoy_imp": 0,
                                     "types": defaultdict(lambda: [0, 0, 0])})
     blog_tot = defaultdict(lambda: {"clicks": 0, "imp": 0, "pages": 0})
     pages = []
@@ -351,6 +353,14 @@ def main():
         lg = lang_of(p)
         lang_tot[lg]["prev_clicks"] += r["clicks"]
         lang_tot[lg]["prev_imp"] += r["impressions"]
+    # Same window one year earlier (364 days keeps weekdays aligned), to tell seasonality from real drops
+    try:
+        for p, r in page_map(cur_start - timedelta(days=364), end - timedelta(days=364)).items():
+            lg = lang_of(p)
+            lang_tot[lg]["yoy_clicks"] += r["clicks"]
+            lang_tot[lg]["yoy_imp"] += r["impressions"]
+    except Exception as e:  # noqa: BLE001
+        print("yoy pages failed", e)
     pages.sort(key=lambda x: -x[3])
     out["pages"] = pages[:1500]
     out["lang"] = lang_tot

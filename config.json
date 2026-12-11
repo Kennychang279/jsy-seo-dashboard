@@ -102,6 +102,22 @@
     {
       "q": "鐵觀音怎麼泡",
       "baseline": null
+    },
+    {
+      "q": "高山茶",
+      "baseline": null
+    },
+    {
+      "q": "高山茶推薦",
+      "baseline": null
+    },
+    {
+      "q": "冷泡茶推薦",
+      "baseline": null
+    },
+    {
+      "q": "老茶",
+      "baseline": null
     }
   ],
   "changes": [
@@ -158,7 +174,77 @@
       "path": "/pages/alpine-tea",
       "label": "高山茶主頁",
       "note": "首頁輪播導入、lishan-dayuling 301"
+    },
+    {
+      "date": "2026-12-09",
+      "path": "/pages/divine-lishan-oolong",
+      "label": "神之梨山茶（改為梨山茶主頁）",
+      "note": "新版格式、加入清香梨山烏龍比較表與商品，SEO 標題改主打「梨山茶」"
+    },
+    {
+      "date": "2026-12-09",
+      "path": "/pages/wuyi-duo",
+      "label": "台灣武夷雙星",
+      "note": "新版格式、改 SEO 標題"
+    },
+    {
+      "date": "2026-12-09",
+      "path": "/pages/good-aged-tea",
+      "label": "窖藏老茶",
+      "note": "新版格式，改為窖藏老茶主題"
+    },
+    {
+      "date": "2026-12-09",
+      "path": "/pages/fushoushan-oolong-tea",
+      "label": "福壽山",
+      "note": "新版格式（商品待冬茶上架）"
+    },
+    {
+      "date": "2026-12-09",
+      "path": "/pages/jingsyuan",
+      "label": "金萱（茶頁）",
+      "note": "按鈕改導向金萱文章；3 款金萱商品 FAQ 加文章連結"
+    },
+    {
+      "date": "2026-12-10",
+      "path": "/pages/alpine-tea",
+      "label": "高山茶推薦",
+      "note": "新版格式：四大茶區比較表、FAQ、SEO 標題加入大禹嶺"
+    },
+    {
+      "date": "2026-12-10",
+      "path": "/pages/cold-brew-tea",
+      "label": "冷泡茶推薦",
+      "note": "改為全年版：3 步驟、適合冷泡茶款比較表、FAQ，新增英日韓"
+    },
+    {
+      "date": "2026-12-10",
+      "path": "/pages/jsy-uniqlo",
+      "label": "聯名：UNIQLO",
+      "note": "改版＋UTme 新圖案、四語"
     }
   ],
-  "oauth_web_client_id": "932689744602-pph8hqvhqhsnl6g78gpjfroft9au54g9.apps.googleusercontent.com"
+  "oauth_web_client_id": "932689744602-pph8hqvhqhsnl6g78gpjfroft9au54g9.apps.googleusercontent.com",
+  "alert": {
+    "rank_min_imp": 100,
+    "cannibal_share": 0.25,
+    "cannibal_min_imp": 100,
+    "cannibal_ok": [
+      [
+        "/blog/posts/cold-brew-tea",
+        "/pages/cold-brew-tea"
+      ],
+      [
+        "/blog/posts/mountaintea-meaning",
+        "/pages/alpine-tea"
+      ]
+    ],
+    "lang_drop": 0.2,
+    "lang_yoy_drop": 0.15,
+    "lang_min_clicks": 50,
+    "lang_skip": [
+      "zh-hant"
+    ],
+    "stale_days": 5
+  }
 }

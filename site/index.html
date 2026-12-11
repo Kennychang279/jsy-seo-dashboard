@@ -88,7 +88,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <button data-t="tu">🔗 UTM 成效</button>
   <button data-t="tb">📝 部落格</button>
   <button data-t="t2">📈 關鍵字排名追蹤</button>
-  <button data-t="t3">🛠 12/8 改版追蹤</button>
+  <button data-t="t3">🛠 改版追蹤</button>
   <button data-t="t4">🚨 警示<span class="badge" id="alertCount" style="display:none"></span></button>
 </nav>
 
@@ -170,7 +170,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
     <div class="scroll" style="max-height:none"><table id="tKw"></table></div>
   </div>
   <div class="card" style="margin-top:14px">
-    <h3 id="kwChartTitle">排名走勢</h3><div class="hint">每日平均排名（越上面越好）＋ 7 日平均；灰色虛線為基準，紅色直線為 12/8 改版日</div>
+    <h3 id="kwChartTitle">排名走勢</h3><div class="hint">每日平均排名（越上面越好）＋ 7 日平均；灰色虛線為基準，紅色直線為改版日</div>
     <div class="tools"><div class="seg" id="kwRange"><button data-d="60" class="on">60 天</button><button data-d="180">180 天</button><button data-d="9999">全部</button></div></div>
     <div style="height:300px;position:relative"><canvas id="kwChart"></canvas></div>
     <div id="kwPages" style="margin-top:14px"></div>
@@ -511,17 +511,23 @@ let KW=[];
 function kwStats(){
   const end=D.meta.end;const l7=addDays(end,-6),p7e=addDays(end,-7),p7=addDays(end,-13);
   KW=D.tracked.map(t=>{const a=wavg(t.daily,l7,end),b=wavg(t.daily,p7,p7e),w=wavg(t.daily,D.meta.cur[0],end);
-    const totalImp=t.pages.reduce((s,p)=>s+p[2],0);const grp={};t.pages.forEach(p=>{const k=p[0].replace(/^\/(en|ja|ko|zh-hant)(?=\/)/,'');grp[k]=(grp[k]||0)+p[2]});const rivals=Object.entries(grp).filter(([k,v])=>totalImp&&v/totalImp>=0.15).map(([k,v])=>[k,0,v]);
+    const AL=D.meta.alert||{};const share=AL.cannibal_share??0.15,cMin=AL.cannibal_min_imp??0;
+    const totalImp=t.pages.reduce((s,p)=>s+p[2],0);const grp={};t.pages.forEach(p=>{const k=p[0].replace(/^\/(en|ja|ko|zh-hant)(?=\/)/,'');grp[k]=(grp[k]||0)+p[2]});
+    let rivals=totalImp>=cMin?Object.entries(grp).filter(([k,v])=>totalImp&&v/totalImp>=share).map(([k,v])=>[k,0,v]):[];
+    const okPair=rivals.length===2&&(AL.cannibal_ok||[]).some(pr=>rivals.every(r=>pr.includes(r[0])));
     const best=t.pages[0];
+    const rMin=(D.meta.alert||{}).rank_min_imp??0;const enough=a.i>=rMin&&b.i>=rMin;
     const drop=(a.pos!=null&&b.pos!=null)?a.pos-b.pos:null;
     const vsBase=(a.pos!=null&&t.baseline!=null)?a.pos-t.baseline:null;
     const status=[];
     if(a.pos!=null&&a.pos<=3)status.push('<span class="tag t-grn">前三</span>');
-    if(drop!=null&&drop>=D.meta.alert_drop_threshold)status.push('<span class="tag t-red">週退步</span>');
-    if(vsBase!=null&&vsBase>=D.meta.alert_drop_threshold)status.push('<span class="tag t-red">低於基準</span>');
-    if(rivals.length>=2)status.push('<span class="tag t-amb">多頁互搶</span>');
+    if(enough&&drop!=null&&drop>=D.meta.alert_drop_threshold)status.push('<span class="tag t-red">週退步</span>');
+    if(enough&&vsBase!=null&&vsBase>=D.meta.alert_drop_threshold)status.push('<span class="tag t-red">低於基準</span>');
+    if(rivals.length>=2&&!okPair)status.push('<span class="tag t-amb">多頁互搶</span>');
+    if(okPair)status.push('<span class="tag t-zh">分工頁</span>');
+    if(!enough&&a.pos!=null)status.push('<span class="tag t-zh">曝光少</span>');
     if(t.baseline==null)status.push('<span class="tag t-zh">新追蹤</span>');
-    return {...t,l7:a.pos,p7:b.pos,drop,vsBase,imp:w.i,clk:w.c,best,rivals,status};
+    return {...t,l7:a.pos,p7:b.pos,drop,vsBase,imp:w.i,clk:w.c,best,rivals,okPair,enough,status};
   });
 }
 function renderKw(){
@@ -538,11 +544,11 @@ function renderKw(){
     const labels=[];for(let d=days>=9999?D.meta.trend_start:start;d<=D.meta.end;d=addDays(d,1))labels.push(d);
     const pos=labels.map(d=>map[d]&&map[d][2]>0?map[d][3]:null);
     const ma=labels.map((d,i)=>{const w=wavg(t.daily,addDays(d,-6),d);return w.pos});
-    const chIdx=labels.indexOf('2026-12-08');
+    const chDays=[...new Set(D.changes.map(c=>c.date))].map(d=>labels.indexOf(d)).filter(i=>i>=0);
     charts.kw?.destroy();
     charts.kw=new Chart($('#kwChart'),{type:'line',data:{labels,datasets:[{label:'每日排名',data:pos,borderColor:'#c9c2b6',pointRadius:2,showLine:false},{label:'7 日平均',data:ma,borderColor:'#3d5a45',pointRadius:0,tension:.3,spanGaps:true},...(t.baseline!=null?[{label:'基準 '+t.baseline,data:labels.map(()=>t.baseline),borderColor:'#999',borderDash:[6,4],pointRadius:0}]:[])]},
       options:{interaction:{mode:'index',intersect:false},scales:{y:{reverse:true,suggestedMin:1,title:{display:true,text:'排名'}},x:{ticks:{maxTicksLimit:10}}},plugins:{legend:{position:'bottom'}}},
-      plugins:[{id:'mark',afterDraw(c){if(chIdx<0)return;const x=c.scales.x.getPixelForValue(chIdx),a=c.chartArea,g=c.ctx;g.save();g.strokeStyle='#c0504d';g.setLineDash([4,3]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.fillStyle='#c0504d';g.font='11px sans-serif';g.fillText('12/8 改版',x+4,a.top+12);g.restore()}}]});
+      plugins:[{id:'mark',afterDraw(c){const a=c.chartArea,g=c.ctx;chDays.forEach((ix,n)=>{const x=c.scales.x.getPixelForValue(ix);g.save();g.strokeStyle='#c0504d';g.setLineDash([4,3]);g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.fillStyle='#c0504d';g.font='11px sans-serif';const d=labels[ix].slice(5).replace('-','/').replace(/^0/,'');g.fillText(d,x+3,a.top+12+n*12);g.restore()})}}]});
     $('#kwPages').innerHTML=t.pages.length?`<b>近 28 天出現在這個字的頁面</b>${t.rivals.length>=2?' <span class="tag t-amb">有 '+t.rivals.length+' 頁各佔 15% 以上曝光，可能互搶</span>':''}<table style="margin-top:6px"><tr><th>頁面</th><th class="n">點擊</th><th class="n">曝光</th><th class="n">排名</th></tr>${t.pages.map(p=>`<tr><td class="mono">${esc(p[0])}</td><td class="n">${fmt(p[1])}</td><td class="n">${fmt(p[2])}</td><td class="n">${f1(p[3])}</td></tr>`).join('')}</table>`:'<div class="empty">近 28 天沒有曝光資料</div>';
   }
   chart();
@@ -565,20 +571,29 @@ function renderChanges(){
   D.changes.forEach((c,i)=>{const labels=c.daily.map(r=>r[0]);const idx=labels.findIndex(d=>d>=c.date);
     new Chart($('#chg'+i),{type:'bar',data:{labels,datasets:[{type:'bar',label:'曝光',data:c.daily.map(r=>r[2]),backgroundColor:labels.map(d=>d>=c.date?'#9db8a3':'#e3ddd2'),yAxisID:'y'},{type:'line',label:'排名',data:c.daily.map(r=>r[2]>0?r[3]:null),spanGaps:true,borderColor:'#3d5a45',pointRadius:0,yAxisID:'y1',tension:.3}]},
       options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false},y1:{reverse:true,position:'right',ticks:{font:{size:10}}}}}})});
-  $('#chgInsight').innerHTML=n?`12/8 改版共 ${D.changes.length} 個頁面，其中 <b>${better}</b> / ${n} 頁平均排名比改版前進步。改版未滿 2 週時波動大，建議以 2–4 週後的數字為準。`:'改版資料累積中。';
+  $('#chgInsight').innerHTML=n?`目前追蹤 ${D.changes.length} 個改版項目，其中 <b>${better}</b> / ${n} 頁平均排名比改版前進步。改版未滿 2 週時波動大，建議以 2–4 週後的數字為準。`:'改版資料累積中。';
 }
 
 /* ---------- Tab 4 ---------- */
 function renderAlerts(){
   const out=[];
-  KW.forEach(k=>{if(k.drop!=null&&k.drop>=D.meta.alert_drop_threshold)out.push(['t-red','排名下滑',`「${k.q}」近 7 天平均 ${f1(k.l7)}，比前 7 天退步 ${k.drop.toFixed(1)} 名`]);
-    if(k.vsBase!=null&&k.vsBase>=D.meta.alert_drop_threshold)out.push(['t-red','低於基準',`「${k.q}」近 7 天 ${f1(k.l7)}，比基準 ${k.baseline} 差 ${k.vsBase.toFixed(1)} 名`]);
-    if(k.rivals.length>=2)out.push(['t-amb','多頁互搶',`「${k.q}」有 ${k.rivals.length} 個頁面各佔 15% 以上曝光：${k.rivals.map(r=>r[0]).join('、')}`]);
+  const AL=D.meta.alert||{};const T=D.meta.alert_drop_threshold;
+  const age=Math.round((new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'}))-new Date(D.meta.end))/864e5);
+  if(age>(AL.stale_days??5))out.push(['t-red','資料沒有更新',`最新 GSC 資料停在 ${D.meta.end}（${age} 天前），請檢查 GitHub Actions 每日更新是否失敗`]);
+  KW.forEach(k=>{if(k.enough&&k.drop!=null&&k.drop>=T)out.push(['t-red','排名下滑',`「${k.q}」近 7 天平均 ${f1(k.l7)}，比前 7 天退步 ${k.drop.toFixed(1)} 名`]);
+    if(k.enough&&k.vsBase!=null&&k.vsBase>=T)out.push(['t-red','低於基準',`「${k.q}」近 7 天 ${f1(k.l7)}，比基準 ${k.baseline} 差 ${k.vsBase.toFixed(1)} 名`]);
+    if(k.rivals.length>=2&&!k.okPair)out.push(['t-amb','多頁互搶',`「${k.q}」有 ${k.rivals.length} 個頁面各佔 15% 以上曝光：${k.rivals.map(r=>r[0]).join('、')}`]);
     if(k.l7!=null&&k.l7<=3&&k.baseline!=null&&k.baseline>3)out.push(['t-grn','進入前三',`「${k.q}」近 7 天平均 ${f1(k.l7)}（基準 ${k.baseline}）`]);});
-  const L=D.lang;Object.entries(L).forEach(([k,v])=>{if(v.prev_clicks>=50&&v.clicks<v.prev_clicks*0.8)out.push(['t-red','語系流量下滑',`${LANG[k]||k} 近 28 天點擊 ${fmt(v.clicks)}，比前期少 ${((1-v.clicks/v.prev_clicks)*100).toFixed(0)}%`])});
+  const L=D.lang,ld=AL.lang_drop??0.2,ly=AL.lang_yoy_drop??0.15,lm=AL.lang_min_clicks??50,skip=AL.lang_skip||[];
+  Object.entries(L).forEach(([k,v])=>{if(v.prev_clicks<lm||v.clicks>=v.prev_clicks*(1-ld))return;
+    const pct=((1-v.clicks/v.prev_clicks)*100).toFixed(0);
+    if(skip.includes(k)){out.push(['t-grn','重複路徑減少',`${LANG[k]||k} 點擊比前期少 ${pct}%，流量回到正式網址是好現象`]);return}
+    const hasY=v.yoy_clicks!=null&&v.yoy_clicks>=lm;const yd=hasY?1-v.clicks/v.yoy_clicks:null;
+    if(hasY&&yd<ly){out.push(['t-amb','季節性波動',`${LANG[k]||k} 近 28 天點擊 ${fmt(v.clicks)}，比前期少 ${pct}%，但和去年同期 ${fmt(v.yoy_clicks)} 相比${yd>0?'只少 '+(yd*100).toFixed(0)+'%':'持平或更多'}，多半是季節性`]);return}
+    out.push(['t-red','語系流量下滑',`${LANG[k]||k} 近 28 天點擊 ${fmt(v.clicks)}，比前期少 ${pct}%${hasY?`，也比去年同期少 ${(yd*100).toFixed(0)}%`:''}`])});
   const bad=out.filter(o=>o[0]!=='t-grn').length;
   if(bad){$('#alertCount').style.display='inline';$('#alertCount').textContent=bad}
-  $('#alertHint').textContent=`規則：週退步或低於基準 ≥ ${D.meta.alert_drop_threshold} 名、同字 2 頁以上各佔 15% 曝光、語系點擊比前 28 天少 20% 以上；綠色為好消息。`;
+  $('#alertHint').textContent=`規則：關鍵字週退步或低於基準 ≥ ${T} 名（兩週各需 ≥ ${AL.rank_min_imp??0} 次曝光）；同字 28 天曝光 ≥ ${AL.cannibal_min_imp??0} 且 2 頁以上各佔 ${Math.round((AL.cannibal_share??0.15)*100)}%（已知分工頁不算）；語系點擊比前 28 天少 ${Math.round((AL.lang_drop??0.2)*100)}% 且比去年同期少 ${Math.round((AL.lang_yoy_drop??0.15)*100)}% 以上才算下滑；資料超過 ${AL.stale_days??5} 天沒更新也會警示。綠色為好消息。`;
   $('#alerts').innerHTML=out.length?out.map(o=>`<div class="alert"><span class="tag ${o[0]}">${o[1]}</span><div>${esc(o[2])}</div></div>`).join(''):'<div class="empty">目前沒有警示 🎉</div>';
 }
 
