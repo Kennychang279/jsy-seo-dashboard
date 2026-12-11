@@ -83,16 +83,16 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
 </header>
 <div id="err"></div>
 <nav id="nav">
-  <button data-t="t1" class="on">🌏 多語系總覽</button>
+  <button data-t="t4" class="on">✅ 建議修改事項<span class="badge" id="alertCount" style="display:none"></span></button>
+  <button data-t="t1">🌏 多語系總覽</button>
   <button data-t="tc">💰 流量與轉換</button>
   <button data-t="tu">🔗 UTM 成效</button>
   <button data-t="tb">📝 部落格</button>
   <button data-t="t2">📈 關鍵字排名追蹤</button>
   <button data-t="t3">🛠 改版追蹤</button>
-  <button data-t="t4">🚨 警示<span class="badge" id="alertCount" style="display:none"></span></button>
 </nav>
 
-<section class="tab on" id="t1">
+<section class="tab" id="t1">
   <div class="insight" id="insight"></div>
   <div class="grid g4" id="kpis"></div>
   <div class="grid g2" style="margin-top:14px">
@@ -182,8 +182,9 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <div class="grid g3" id="chgCards"></div>
 </section>
 
-<section class="tab" id="t4">
-  <div class="card"><h3>🚨 警示</h3><div class="hint" id="alertHint"></div><div id="alerts"></div></div>
+<section class="tab on" id="t4">
+  <div class="card"><h3>📊 本週 vs 上週</h3><div class="hint" id="wkHint"></div><div id="wk"></div></div>
+  <div class="card"><h3>✅ 建議修改事項</h3><div class="hint" id="alertHint"></div><div id="alerts"></div></div>
 </section>
 
 <footer>資料來源：Google Search Console API（sc-domain:jsy-tea.com）、GA4 Data API（京盛宇品牌官網）、Shopline 訂單（僅彙總數字，不含個人資料）。每天台北時間早上 6 點自動更新；GSC 資料約有 2–3 天延遲。</footer>
@@ -229,7 +230,7 @@ async function load(){
   $('#sync').textContent=`GSC 數據已同步（${m.site}）`;
   try{SH=window.__SHOP_DATA__||await (await fetch('data/shopline_utm.json?v='+Date.now())).json()}catch(e){SH=null}
   try{IX=window.__IX_DATA__||await (await fetch('data/index_status.json?v='+Date.now())).json()}catch(e){IX={titles:{},urls:{}}}
-  renderOverview();renderConv();renderUtm();renderBlog();renderKw();renderChanges();renderAlerts();
+  kwStats();renderAlerts();setTimeout(()=>{renderOverview();renderConv();renderUtm();renderBlog();renderKw();renderChanges()},0);
 }
 
 /* ---------- Custom date range (live Google queries) ---------- */
@@ -575,26 +576,43 @@ function renderChanges(){
 }
 
 /* ---------- Tab 4 ---------- */
+function renderWeek(){
+  const m={};D.daily.forEach(r=>m[r[0]]=r);(D.daily_fresh||[]).forEach(r=>m[r[0]]=r);const days=Object.keys(m).sort();
+  let last=days[days.length-1];const avg=days.slice(-8,-1).reduce((s,d)=>s+m[d][2],0)/7;if(m[last][2]<avg*0.7)last=days[days.length-2];
+  const rows=Object.values(m);const w1=[addDays(last,-6),last],w0=[addDays(last,-13),addDays(last,-7)],y1=[addDays(last,-370),addDays(last,-364)];
+  const a=wavg(rows,...w1),b=wavg(rows,...w0),y=wavg(rows,...y1);const pc=(x,z)=>z?((x/z-1)*100):null;
+  const cell=(t,x,z,yy,inv)=>{const d=pc(x,z),dy=pc(x,yy);return `<div><small>${t}</small><b>${fmt(x)}</b><div style="font-size:12px">${d==null?'':`<span class="tag ${d>=0?'t-grn':'t-red'}">週 ${d>=0?'+':''}${d.toFixed(0)}%</span>`} ${dy==null?'':`<span class="tag ${dy>=0?'t-grn':'t-red'}">年 ${dy>=0?'+':''}${dy.toFixed(0)}%</span>`}</div></div>`};
+  const k1=[addDays(D.meta.end,-6),D.meta.end],k0=[addDays(D.meta.end,-13),addDays(D.meta.end,-7)];
+  const mv=D.tracked.map(t=>{const x=wavg(t.daily,...k1),z=wavg(t.daily,...k0);return {q:t.q,a:x.pos,b:z.pos,i:x.i+z.i}}).filter(o=>o.a!=null&&o.b!=null&&o.i>=50).map(o=>({...o,d:o.a-o.b})).sort((p,q)=>p.d-q.d);
+  const up=mv.filter(o=>o.d<=-1).slice(0,5),dn=mv.filter(o=>o.d>=1).reverse().slice(0,5);
+  const li=o=>`<li>${esc(o.q)}：${o.b.toFixed(1)} → <b>${o.a.toFixed(1)}</b></li>`;
+  $('#wkHint').textContent=`本週 ${w1[0]} ~ ${w1[1]}，上週 ${w0[0]} ~ ${w0[1]}，年 = 去年同週。最近 1–2 天為 Google 暫定數字；關鍵字用最終資料（至 ${D.meta.end}）。`;
+  $('#wk').innerHTML=`<div class="chg"><div><small>點擊</small><b>${fmt(b.c)} → ${fmt(a.c)}</b><div style="font-size:12px">${(()=>{const d=pc(a.c,b.c),dy=pc(a.c,y.c);return `<span class="tag ${d>=0?'t-grn':'t-red'}">週 ${d>=0?'+':''}${d.toFixed(0)}%</span> ${dy==null?'':`<span class="tag ${dy>=0?'t-grn':'t-red'}">年 ${dy>=0?'+':''}${dy.toFixed(0)}%</span>`}`})()}</div></div><div><small>曝光</small><b>${fmt(b.i)} → ${fmt(a.i)}</b><div style="font-size:12px">${(()=>{const d=pc(a.i,b.i),dy=pc(a.i,y.i);return `<span class="tag ${d>=0?'t-grn':'t-red'}">週 ${d>=0?'+':''}${d.toFixed(0)}%</span> ${dy==null?'':`<span class="tag ${dy>=0?'t-grn':'t-red'}">年 ${dy>=0?'+':''}${dy.toFixed(0)}%</span>`}`})()}</div></div><div><small>平均排名</small><b>${f1(b.pos)} → ${f1(a.pos)}</b></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;font-size:13px"><div><b>📈 進步的關鍵字</b><ul style="margin:6px 0 0 18px;padding:0">${up.map(li).join('')||'<li>無</li>'}</ul></div><div><b>📉 退步的關鍵字</b><ul style="margin:6px 0 0 18px;padding:0">${dn.map(li).join('')||'<li>無</li>'}</ul></div></div>`;
+}
 function renderAlerts(){
   const out=[];
   const AL=D.meta.alert||{};const T=D.meta.alert_drop_threshold;
   const age=Math.round((new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'}))-new Date(D.meta.end))/864e5);
-  if(age>(AL.stale_days??5))out.push(['t-red','資料沒有更新',`最新 GSC 資料停在 ${D.meta.end}（${age} 天前），請檢查 GitHub Actions 每日更新是否失敗`]);
-  KW.forEach(k=>{if(k.enough&&k.drop!=null&&k.drop>=T)out.push(['t-red','排名下滑',`「${k.q}」近 7 天平均 ${f1(k.l7)}，比前 7 天退步 ${k.drop.toFixed(1)} 名`]);
-    if(k.enough&&k.vsBase!=null&&k.vsBase>=T)out.push(['t-red','低於基準',`「${k.q}」近 7 天 ${f1(k.l7)}，比基準 ${k.baseline} 差 ${k.vsBase.toFixed(1)} 名`]);
-    if(k.rivals.length>=2&&!k.okPair)out.push(['t-amb','多頁互搶',`「${k.q}」有 ${k.rivals.length} 個頁面各佔 ${Math.round((AL.cannibal_share??0.15)*100)}% 以上曝光：${k.rivals.map(r=>r[0]).join('、')}`]);
-    if(k.l7!=null&&k.l7<=3&&k.baseline!=null&&k.baseline>3)out.push(['t-grn','進入前三',`「${k.q}」近 7 天平均 ${f1(k.l7)}（基準 ${k.baseline}）`]);});
+  if(age>(AL.stale_days??5))out.push(['t-red','資料沒有更新',`最新 GSC 資料停在 ${D.meta.end}（${age} 天前）`,'到 GitHub 的 Actions 頁看每日更新是否失敗；常見原因是 Google 授權過期。']);
+  const mainOf=k=>{const r=k.rivals.map(x=>x[0]);const know=/是什麼|怎麼|差別|比例|功效|意思/.test(k.q);const blog=r.find(x=>x.startsWith('/blog/')),page=r.find(x=>x.startsWith('/pages/'));return know?(blog||r[0]):(page||r[0])};
+  KW.forEach(k=>{if(k.enough&&k.drop!=null&&k.drop>=T)out.push(['t-red','排名下滑',`「${k.q}」近 7 天平均 ${f1(k.l7)}，比前 7 天退步 ${k.drop.toFixed(1)} 名`,`檢查主要頁面 ${k.best?k.best[0]:''} 最近是否被改過（標題、開頭、商品區塊）；用無痕視窗搜尋這個字，看排在前面的頁面回答了什麼我們沒寫到的內容，補進開頭或 FAQ。`]);
+    if(k.enough&&k.vsBase!=null&&k.vsBase>=T)out.push(['t-red','低於基準',`「${k.q}」近 7 天 ${f1(k.l7)}，比基準 ${k.baseline} 差 ${k.vsBase.toFixed(1)} 名`,`和「排名下滑」同樣處理；若剛改版未滿 2 週，可先觀察。`]);
+    if(k.rivals.length>=2&&!k.okPair){const mn=mainOf(k);out.push(['t-amb','多頁互搶',`「${k.q}」有 ${k.rivals.length} 個頁面各佔 ${Math.round((AL.cannibal_share??0.15)*100)}% 以上曝光：${k.rivals.map(r=>r[0]).join('、')}`,`建議主頁：${mn}。其他頁面的 SEO 標題與 H1 拿掉「${k.q}」，內文加一句連結到主頁；確定是分工（知識 vs 購買）就加到 config 的 cannibal_ok。`])}
+    if(k.l7!=null&&k.l7<=3&&k.baseline!=null&&k.baseline>3)out.push(['t-grn','進入前三',`「${k.q}」近 7 天平均 ${f1(k.l7)}（基準 ${k.baseline}）`,'先不要動這頁，維持現狀。']);});
   const L=D.lang,ld=AL.lang_drop??0.2,ly=AL.lang_yoy_drop??0.15,lm=AL.lang_min_clicks??50,skip=AL.lang_skip||[];
   Object.entries(L).forEach(([k,v])=>{if(v.prev_clicks<lm||v.clicks>=v.prev_clicks*(1-ld))return;
     const pct=((1-v.clicks/v.prev_clicks)*100).toFixed(0);
     if(skip.includes(k)){out.push(['t-grn','重複路徑減少',`${LANG[k]||k} 點擊比前期少 ${pct}%，流量回到正式網址是好現象`]);return}
     const hasY=v.yoy_clicks!=null&&v.yoy_clicks>=lm;const yd=hasY?1-v.clicks/v.yoy_clicks:null;
     if(hasY&&yd<ly){out.push(['t-amb','季節性波動',`${LANG[k]||k} 近 28 天點擊 ${fmt(v.clicks)}，比前期少 ${pct}%，但和去年同期 ${fmt(v.yoy_clicks)} 相比${yd>0?'只少 '+(yd*100).toFixed(0)+'%':'持平或更多'}，多半是季節性`]);return}
-    out.push(['t-red','語系流量下滑',`${LANG[k]||k} 近 28 天點擊 ${fmt(v.clicks)}，比前期少 ${pct}%${hasY?`，也比去年同期少 ${(yd*100).toFixed(0)}%`:''}`])});
+    out.push(['t-red','語系流量下滑',`${LANG[k]||k} 近 28 天點擊 ${fmt(v.clicks)}，比前期少 ${pct}%${hasY?`，也比去年同期少 ${(yd*100).toFixed(0)}%`:''}`,'到 GSC「成效」把日期設為「和去年同期比較」，依網頁排序看掉最多的前 10 頁，再看那些頁的查詢字是否被其他頁或對手取代。'])});
   const bad=out.filter(o=>o[0]!=='t-grn').length;
   if(bad){$('#alertCount').style.display='inline';$('#alertCount').textContent=bad}
   $('#alertHint').textContent=`規則：關鍵字週退步或低於基準 ≥ ${T} 名（兩週各需 ≥ ${AL.rank_min_imp??0} 次曝光）；同字 28 天曝光 ≥ ${AL.cannibal_min_imp??0} 且 2 頁以上各佔 ${Math.round((AL.cannibal_share??0.15)*100)}%（已知分工頁不算）；語系點擊比前 28 天少 ${Math.round((AL.lang_drop??0.2)*100)}% 且比去年同期少 ${Math.round((AL.lang_yoy_drop??0.15)*100)}% 以上才算下滑；資料超過 ${AL.stale_days??5} 天沒更新也會警示。綠色為好消息。`;
-  $('#alerts').innerHTML=out.length?out.map(o=>`<div class="alert"><span class="tag ${o[0]}">${o[1]}</span><div>${esc(o[2])}</div></div>`).join(''):'<div class="empty">目前沒有警示 🎉</div>';
+  const ord={'t-red':0,'t-amb':1,'t-grn':2};out.sort((a,b)=>(ord[a[0]]??1)-(ord[b[0]]??1));
+  $('#alerts').innerHTML=out.length?out.map(o=>`<div class="alert"><span class="tag ${o[0]}">${o[1]}</span><div>${esc(o[2])}${o[3]?`<div style="margin-top:4px;color:#3d5a45;font-size:13px">👉 ${esc(o[3])}</div>`:''}</div></div>`).join(''):'<div class="empty">目前沒有需要修改的項目 🎉</div>';
+  renderWeek();
 }
 
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));Object.values(Chart.instances).forEach(c=>c.resize())});
