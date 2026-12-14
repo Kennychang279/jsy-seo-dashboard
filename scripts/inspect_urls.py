@@ -22,7 +22,7 @@ def locs(url, depth=0):
         lm = re.search(r"<lastmod>\s*(.*?)\s*</lastmod>", blk, re.S)
         if not loc: continue
         u = loc.group(1).replace("&amp;", "&")
-        if "<sitemap>" in x and depth == 0 and u.endswith(".xml"):
+        if "<sitemapindex" in x and depth < 2:
             out += locs(u, 1)
         else:
             out.append((u, (lm.group(1)[:10] if lm else None)))
@@ -31,7 +31,7 @@ def locs(url, depth=0):
 def main():
     g.SESSION = g.get_session()
     urls = locs("https://www.jsy-tea.com/sitemap.xml")
-    print("sitemap urls:", len(urls), "with lastmod:", sum(1 for _, l in urls if l))
+    print("sample:", urls[:3]); print("sitemap urls:", len(urls), "with lastmod:", sum(1 for _, l in urls if l))
     sm = dict(urls)
     pick = [u for u, l in urls if l and l >= SINCE]
     pick = list(dict.fromkeys(EXTRA + pick))[:LIMIT]
