@@ -1,0 +1,367 @@
+{
+ "generated": "2026-12-14 18:24",
+ "checked": 255,
+ "todo": [
+  {
+   "url": "https://www.jsy-tea.com/products/canned-tea-set08",
+   "path": "/products/canned-tea-set08",
+   "reason": "手動加入的待送網址",
+   "last_crawl": "2026-12-13",
+   "lastmod": "2026-12-12",
+   "queue": true
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/tea-bag-set-05",
+   "path": "/products/tea-bag-set-05",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-12",
+   "last_crawl": "2026-12-12",
+   "lastmod": "2026-12-13",
+   "queue": true
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/cold-brew-tea-starter-set02",
+   "path": "/products/cold-brew-tea-starter-set02",
+   "reason": "手動加入的待送網址",
+   "last_crawl": "2026-12-10",
+   "lastmod": "2026-12-09",
+   "queue": true
+  },
+  {
+   "url": "https://www.jsy-tea.com/categories/alpine-tea-tin-can",
+   "path": "/categories/alpine-tea-tin-can",
+   "reason": "手動加入的待送網址",
+   "last_crawl": "2026-12-13",
+   "lastmod": "2026-12-02",
+   "queue": true
+  },
+  {
+   "url": "https://www.jsy-tea.com/categories/tea-type-black-tea",
+   "path": "/categories/tea-type-black-tea",
+   "reason": "手動加入的待送網址",
+   "last_crawl": "2026-12-13",
+   "lastmod": "2026-12-11",
+   "queue": true
+  },
+  {
+   "url": "https://www.jsy-tea.com/en/categories/jsy-journey",
+   "path": "/en/categories/jsy-journey",
+   "reason": "手動加入的待送網址",
+   "last_crawl": "2026-12-12",
+   "lastmod": "2026-12-02",
+   "queue": true
+  },
+  {
+   "url": "https://www.jsy-tea.com/en/categories/lishan-oolong-1",
+   "path": "/en/categories/lishan-oolong-1",
+   "reason": "手動加入的待送網址",
+   "last_crawl": "2026-12-12",
+   "lastmod": "2026-12-11",
+   "queue": true
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/shanlinsi-oolong",
+   "path": "/pages/shanlinsi-oolong",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-08",
+   "last_crawl": "2026-12-08",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/si-ji-chun",
+   "path": "/pages/si-ji-chun",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-12",
+   "last_crawl": "2026-12-12",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/lightly-roasted-alishan-oolong",
+   "path": "/pages/lightly-roasted-alishan-oolong",
+   "reason": "已更新（2026-12-12）但 Google 上次讀取是 2026-12-06",
+   "last_crawl": "2026-12-06",
+   "lastmod": "2026-12-12",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/founder-23july",
+   "path": "/pages/founder-23july",
+   "reason": "已更新（2026-12-12）但 Google 上次讀取是 2026-11-26",
+   "last_crawl": "2026-11-26",
+   "lastmod": "2026-12-12",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/esg-2025",
+   "path": "/pages/esg-2025",
+   "reason": "已更新（2026-12-12）但 Google 上次讀取是 2026-11-27",
+   "last_crawl": "2026-11-27",
+   "lastmod": "2026-12-12",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/lightly-roasted-sanlinsi-oolong",
+   "path": "/pages/lightly-roasted-sanlinsi-oolong",
+   "reason": "已更新（2026-12-12）但 Google 上次讀取是 2026-12-08",
+   "last_crawl": "2026-12-08",
+   "lastmod": "2026-12-12",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/merchandise",
+   "path": "/pages/merchandise",
+   "reason": "已更新（2026-12-10）但 Google 上次讀取是 2026-12-05",
+   "last_crawl": "2026-12-05",
+   "lastmod": "2026-12-10",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/tea-time-with-lin",
+   "path": "/pages/tea-time-with-lin",
+   "reason": "已更新（2026-12-10）但 Google 上次讀取是 2026-11-25",
+   "last_crawl": "2026-11-25",
+   "lastmod": "2026-12-10",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/founder-26march",
+   "path": "/pages/founder-26march",
+   "reason": "已更新（2026-12-10）但 Google 上次讀取是 2026-11-20",
+   "last_crawl": "2026-11-20",
+   "lastmod": "2026-12-10",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/aged-dongding",
+   "path": "/pages/aged-dongding",
+   "reason": "已更新（2026-12-09）但 Google 上次讀取是 2026-12-08",
+   "last_crawl": "2026-12-08",
+   "lastmod": "2026-12-09",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/founder-july",
+   "path": "/pages/founder-july",
+   "reason": "已更新（2026-12-08）但 Google 上次讀取是 2026-12-06",
+   "last_crawl": "2026-12-06",
+   "lastmod": "2026-12-08",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/esg-2024",
+   "path": "/pages/esg-2024",
+   "reason": "已更新（2026-12-08）但 Google 上次讀取是 2026-12-04",
+   "last_crawl": "2026-12-04",
+   "lastmod": "2026-12-08",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/pages/founder-26nov",
+   "path": "/pages/founder-26nov",
+   "reason": "未收錄：已找到 - 目前尚未建立索引",
+   "last_crawl": null,
+   "lastmod": "2026-12-08",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/blog/categories/tea-gift-guide",
+   "path": "/blog/categories/tea-gift-guide",
+   "reason": "已更新（2026-12-08）但 Google 上次讀取是 2026-11-28",
+   "last_crawl": "2026-11-28",
+   "lastmod": "2026-12-08",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/blog/categories/tea-knowledge-flavors",
+   "path": "/blog/categories/tea-knowledge-flavors",
+   "reason": "已更新（2026-12-08）但 Google 上次讀取是 2026-12-04",
+   "last_crawl": "2026-12-04",
+   "lastmod": "2026-12-08",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/blog/categories/loose-tea-brewing",
+   "path": "/blog/categories/loose-tea-brewing",
+   "reason": "已更新（2026-12-08）但 Google 上次讀取是 2026-12-06",
+   "last_crawl": "2026-12-06",
+   "lastmod": "2026-12-08",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/blog/categories/teaware-guide",
+   "path": "/blog/categories/teaware-guide",
+   "reason": "已更新（2026-12-08）但 Google 上次讀取是 2026-12-06",
+   "last_crawl": "2026-12-06",
+   "lastmod": "2026-12-08",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/wish-gift-box-lr-si-ji-chun",
+   "path": "/products/wish-gift-box-lr-si-ji-chun",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-11",
+   "last_crawl": "2026-12-11",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/grounding-tea-bag",
+   "path": "/products/grounding-tea-bag",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-12",
+   "last_crawl": "2026-12-12",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/healing-tea-bag",
+   "path": "/products/healing-tea-bag",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-11",
+   "last_crawl": "2026-12-11",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/wish-gift-box-ruby-black-tea",
+   "path": "/products/wish-gift-box-ruby-black-tea",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-12",
+   "last_crawl": "2026-12-12",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/lightly-roasted-alishan-oolong-300g",
+   "path": "/products/lightly-roasted-alishan-oolong-300g",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-07",
+   "last_crawl": "2026-12-07",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/guei-fei-tea-300g",
+   "path": "/products/guei-fei-tea-300g",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-12",
+   "last_crawl": "2026-12-12",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/taiwanese-black-tea-tea-bags",
+   "path": "/products/taiwanese-black-tea-tea-bags",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-12",
+   "last_crawl": "2026-12-12",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/alishan-oolong-tea-bags",
+   "path": "/products/alishan-oolong-tea-bags",
+   "reason": "已更新（2026-12-13）但 Google 上次讀取是 2026-12-12",
+   "last_crawl": "2026-12-12",
+   "lastmod": "2026-12-13",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/dayuling-oolong-large-can",
+   "path": "/products/dayuling-oolong-large-can",
+   "reason": "已更新（2026-12-12）但 Google 上次讀取是 2026-12-11",
+   "last_crawl": "2026-12-11",
+   "lastmod": "2026-12-12",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/taitung-red-oolong-large-can",
+   "path": "/products/taitung-red-oolong-large-can",
+   "reason": "已更新（2026-12-12）但 Google 上次讀取是 2026-12-11",
+   "last_crawl": "2026-12-11",
+   "lastmod": "2026-12-12",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/bair-mau-hour-white-tea",
+   "path": "/products/bair-mau-hour-white-tea",
+   "reason": "已更新（2026-12-12）但 Google 上次讀取是 2026-12-10",
+   "last_crawl": "2026-12-10",
+   "lastmod": "2026-12-12",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/categories/alishan-oolong-1",
+   "path": "/categories/alishan-oolong-1",
+   "reason": "已更新（2026-12-11）但 Google 上次讀取是 2026-12-10",
+   "last_crawl": "2026-12-10",
+   "lastmod": "2026-12-11",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/divine-lishan-oolong-300g",
+   "path": "/products/divine-lishan-oolong-300g",
+   "reason": "已更新（2026-12-11）但 Google 上次讀取是 2026-12-06",
+   "last_crawl": "2026-12-06",
+   "lastmod": "2026-12-11",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/products/gift-box-sunriseb",
+   "path": "/products/gift-box-sunriseb",
+   "reason": "已更新（2026-12-09）但 Google 上次讀取是 2026-12-07",
+   "last_crawl": "2026-12-07",
+   "lastmod": "2026-12-09",
+   "queue": false
+  }
+ ],
+ "recent_requests": [
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/blog/posts/tea-plantation",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/pages/rare-tea-series",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/pages/oriental-beauty",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/pages/divine-lishan-oolong",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/pages/lishan-oolong",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/pages/lightly-roasted-shiji-oolong",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/pages/jingsyuan",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/pages/wuyi-duo",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/ko/blog/posts/warm-teapot",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/products/alishan-jingsyuan-tea-bags",
+   "result": "OK"
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://www.jsy-tea.com/products/oriental-beauty-tea-bags",
+   "result": "OK"
+  }
+ ]
+}
