@@ -186,6 +186,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <div class="card"><h3>📊 本週 vs 上週</h3><div class="hint" id="wkHint"></div><div id="wk"></div></div>
   <div class="card"><h3>📅 按月比較</h3><div class="hint" id="moHint"></div><div id="mo"></div></div>
   <div class="card"><h3>✅ 建議修改事項</h3><div class="hint" id="alertHint"></div><div id="alerts"></div></div>
+  <div class="card"><h3>🔎 待送索引</h3><div class="hint" id="ixHint"></div><div id="ixTodo"></div></div>
 </section>
 
 <footer>資料來源：Google Search Console API（sc-domain:jsy-tea.com）、GA4 Data API（京盛宇品牌官網）、Shopline 訂單（僅彙總數字，不含個人資料）。每天台北時間早上 6 點自動更新；GSC 資料約有 2–3 天延遲。</footer>
@@ -636,6 +637,12 @@ function renderAlerts(){
 
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));Object.values(Chart.instances).forEach(c=>c.resize())});
 load();
+<script>
+(async()=>{try{const T=await (await fetch('data/index_todo.json?v='+Date.now())).json();const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.getElementById('ixHint').textContent=`${T.generated} 檢查 ${T.checked} 個網址，待送 ${T.todo.length} 個（每天約可送 10 個，依序處理）`;
+const rq=(T.recent_requests||[]).slice(0,15).map(r=>`<li>${e(r.date)} ${r.result==='OK'?'✅':'⚠️'} ${e(r.url.replace('https://www.jsy-tea.com',''))}</li>`).join('');
+document.getElementById('ixTodo').innerHTML='<ol style="margin:0;padding-left:20px">'+T.todo.slice(0,30).map(t=>`<li><b>${e(t.path)}</b><br><span class="hint">${e(t.reason)}</span></li>`).join('')+'</ol>'+(rq?'<div class="hint" style="margin-top:10px">最近已送：</div><ul style="margin:0;padding-left:20px">'+rq+'</ul>':'');
+}catch(err){const h=document.getElementById('ixHint');if(h)h.textContent='待送清單尚未產生（每天台北 05:13 更新）'}})();
 </script>
 </body>
 </html>

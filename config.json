@@ -261,5 +261,27 @@
       "高山茶": "/blog/posts/mountaintea-meaning",
       "梨山茶": "/pages/divine-lishan-oolong"
     }
+  },
+  "index": {
+    "days": 7,
+    "limit": 280,
+    "minutes": 32,
+    "queue_since": "2026-12-14",
+    "skip_patterns": [
+      "^/(en|ja|ko)/pages/",
+      "^/zh-hant/",
+      "^/promotions/",
+      "[?]"
+    ],
+    "queue": [
+      "/products/canned-tea-set08",
+      "/products/tea-bag-set-05",
+      "/products/cold-brew-tea-starter-set02",
+      "/categories/alpine-tea-tin-can",
+      "/categories/tea-type-black-tea",
+      "/en/categories/jsy-journey",
+      "/en/categories/lishan-oolong-1",
+      "/en/products/taiwan-wuyi-tea-duo-large-can"
+    ]
   }
 }
