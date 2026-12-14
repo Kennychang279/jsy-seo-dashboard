@@ -1,0 +1,28 @@
+name: Inspect URLs (on demand)
+on:
+  workflow_dispatch:
+    inputs:
+      since: {description: "sitemap lastmod on/after (YYYY-MM-DD)", default: "2026-11-25"}
+      limit: {description: "max URLs", default: "400"}
+      extra: {description: "extra URLs, space separated", default: ""}
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install google-auth requests
+      - env:
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+          GSC_SA_KEY: ${{ secrets.GSC_SA_KEY }}
+          SINCE: ${{ inputs.since }}
+          LIMIT: ${{ inputs.limit }}
+          EXTRA: ${{ inputs.extra }}
+        run: python scripts/inspect_urls.py
+      - uses: actions/upload-artifact@v4
+        with: {name: inspect_report, path: data/inspect_report.json}
