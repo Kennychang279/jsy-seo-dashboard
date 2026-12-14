@@ -5,6 +5,7 @@ on:
       since: {description: "sitemap lastmod on/after (YYYY-MM-DD)", default: "2026-11-25"}
       limit: {description: "max URLs", default: "400"}
       extra: {description: "extra URLs, space separated", default: ""}
+      only_extra: {description: "only inspect extra URLs (1/blank)", default: ""}
 permissions:
   contents: read
 jobs:
@@ -23,6 +24,7 @@ jobs:
           SINCE: ${{ inputs.since }}
           LIMIT: ${{ inputs.limit }}
           EXTRA: ${{ inputs.extra }}
-        run: python scripts/inspect_urls.py
+          ONLY_EXTRA: ${{ inputs.only_extra }}
+        run: timeout 25m python -u scripts/inspect_urls.py
       - uses: actions/upload-artifact@v4
         with: {name: inspect_report, path: data/inspect_report.json}

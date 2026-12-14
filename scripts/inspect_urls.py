@@ -33,10 +33,10 @@ def main():
     urls = locs("https://www.jsy-tea.com/sitemap.xml")
     print("sample:", urls[:3]); print("sitemap urls:", len(urls), "with lastmod:", sum(1 for _, l in urls if l))
     sm = dict(urls)
-    pick = [u for u, l in urls if l and l >= SINCE]
+    pick = [] if os.environ.get("ONLY_EXTRA") else [u for u, l in urls if l and l >= SINCE]
     pick = list(dict.fromkeys(EXTRA + pick))[:LIMIT]
     print("inspecting:", len(pick))
-    res = []
+    res = []; T0 = time.time()
     for i, u in enumerate(pick):
         try:
             r = g.inspect(u)
@@ -48,7 +48,8 @@ def main():
         lc = r.get("last_crawl")
         r["need"] = ("not_indexed" if r.get("verdict") != "PASS" else
                      "stale" if (r["lastmod"] and lc and lc < r["lastmod"]) else "ok")
-        res.append(r); time.sleep(0.2)
+        res.append(r)
+        if i%25==0: print(i, round(time.time()-T0), "s", flush=True)
     os.makedirs("data", exist_ok=True)
     json.dump({"run": str(date.today()), "since": SINCE, "results": res},
               open("data/inspect_report.json", "w"), ensure_ascii=False, indent=1)
