@@ -63,5 +63,65 @@
   "date": "2026-12-15",
   "url": "https://www.jsy-tea.com/products/tea-bag-set-05",
   "result": "QUOTA"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/products/tea-bag-set-05",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/categories/tea-type-black-tea",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/en/categories/jsy-journey",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/en/categories/lishan-oolong-1",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/pages/shanlinsi-oolong",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/pages/aged-dongding",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/pages/tea-type-scented-tea",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/pages/jsy-farcent",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/pages/blessing-set",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/pages/self-tea-room",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/categories/tea-gift-box",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/blog/categories/tea-knowledge-flavors",
+  "result": "QUOTA"
  }
 ]
