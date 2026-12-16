@@ -48,7 +48,7 @@ def main():
         if r.get("verdict") != "PASS":
             if "替代頁面" in cov or "Alternate" in cov or "/zh-hant/" in gc: reason = None  # platform canonical, not fixable by requesting
             else: reason = "未收錄：" + cov
-        elif lm and lc and lc < lm: reason = f"已更新（{lm}）但 Google 上次讀取是 {lc}"
+        elif lm and lc and lc < lm and not (lastreq.get(u) and lc >= lastreq[u]): reason = f"已更新（{lm}）但 Google 上次讀取是 {lc}"
         if u in queue and not reason:
             req = lastreq.get(u, "")
             if not lc or lc < max(req, cfg.get("queue_since", "")): reason = "手動加入的待送網址"
