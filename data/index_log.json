@@ -133,5 +133,15 @@
   "date": "2026-12-16",
   "url": "https://www.jsy-tea.com/en/blog/posts/ruby-black-tea-guide",
   "result": "QUOTA"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/en/blog/posts/ruby-black-tea-guide",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/ja/blog/posts/ruby-black-tea-guide",
+  "result": "QUOTA"
  }
 ]
