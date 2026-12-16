@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T16:36+08:00",
+ "generated": "2026-12-16T16:52+08:00",
  "week_end": "2026-12-15",
  "site_week": {
   "this": {
@@ -21,6 +21,7 @@
  "keywords": [
   {
    "q": "金萱茶",
+   "zh_hant_share": 0.08,
    "baseline": 4.5,
    "pos": 2.48,
    "pos_last_week": 3.46,
@@ -69,6 +70,7 @@
   },
   {
    "q": "金萱",
+   "zh_hant_share": 0.04,
    "baseline": 6.1,
    "pos": 4.49,
    "pos_last_week": 5.41,
@@ -119,6 +121,7 @@
   },
   {
    "q": "金萱是什麼茶",
+   "zh_hant_share": 0.01,
    "baseline": 6.0,
    "pos": 2.55,
    "pos_last_week": 5.83,
@@ -169,6 +172,7 @@
   },
   {
    "q": "四季春",
+   "zh_hant_share": 0.0,
    "baseline": 7.6,
    "pos": 7.35,
    "pos_last_week": 7.17,
@@ -219,6 +223,7 @@
   },
   {
    "q": "高山烏龍茶",
+   "zh_hant_share": 0.06,
    "baseline": 7.4,
    "pos": 7.68,
    "pos_last_week": 7.35,
@@ -270,6 +275,7 @@
   },
   {
    "q": "梨山烏龍茶",
+   "zh_hant_share": 0.15,
    "baseline": 4.7,
    "pos": 7.35,
    "pos_last_week": 4.86,
@@ -320,6 +326,7 @@
   },
   {
    "q": "梨山茶",
+   "zh_hant_share": 0.01,
    "baseline": 12.2,
    "pos": 8.76,
    "pos_last_week": 11.29,
@@ -372,6 +379,7 @@
   },
   {
    "q": "東方美人",
+   "zh_hant_share": 0.09,
    "baseline": 9.0,
    "pos": 7.47,
    "pos_last_week": 8.75,
@@ -420,6 +428,7 @@
   },
   {
    "q": "東方美人茶",
+   "zh_hant_share": 0.02,
    "baseline": 8.9,
    "pos": 9.34,
    "pos_last_week": 10.55,
@@ -470,6 +479,7 @@
   },
   {
    "q": "東方美人茶是什麼茶",
+   "zh_hant_share": 0.02,
    "baseline": 6.8,
    "pos": 7.31,
    "pos_last_week": 8.02,
@@ -520,6 +530,7 @@
   },
   {
    "q": "包種茶",
+   "zh_hant_share": 0.05,
    "baseline": 9.7,
    "pos": 7.97,
    "pos_last_week": 9.26,
@@ -570,6 +581,7 @@
   },
   {
    "q": "大禹嶺",
+   "zh_hant_share": 0.2,
    "baseline": 9.2,
    "pos": 8.69,
    "pos_last_week": 9.23,
@@ -620,6 +632,7 @@
   },
   {
    "q": "紅玉紅茶",
+   "zh_hant_share": 0.0,
    "baseline": 9.8,
    "pos": 10.12,
    "pos_last_week": 10.08,
@@ -670,6 +683,7 @@
   },
   {
    "q": "鐵觀音",
+   "zh_hant_share": 0.41,
    "baseline": 8.8,
    "pos": 9.15,
    "pos_last_week": 8.6,
@@ -721,6 +735,7 @@
   },
   {
    "q": "冷泡茶",
+   "zh_hant_share": 0.0,
    "baseline": 39.0,
    "pos": 31.87,
    "pos_last_week": 37.55,
@@ -772,6 +787,7 @@
   },
   {
    "q": "梨山茶是什麼",
+   "zh_hant_share": 0.0,
    "baseline": null,
    "pos": null,
    "pos_last_week": null,
@@ -784,6 +800,7 @@
   },
   {
    "q": "紅玉紅茶是什麼",
+   "zh_hant_share": 0.0,
    "baseline": null,
    "pos": 2.0,
    "pos_last_week": null,
@@ -804,6 +821,7 @@
   },
   {
    "q": "台茶18號",
+   "zh_hant_share": 0.0,
    "baseline": null,
    "pos": 9.95,
    "pos_last_week": 10.89,
@@ -852,6 +870,7 @@
   },
   {
    "q": "冷泡茶比例",
+   "zh_hant_share": 0.24,
    "baseline": null,
    "pos": 4.39,
    "pos_last_week": 5.26,
@@ -886,6 +905,7 @@
   },
   {
    "q": "冷泡茶怎麼泡",
+   "zh_hant_share": 0.0,
    "baseline": null,
    "pos": 13.0,
    "pos_last_week": null,
@@ -920,6 +940,7 @@
   },
   {
    "q": "四季春金萱差別",
+   "zh_hant_share": 0.0,
    "baseline": null,
    "pos": null,
    "pos_last_week": null,
@@ -932,6 +953,7 @@
   },
   {
    "q": "金萱烏龍",
+   "zh_hant_share": 0.2,
    "baseline": null,
    "pos": 7.0,
    "pos_last_week": 16.0,
@@ -961,6 +983,7 @@
   },
   {
    "q": "鐵觀音怎麼泡",
+   "zh_hant_share": 0.0,
    "baseline": null,
    "pos": null,
    "pos_last_week": null,
@@ -973,6 +996,7 @@
   },
   {
    "q": "高山茶",
+   "zh_hant_share": 0.0,
    "baseline": null,
    "pos": 14.0,
    "pos_last_week": 14.43,
@@ -1021,6 +1045,7 @@
   },
   {
    "q": "高山茶推薦",
+   "zh_hant_share": 0.0,
    "baseline": null,
    "pos": 10.29,
    "pos_last_week": 9.81,
@@ -1069,6 +1094,7 @@
   },
   {
    "q": "冷泡茶推薦",
+   "zh_hant_share": 0.06,
    "baseline": null,
    "pos": 5.0,
    "pos_last_week": 4.67,
@@ -1117,6 +1143,7 @@
   },
   {
    "q": "老茶",
+   "zh_hant_share": 0.17,
    "baseline": null,
    "pos": 8.96,
    "pos_last_week": 8.63,
@@ -1164,6 +1191,73 @@
    "flags": []
   }
  ],
+ "zh_hant_duplicates": {
+  "clicks_28d": 472,
+  "imp_28d": 35345,
+  "share_of_chinese_clicks": 0.076,
+  "top": [
+   {
+    "page": "/zh-hant/blog/posts/tieguanyin",
+    "clicks": 16,
+    "imp": 2459,
+    "pos": 7.89
+   },
+   {
+    "page": "/zh-hant/blog/posts/dbl-tea",
+    "clicks": 16,
+    "imp": 2265,
+    "pos": 5.76
+   },
+   {
+    "page": "/zh-hant/blog/posts/tea-brewing",
+    "clicks": 15,
+    "imp": 1765,
+    "pos": 7.32
+   },
+   {
+    "page": "/zh-hant/blog/posts/scenting-tea",
+    "clicks": 5,
+    "imp": 1694,
+    "pos": 1.11
+   },
+   {
+    "page": "/zh-hant/blog/posts/puer-tea-benefit",
+    "clicks": 2,
+    "imp": 1284,
+    "pos": 1.03
+   },
+   {
+    "page": "/zh-hant/blog/posts/easy-tea-brew",
+    "clicks": 26,
+    "imp": 1218,
+    "pos": 7.01
+   },
+   {
+    "page": "/zh-hant/",
+    "clicks": 27,
+    "imp": 1076,
+    "pos": 1.87
+   },
+   {
+    "page": "/zh-hant/blog/posts/dayuling-oolong-tea",
+    "clicks": 8,
+    "imp": 990,
+    "pos": 6.93
+   },
+   {
+    "page": "/zh-hant/blog/posts/white-tea-benefit",
+    "clicks": 9,
+    "imp": 934,
+    "pos": 1.13
+   },
+   {
+    "page": "/zh-hant/blog/posts/tea-type",
+    "clicks": 7,
+    "imp": 896,
+    "pos": 1.08
+   }
+  ]
+ },
  "languages": {
   "zh": {
    "clicks": 5795,
