@@ -56,7 +56,7 @@ def main():
     for k in ("not_indexed", "stale", "ok"):
         print(f"== {k}: {sum(1 for r in res if r['need']==k)}")
     for r in res:
-        if r["need"] != "ok":
+        if True:
             print(r["need"], r.get("coverage"), r.get("last_crawl"), r.get("lastmod"), r["url"], "G=" + str(r.get("google_canonical")), "U=" + str(r.get("user_canonical")))
 
 if __name__ == "__main__":
