@@ -14,6 +14,11 @@
 - 購買型查詢（推薦、選購、茶名本身）→ /pages 茶頁或分類頁為主頁。
 - config.alert.main_pages 有寫的以它為準。
 
+## /zh-hant/ 重複網址（Shopline 確認無法修改）
+- 同一篇繁中內容有 /blog/posts/x 與 /zh-hant/blog/posts/x 兩個網址，Shopline 讓兩者 canonical 都指向自己。
+- 每天在早報報告 seo_brief.json 的 zh_hant_duplicates（/zh-hant/ 的點擊占比）與各關鍵字的 zh_hant_share，追蹤是否下降。
+- 我們能做的：站內與站外連結一律用不帶 /zh-hant/ 的網址；送索引只送主網址；不要送 /zh-hant/ 網址。
+
 ## 修改分級
 低風險（可自動做，每天最多 5 項，事後回報）：
 1. 把網址加進 config.json 的 index.queue（送索引）。

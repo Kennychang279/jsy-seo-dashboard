@@ -46,10 +46,15 @@ for t in D.get("tracked", []):
     if t.get("baseline") and pa and pa - t["baseline"] >= 2: flags.append("below_baseline")
     if len(rivals) >= 2 and not any(set(rivals) <= ok for ok in OK): flags.append("cannibalization")
     if pa and 4 <= pa <= 15 and ia >= 100: flags.append("striking_distance")
-    kws.append({"q": t["q"], "baseline": t.get("baseline"), "pos": pa, "pos_last_week": pb, "imp": ia, "clicks": ca,
+    zh_imp = sum(p[2] for p in t.get("pages", []) if p[0].startswith("/zh-hant/"))
+    kws.append({"q": t["q"], "zh_hant_share": round(zh_imp / timp, 2), "baseline": t.get("baseline"), "pos": pa, "pos_last_week": pb, "imp": ia, "clicks": ca,
                 "clicks_last_week": cb, "main_page": MAIN.get(t["q"]), "top_pages": top, "flags": flags})
 brief["keywords"] = kws
 
+zp = [p for p in D.get("pages", []) if p[1] == "zh-hant"]
+brief["zh_hant_duplicates"] = {"clicks_28d": sum(p[2] for p in zp), "imp_28d": sum(p[3] for p in zp),
+    "share_of_chinese_clicks": round(sum(p[2] for p in zp) / max(1, sum(p[2] for p in D.get("pages", []) if p[1] in ("zh", "zh-hant"))), 3),
+    "top": [{"page": p[0], "clicks": p[2], "imp": p[3], "pos": p[4]} for p in sorted(zp, key=lambda p: -p[3])[:10]]}
 brief["languages"] = {k: {kk: v.get(kk) for kk in ("clicks", "prev_clicks", "yoy_clicks", "imp", "prev_imp")} for k, v in D.get("lang", {}).items()}
 brief["blog_languages"] = D.get("blog_lang", {})
 
