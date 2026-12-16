@@ -34,6 +34,12 @@ jobs:
         run: python scripts/fetch_gsc.py
       - name: Add Shopline UTM data
         run: mkdir -p site/data && cp data/*.json site/data/
+      - name: Keep a copy of the data for the daily SEO task
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo_data
+          path: site/data/seo_data.json
+          retention-days: 5
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
