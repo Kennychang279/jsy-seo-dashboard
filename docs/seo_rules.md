@@ -1,0 +1,42 @@
+# 京盛宇官網（jsy-tea.com）每日 SEO 作業規則
+
+給每日 SEO 排程任務讀的固定規則。全程用繁體中文，用「台」不用「臺」，稱讀者「您」。
+
+## 資料來源（都在本 repo）
+- data/seo_brief.json：每天 06:17 由 GitHub Actions 產生。全站週比較、27 個追蹤關鍵字（本週/上週排名、基準、前 5 名網址與占比、flags）、各語系點擊、掉最多的頁、4–15 名的機會字、GA4 通路與 AI 來源。
+- data/ads.json、data/shopline_utm.json：廣告花費與官網實際訂單。
+- data/index_todo.json、data/index_log.json：待送索引清單與送出紀錄。
+- data/seo_actions.json：每天的發現、自動處理、待確認提案與結果（儀表板「建議修改事項」會顯示）。
+- config.json：alert.main_pages（各關鍵字指定主頁）、alert.cannibal_ok（刻意分工、不算互搶的網址組）、index.queue（待送索引）。
+
+## 關鍵字主頁分工（不要違反）
+- 知識型查詢（XX是什麼、怎麼泡、差別、功效）→ 部落格文章為主頁。
+- 購買型查詢（推薦、選購、茶名本身）→ /pages 茶頁或分類頁為主頁。
+- config.alert.main_pages 有寫的以它為準。
+
+## 修改分級
+低風險（可自動做，每天最多 5 項，事後回報）：
+1. 把網址加進 config.json 的 index.queue（送索引）。
+2. 在頁面或文章「新增」一句指向主頁的內部連結（不刪改原文）。
+3. 補上空白的 SEO 描述（meta description）；已經有的不改。
+4. 修正明顯的錯字、失效連結、「臺」改「台」。
+
+大改（一定要先在早上報告列出，使用者回覆確認後才做）：
+- 改任何頁面或文章的標題、SEO 標題、H1、開頭段落或內文段落。
+- 301 轉址、刪除或下架頁面、改網址（slug）。
+- 頁面改版、新增文章、改商品頁。
+- 任何會影響首頁的修改。
+
+## 不能碰
+- 不改 slug；不刪頁面；不動隱藏的贈品商品；不用 WYSIWYG 編輯器。
+- 功效相關說法保持中性，不誇大。
+- 英文茶名：Tie Guan Yin、Si Ji Chun、Dongding Oolong、Jingsyuan。韓文品牌名 경성우，日文 京盛宇。
+- 金萱文章 /blog/posts/jingsyuan 的標題與 SEO 不要自動改（曾因改寫掉排名）。
+- 不輸入任何密碼；後台要求登入就停下回報。
+
+## 怎麼改（下午任務）
+- 用使用者電腦上的內建瀏覽器（mcp__remote-devices__Claude_Browser__*）登入狀態的 Shopline 後台。
+- 頁面：GET/PUT /api/admin/v1/5cee0a99c4efc60001a5fe6b/pages/{id}（每次 PUT 前把原 rows 與 SEO 存到 localStorage 'jsy_bk_page_<id>_<時間>'；含 products 項目要把 product_category 轉成 product_category_id；CSS gap、aspect-ratio 會被濾掉）。
+- 文章：GET/PUT /api/admin/v1/5cee0a99c4efc60001a5fe6b/posts/{id}（body {post:{...}}，PUT 前把整篇存到 localStorage 'jsy_bk_post_<id>_<日期>'）。
+- 改完到前台加 ?nc=時間戳 確認，改壞了立刻用備份還原並回報。
+- 改過的網址加進當天送索引的最前面。

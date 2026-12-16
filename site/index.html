@@ -194,6 +194,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <div class="card"><h3>📊 本週 vs 上週</h3><div class="hint" id="wkHint"></div><div id="wk"></div></div>
   <div class="card"><h3>📅 按月比較</h3><div class="hint" id="moHint"></div><div id="mo"></div></div>
   <div class="card"><h3>✅ 建議修改事項</h3><div class="hint" id="alertHint"></div><div id="alerts"></div></div>
+  <div class="card"><h3>🤖 每日 SEO 自動處理</h3><div class="hint" id="saHint"></div><div id="seoActions"></div></div>
   <div class="card"><h3>🔎 待送索引</h3><div class="hint" id="ixHint"></div><div id="ixTodo"></div></div>
 </section>
 
@@ -694,6 +695,15 @@ function draw(n){n=+n;const to=last,from=dd(last,-(n-1)),pto=dd(from,-1),pfrom=d
 }
 document.querySelectorAll('#adRange button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#adRange button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.d)});
 draw(7);})();
+</script>
+<script>
+(async()=>{const el=document.getElementById('seoActions'),h=document.getElementById('saHint');if(!el)return;let S;try{S=await (await fetch('data/seo_actions.json?v='+Date.now())).json()}catch(e){}
+if(!S||!S.days||!S.days.length){h.textContent='每天早上 8:40 自動檢查關鍵字並產生報告，下午 4:30 執行修改';return}
+const e=x=>String(x??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const D=S.days[S.days.length-1];
+const ST={pending:'⏳ 待您確認',approved:'👍 已確認，待執行',done:'✅ 已完成',rejected:'✖ 不做',planned_auto:'🕓 今天自動處理',failed:'⚠️ 失敗'};
+h.textContent=`${D.date}・更新於 ${(S.updated||'').replace('T',' ').slice(0,16)}`;
+const li=x=>`<li><b>${e(x.keyword||x.what||'')}</b>${x.url?` <span class="mono">${e(x.url)}</span>`:''}<br><span class="hint">${e(x.issue||'')}${x.change?'　→ '+e(x.change):''}</span> <span class="tag t-zh">${ST[x.status]||e(x.status)}</span>${x.result?`<br><span class="hint">結果：${e(x.result)}</span>`:''}</li>`;
+el.innerHTML=(D.summary?`<p>${e(D.summary)}</p>`:'')+((D.auto||[]).length?'<div class="hint">低風險・自動處理</div><ul style="margin:4px 0 10px;padding-left:20px">'+D.auto.map(li).join('')+'</ul>':'')+((D.proposals||[]).length?'<div class="hint">大改・需要您確認</div><ul style="margin:4px 0;padding-left:20px">'+D.proposals.map(x=>li({...x,keyword:(x.id?'#'+x.id+' ':'')+(x.keyword||'')})).join('')+'</ul>':'')+(D.progress?`<p class="hint" style="margin-top:8px">下午進度：${e(D.progress)}</p>`:'');})();
 </script>
 </body>
 </html>
