@@ -637,6 +637,7 @@ function renderAlerts(){
 
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));Object.values(Chart.instances).forEach(c=>c.resize())});
 load();
+</script>
 <script>
 (async()=>{try{const T=await (await fetch('data/index_todo.json?v='+Date.now())).json();const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 document.getElementById('ixHint').textContent=`${T.generated} 檢查 ${T.checked} 個網址，待送 ${T.todo.length} 個（每天約可送 10 個，依序處理）`;
