@@ -42,6 +42,7 @@
 ## 怎麼改（下午任務）
 - 用使用者電腦上的內建瀏覽器（mcp__remote-devices__Claude_Browser__*）登入狀態的 Shopline 後台。
 - 頁面：GET/PUT /api/admin/v1/5cee0a99c4efc60001a5fe6b/pages/{id}（每次 PUT 前把原 rows 與 SEO 存到 localStorage 'jsy_bk_page_<id>_<時間>'；含 products 項目要把 product_category 轉成 product_category_id；CSS gap、aspect-ratio 會被濾掉）。
-- 文章：GET/PUT /api/admin/v1/5cee0a99c4efc60001a5fe6b/posts/{id}（body {post:{...}}，PUT 前把整篇存到 localStorage 'jsy_bk_post_<id>_<日期>'）。
+- 文章：一律用 v2：GET/PUT /api/admin/v2/5cee0a99c4efc60001a5fe6b/posts/{id}（body {post:{title_translations, content_translations, seo_metadatas}}），改 'zh-hant' 那一格；前台只讀 translations。v1 PUT 只改到底層欄位、前台不會變（2026-12-16 發現）。PUT 前把整篇 v2 資料存到 localStorage 'jsy_bk_post_<id>_<日期>'，存後用前台 ?v=時間戳 確認 H1/內容已更新。
+- 文章內容會被過濾掉 display（flex/grid/inline-block）與 table-layout；多欄排版用 figure.table 表格。
 - 改完到前台加 ?nc=時間戳 確認，改壞了立刻用備份還原並回報。
 - 改過的網址加進當天送索引的最前面。
