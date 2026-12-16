@@ -123,5 +123,15 @@
   "date": "2026-12-16",
   "url": "https://www.jsy-tea.com/blog/categories/tea-knowledge-flavors",
   "result": "QUOTA"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/ko/blog/posts/teatiming",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://www.jsy-tea.com/en/blog/posts/ruby-black-tea-guide",
+  "result": "QUOTA"
  }
 ]
