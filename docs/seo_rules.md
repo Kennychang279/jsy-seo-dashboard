@@ -51,3 +51,9 @@
 - 早上報告後，使用者一確認提案就立刻開始修改（含當天的 planned_auto），不等到下午。早報任務會啟動「下午執行」任務先跑一次，只做修改、不送索引、不傳完整回報。
 - 下午 4:30 那次：補做還沒完成的項目（使用者沒回覆時，planned_auto 在這時做）、送索引，然後回報「今天全部」的結果，包含上午已標 done／failed 的項目。
 - 已是 done 的項目不要重做。上午改過的網址，下午最先送索引。
+
+## 首頁（2026-12-17）
+- 首頁 page id 5cee0a9a25bcd4003561b284，「多認識一點台灣茶」區塊是 text item 6b12425aecdc08707c1fc7cb（8 語：zh-hant/en/ja/ko/th/id/de/fr）。
+- 新增的「一杯茶的時間，讀一篇」文章卡（.kc）與茶知識小圖卡（.kg）CSS 放在該 item 內的 <style id="jh-kc">，不是全站 CSS。
+- Shopline 存檔會刪 aspect-ratio、inset，且「%}}」會被轉成亂碼：CSS 一律寫 height:0+padding-top、top/left，每條規則用「;}」結尾、巢狀結束寫「} }」。
+- 文章卡每月可換：改 8 語的 .kc-card（連結、圖、標題）。
