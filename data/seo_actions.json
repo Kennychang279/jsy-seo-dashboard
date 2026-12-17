@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:35+08:00",
+ "updated": "2026-12-17T16:45+08:00",
  "days": [
   {
    "date": "2026-12-16",
@@ -81,7 +81,7 @@
      "issue": "這 4 頁改版後沒有送索引的紀錄，目前無法確認 Google 是否已讀到新版。",
      "change": "已加進 config.json index.queue 最前面：/pages/alpine-tea、/blog/posts/oriental-beauty、/blog/posts/lishan-tea、/blog/posts/cold-brew-tea",
      "status": "done",
-     "result": "已加入待送清單；實際送出由下午的送索引任務執行。"
+     "result": "下午已送索引：/pages/alpine-tea、/blog/posts/lishan-tea；oriental-beauty、cold-brew-tea 不在今天的待送清單，未送。"
     },
     {
      "what": "高山茶園文章加連到高山茶主頁的內部連結",
@@ -132,7 +132,7 @@
      "result": "前台與後台繁中欄位的標題、SEO 標題、描述與內文都已是「台灣」，沒有「臺灣」；早報讀到的是 v1 底層欄位的舊資料，前台不會顯示。未修改、未送索引。"
     }
    ],
-   "progress": "2026-12-17 10:3x 手動執行：2 項完成（mountaintea-meaning、ruby-brew），2 項因已有同連結跳過，20261217-1 無需修改。依指示未送索引。備份存於後台 localStorage jsy_bk_post_<id>_20261217。"
+   "progress": "今日修改：2 項完成（mountaintea-meaning、ruby-brew，下午再次確認前台正常），2 項因已有同連結跳過，20261217-1 無需修改，失敗 0 項。下午送出 11 個索引，第 12 個（/ko/blog/posts/ruby-black-tea-guide）遇到配額上限停止。備份存於後台 localStorage jsy_bk_post_<id>_20261217。"
   }
  ]
 }
