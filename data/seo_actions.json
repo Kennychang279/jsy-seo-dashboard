@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:25+08:00",
+ "updated": "2026-12-17T10:35+08:00",
  "days": [
   {
    "date": "2026-12-16",
@@ -89,7 +89,8 @@
      "keyword": "高山茶",
      "issue": "「高山茶」14.4→19.0（本週曝光僅 30，樣本小）。這篇占 35% 曝光但排 35.7；先前讀到的內容（9/30 存檔）沒有連到主頁。",
      "change": "在「高山茶的定義條件」段落結尾新增一段，不改原文：<p>想先弄懂定義，請看<a href=\"https://www.jsy-tea.com/blog/posts/mountaintea-meaning\">高山茶是什麼？高山烏龍茶的定義與產區</a>；想直接挑茶，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山茶推薦</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
-     "status": "planned_auto"
+     "status": "skipped",
+     "result": "後台現況已有連到 mountaintea-meaning 與 /pages/alpine-tea 的導讀段落（12/16 修正上線），依規則跳過，未重複加。"
     },
     {
      "what": "高山茶定義文章加連到選購主頁的內部連結",
@@ -97,7 +98,8 @@
      "keyword": "高山烏龍茶",
      "issue": "「高山烏龍茶」有 3 頁互搶：本文 29%、/pages/alpine-tea 28%、日文分類頁 28%。指定主頁是 /pages/alpine-tea，但本文沒有連過去。",
      "change": "在「挑選指南」段落結尾新增一段，不改原文：<p>想比較各茶區的風味再選購，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山烏龍茶推薦：四大茶區比較</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
-     "status": "planned_auto"
+     "status": "done",
+     "result": "已在「挑選指南」段落結尾新增連到 /pages/alpine-tea 的一段，原文未改；前台已確認。"
     },
     {
      "what": "紅玉泡法文章加連到紅玉茶頁的內部連結",
@@ -105,7 +107,8 @@
      "keyword": "紅玉紅茶",
      "issue": "「紅玉紅茶」第 10.05 名（基準 9.8），本週曝光 240、點擊 0，卡在第一頁邊緣。主頁 /pages/ruby-black-tea 沒有得到本文的連結。",
      "change": "在延伸閱讀（紅玉紅茶是什麼）後新增一段，不改原文：<p>想了解風味與選購，請看<a href=\"https://www.jsy-tea.com/pages/ruby-black-tea\">紅玉紅茶（台茶18號）茶葉與茶包</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
-     "status": "planned_auto"
+     "status": "done",
+     "result": "已在延伸閱讀後新增連到 /pages/ruby-black-tea 的一段，原文未改；前台已確認。"
     },
     {
      "what": "大禹嶺文章加連到高山茶推薦頁的內部連結",
@@ -113,7 +116,8 @@
      "keyword": "大禹嶺",
      "issue": "「大禹嶺」第 8.65 名（上週 9.23），本週曝光 298、點擊 1。先前讀到的內容（11/4 存檔）只連到阿里山烏龍分類，讀者找不到大禹嶺比較資訊。",
      "change": "在「大禹嶺茶風味特色」段落結尾新增一段，不改原文：<p>想比較大禹嶺與其他高山茶區，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山茶推薦：四大茶區比較</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
-     "status": "planned_auto"
+     "status": "skipped",
+     "result": "後台現況內文已有連到 /pages/alpine-tea 的連結，依規則跳過。"
     }
    ],
    "proposals": [
@@ -124,10 +128,11 @@
      "issue": "標題與內文仍用「臺灣」，與全站「台灣」寫法不一致。此頁近 28 天點擊 82→25、排名 4.80→5.27；掉點擊的原因尚未確認，這項修改主要是統一用字，不保證能拉回點擊。",
      "change": "只改繁中（zh-hant）那一格：H1／文章標題、SEO 標題、SEO 描述與內文中的「臺灣」全部改成「台灣」，其他文字一字不動（例：「臺灣茶咖啡因」→「台灣茶咖啡因」）。不改網址，不動英日韓。改完加進送索引最前面。",
      "risk": "低：標題變動後排名可能短期波動；修改前先備份，可還原。",
-     "status": "approved"
+     "status": "no_change_needed",
+     "result": "前台與後台繁中欄位的標題、SEO 標題、描述與內文都已是「台灣」，沒有「臺灣」；早報讀到的是 v1 底層欄位的舊資料，前台不會顯示。未修改、未送索引。"
     }
    ],
-   "progress": ""
+   "progress": "2026-12-17 10:3x 手動執行：2 項完成（mountaintea-meaning、ruby-brew），2 項因已有同連結跳過，20261217-1 無需修改。依指示未送索引。備份存於後台 localStorage jsy_bk_post_<id>_20261217。"
   }
  ]
 }
