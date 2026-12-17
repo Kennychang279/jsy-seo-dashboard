@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 16:36",
+ "updated": "2026-12-17T08:54+08:00",
  "days": [
   {
    "date": "2026-12-16",
@@ -7,6 +7,127 @@
    "auto": [],
    "proposals": [],
    "progress": "今天沒有排定的修改或已確認的提案，完成 0 項、失敗 0 項。送出 1 個索引後配額用完，停在 /ja/blog/posts/ruby-black-tea-guide。"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "點擊週增 15%，金萱系列三個字都進步；中文近 28 天點擊仍比前期少 30%。今天補 4 個內部連結，1 項待確認。注意：索引待送清單昨天因 API 配額用完被清空。",
+   "metrics": {
+    "brief_generated": "2026-12-17T05:42+08:00",
+    "week_end": "2026-12-15",
+    "site_week": {
+     "this": {
+      "clicks": 2150,
+      "imp": 112918,
+      "pos": 6.87
+     },
+     "last": {
+      "clicks": 1868,
+      "imp": 93454,
+      "pos": 6.71
+     },
+     "last_year": {
+      "clicks": 3939,
+      "imp": 213842,
+      "pos": 5.0
+     }
+    },
+    "languages_28d": {
+     "zh": {
+      "clicks": 5739,
+      "prev_clicks": 8141,
+      "yoy_clicks": 14617
+     },
+     "ja": {
+      "clicks": 904,
+      "prev_clicks": 697,
+      "yoy_clicks": 253
+     },
+     "en": {
+      "clicks": 507,
+      "prev_clicks": 505,
+      "yoy_clicks": 81
+     },
+     "zh-hant": {
+      "clicks": 537,
+      "prev_clicks": 653,
+      "yoy_clicks": 207
+     },
+     "ko": {
+      "clicks": 247,
+      "prev_clicks": 175,
+      "yoy_clicks": 0
+     }
+    },
+    "ai_sessions_28d": {
+     "cur": 535,
+     "prev": 457
+    },
+    "zh_hant_share_of_chinese_clicks": 0.08,
+    "ads_7d": {
+     "from": "2026-12-10",
+     "to": "2026-12-16",
+     "spend": 64094,
+     "orders": 78,
+     "revenue": 232236,
+     "roas": 3.62,
+     "prev_roas": 1.25
+    }
+   },
+   "auto": [
+    {
+     "what": "送索引：4 個 12/8–12/10 改版頁排到最前面",
+     "url": "/pages/alpine-tea",
+     "keyword": "高山茶、東方美人茶、梨山茶、冷泡茶",
+     "issue": "這 4 頁改版後沒有送索引的紀錄，目前無法確認 Google 是否已讀到新版。",
+     "change": "已加進 config.json index.queue 最前面：/pages/alpine-tea、/blog/posts/oriental-beauty、/blog/posts/lishan-tea、/blog/posts/cold-brew-tea",
+     "status": "done",
+     "result": "已加入待送清單；實際送出由下午的送索引任務執行。"
+    },
+    {
+     "what": "高山茶園文章加連到高山茶主頁的內部連結",
+     "url": "/blog/posts/tea-plantation",
+     "keyword": "高山茶",
+     "issue": "「高山茶」14.4→19.0（本週曝光僅 30，樣本小）。這篇占 35% 曝光但排 35.7；先前讀到的內容（9/30 存檔）沒有連到主頁。",
+     "change": "在「高山茶的定義條件」段落結尾新增一段，不改原文：<p>想先弄懂定義，請看<a href=\"https://www.jsy-tea.com/blog/posts/mountaintea-meaning\">高山茶是什麼？高山烏龍茶的定義與產區</a>；想直接挑茶，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山茶推薦</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
+     "status": "planned_auto"
+    },
+    {
+     "what": "高山茶定義文章加連到選購主頁的內部連結",
+     "url": "/blog/posts/mountaintea-meaning",
+     "keyword": "高山烏龍茶",
+     "issue": "「高山烏龍茶」有 3 頁互搶：本文 29%、/pages/alpine-tea 28%、日文分類頁 28%。指定主頁是 /pages/alpine-tea，但本文沒有連過去。",
+     "change": "在「挑選指南」段落結尾新增一段，不改原文：<p>想比較各茶區的風味再選購，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山烏龍茶推薦：四大茶區比較</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
+     "status": "planned_auto"
+    },
+    {
+     "what": "紅玉泡法文章加連到紅玉茶頁的內部連結",
+     "url": "/blog/posts/ruby-brew",
+     "keyword": "紅玉紅茶",
+     "issue": "「紅玉紅茶」第 10.05 名（基準 9.8），本週曝光 240、點擊 0，卡在第一頁邊緣。主頁 /pages/ruby-black-tea 沒有得到本文的連結。",
+     "change": "在延伸閱讀（紅玉紅茶是什麼）後新增一段，不改原文：<p>想了解風味與選購，請看<a href=\"https://www.jsy-tea.com/pages/ruby-black-tea\">紅玉紅茶（台茶18號）茶葉與茶包</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
+     "status": "planned_auto"
+    },
+    {
+     "what": "大禹嶺文章加連到高山茶推薦頁的內部連結",
+     "url": "/blog/posts/dayuling-oolong-tea",
+     "keyword": "大禹嶺",
+     "issue": "「大禹嶺」第 8.65 名（上週 9.23），本週曝光 298、點擊 1。先前讀到的內容（11/4 存檔）只連到阿里山烏龍分類，讀者找不到大禹嶺比較資訊。",
+     "change": "在「大禹嶺茶風味特色」段落結尾新增一段，不改原文：<p>想比較大禹嶺與其他高山茶區，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山茶推薦：四大茶區比較</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
+     "status": "planned_auto"
+    }
+   ],
+   "proposals": [
+    {
+     "id": "20261217-1",
+     "keyword": "烏龍茶咖啡因",
+     "url": "/blog/posts/tea-caffeine",
+     "issue": "標題與內文仍用「臺灣」，與全站「台灣」寫法不一致。此頁近 28 天點擊 82→25、排名 4.80→5.27；掉點擊的原因尚未確認，這項修改主要是統一用字，不保證能拉回點擊。",
+     "change": "只改繁中（zh-hant）那一格：H1／文章標題、SEO 標題、SEO 描述與內文中的「臺灣」全部改成「台灣」，其他文字一字不動（例：「臺灣茶咖啡因」→「台灣茶咖啡因」）。不改網址，不動英日韓。改完加進送索引最前面。",
+     "risk": "低：標題變動後排名可能短期波動；修改前先備份，可還原。",
+     "status": "pending"
+    }
+   ],
+   "progress": ""
   }
  ]
 }
