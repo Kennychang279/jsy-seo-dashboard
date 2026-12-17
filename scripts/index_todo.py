@@ -16,6 +16,8 @@ skip = [re.compile(p) for p in cfg.get("skip_patterns", [])]
 logp = os.path.join(ROOT, "data", "index_log.json")
 log = json.load(open(logp)) if os.path.exists(logp) else []
 recent = {e["url"] for e in log if e.get("result") == "OK" and e["date"] >= str(today - timedelta(days=7))}
+force = {(u if u.startswith("http") else "https://www.jsy-tea.com" + u) for u in cfg.get("force", [])}  # resend even if sent within 7 days
+recent -= force
 lastreq = {}
 for e in log:
     if e.get("result") == "OK": lastreq[e["url"]] = max(lastreq.get(e["url"], ""), e["date"])
