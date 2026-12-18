@@ -69,3 +69,8 @@ Repository →「Settings」→「Secrets and variables」→「Actions」→「
 - **發送數（自動）**：在 GitHub Secrets 加 `LINE_CHANNEL_TOKEN`（LINE Developers → 該官方帳號的 Messaging API channel → Channel access token (long-lived)）。每天 06:17 由 `scripts/fetch_line.py` 抓前 45 天每天的發送則數（群發、分眾、MAAC 等工具經 API 發的都算），寫入 `data/line_sends.json`。沒設定時自動略過。
 - **各活動的開封、點擊（手動）**：LINE API 沒有逐則活動的數字。可把 MAAC／LINE 後台匯出的數字填進 `data/line_sends.json` 的 `campaigns`，`utm` 要和儀表板表格裡「活動（UTM）」那欄一模一樣：
   `{"utm": "1212_b1g1_launch", "date": "2026-12-11", "sent": 52000, "opens": 18000, "clicks": 1300}`
+
+## 修改日誌
+- 所有官網修改記在 `data/changelog.json`（date、area、item、detail，最新在上）。
+- 儀表板標題下方自動顯示「本週變動」（週一起算），完整紀錄在「🗒 修改日誌」分頁，可依類別篩選。
+- 各工作串改完官網，就新增一筆到這個檔案。
