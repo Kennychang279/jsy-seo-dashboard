@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>京盛宇 SEO・AEO・轉換監測儀表板</title>
+<title>京盛宇官網儀表板</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{--g:#3d5a45;--g2:#5f7f67;--gl:#e7efe8;--bg:#f6f3ee;--card:#fff;--ink:#2b2b2b;--mut:#7a7a7a;--line:#ece7df;--red:#c0504d;--redl:#fbeaea;--amb:#b7791f;--ambl:#fdf3e1;--blue:#3b6fd8}
@@ -72,7 +72,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
 <header>
   <div class="logo">京</div>
   <div>
-    <h1>京盛宇（JSY Tea）SEO・AEO・轉換監測儀表板</h1>
+    <h1>京盛宇官網儀表板</h1>
     <div class="sub" id="range"></div>
     <div class="pill" id="sync"></div>
     <div class="rangebar" id="rangeBar">自訂區間
@@ -161,8 +161,8 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <div class="card"><div class="tools" style="justify-content:space-between"><div class="hint" id="lnHint" style="margin:0"></div><div class="seg" id="lnRange"><button data-d="7">近 7 天</button><button data-d="28" class="on">近 28 天</button><button data-d="90">近 90 天</button><button data-d="9999">全部</button></div></div>
   <div class="insight" id="lnInsight" style="margin-top:10px"></div></div>
   <div class="grid g4" id="lnKpis" style="margin-top:14px"></div>
-  <div class="card" style="margin-top:14px"><h3>每日 LINE 發送數 vs LINE 帶來的官網營收</h3><div class="hint">長條 = Shopline 實際訂單營收（utm_source = line，已排除取消，依類型堆疊）；折線 = 當天 LINE 官方帳號發出的推播訊息則數（LINE Messaging API）</div><div style="height:280px;position:relative"><canvas id="lnChart"></canvas></div></div>
-  <div class="card" style="margin-top:14px"><h3>各次推播與 LINE 入口的業績</h3><div class="hint">依 UTM 分組。「發送數、開封、點擊」要有 MAAC 或 LINE 後台的匯出資料才會顯示；沒有的顯示 —。每千則營收 = 營收 ÷ 發送數 × 1000。</div><div class="scroll" style="max-height:560px"><table id="lnTable"></table></div></div>
+  <div class="card" style="margin-top:14px"><h3>每日 LINE 發送數 vs LINE 帶來的官網營收</h3><div class="hint">長條 = Shopline 實際訂單營收（utm_source = line，已排除取消，依類型堆疊）；折線 = 當天推播發出的訊息則數（漸強 MAAC 分眾廣播）</div><div style="height:280px;position:relative"><canvas id="lnChart"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><h3>各次推播與 LINE 入口的業績</h3><div class="hint">依 UTM 分組。「發送數、開封、點擊、MAAC 歸因營收」來自漸強 MAAC 分眾廣播報表（依推播名稱對到 UTM）；營收以 Shopline 實際訂單為準，MAAC 歸因營收僅供對照。每千則營收 = 營收 ÷ 發送數 × 1000。</div><div class="scroll" style="max-height:560px"><table id="lnTable"></table></div></div>
 </section>
 
 <section class="tab" id="tb">
@@ -726,8 +726,9 @@ const isLine=r=>(r[1]||'').trim().toLowerCase()==='line';
 const TYPE=r=>{const m=(r[2]||'').toLowerCase(),c=(r[3]||'').toLowerCase();if(/broadcast/.test(m)||/^\d{4}(-\d+)?$/.test(m))return '推播';if(/menu/.test(m+c))return '圖文選單';if(/welcome|newmember|cart|remarket/.test(m+c))return '自動訊息';return '其他'};
 const TC={'推播':'#06c755','圖文選單':'#3b6fd8','自動訊息':'#d9a441','其他':'#a8a29e'};
 const KEY=r=>{const m=r[2]||'',c=r[3]||'';if(/broadcast/i.test(m))return c||m;if(!c||c===m)return m||'（未填）';return m+' / '+c};
-const SEND=(LN&&LN.daily)||{};const sentOf=d=>{const x=SEND[d];if(!x)return null;return ['broadcast','targeting','apiBroadcast','apiNarrowcast','apiMulticast'].reduce((s,k)=>s+(x[k]||0),0)};
-const CAMP={};(LN?.campaigns||[]).forEach(c=>{CAMP[c.utm]=c});
+const SEND=(LN&&LN.daily)||{};const CSEND={};(LN?.campaigns||[]).forEach(c=>{CSEND[c.date]=(CSEND[c.date]||0)+(c.sent||0)});
+const sentOf=d=>{const x=SEND[d];if(x)return ['broadcast','targeting','apiBroadcast','apiNarrowcast','apiMulticast'].reduce((s,k)=>s+(x[k]||0),0);return CSEND[d]??(Object.keys(CSEND).length&&d>=Object.keys(CSEND).sort()[0]?0:null)};
+const CAMP={};(LN?.campaigns||[]).forEach(c=>{if(!c.utm)return;const x=CAMP[c.utm]=CAMP[c.utm]||{sent:0,opens:0,clicks:0,maac_revenue:0,name:c.name};x.sent+=c.sent||0;x.opens+=c.opens||0;x.clicks+=c.clicks||0;x.maac_revenue+=c.maac_revenue||0});
 const last=SH.last_date;
 function draw(n){n=+n;const from=n>9000?SH.first_date:dd(last,-(n-1)),pto=dd(from,-1),pfrom=n>9000?null:dd(from,-n);
   const inR=(d,a,b)=>d>=a&&d<=b;let lo=0,lr=0,ao=0,ar=0,po=0,pr=0,pao=0,par=0;const byDay={},byType={},camp={};
@@ -741,15 +742,15 @@ function draw(n){n=+n;const from=n>9000?SH.first_date:dd(last,-(n-1)),pto=dd(fro
   const kpi=(t,v,sub)=>`<div class="card kpi"><div class="top"><span>${t}</span></div><div class="big">${v}</div><div class="hint" style="margin:0">${sub}</div></div>`;
   el('lnKpis').innerHTML=kpi('LINE 帶來的營收',nt(lr)+' '+(pfrom?chg(lr,pr):''),`${fm(lo)} 筆訂單｜客單價 ${lo?nt(lr/lo):'—'}`)
     +kpi('佔官網總營收',ar?(lr/ar*100).toFixed(1)+'%':'—',`官網全部 ${nt(ar)}${pfrom&&par?`｜前期 ${(pr/par*100).toFixed(1)}%`:''}`)
-    +kpi('推播訊息發送數',hasSend?fm(sent):'—',hasSend?`LINE 官方帳號群發＋分眾＋API 推播${LN?.followers?`｜好友 ${fm(LN.followers.followers)}、可觸及 ${fm(LN.followers.targetedReaches)}`:''}`:'尚未接上 LINE 發送資料')
+    +kpi('推播訊息發送數',hasSend?fm(sent):'—',hasSend?`MAAC 分眾廣播＋LINE 群發${LN?.followers?`｜好友 ${fm(LN.followers.followers)}、可觸及 ${fm(LN.followers.targetedReaches)}`:''}`:'尚未接上 LINE 發送資料')
     +kpi('每千則訊息營收',hasSend&&sent?nt(lr/sent*1000):'—',hasSend?`推播類營收 ${nt(byType['推播']?.r||0)}，每千則 ${sent?nt((byType['推播']?.r||0)/sent*1000):'—'}`:'接上發送數後自動計算');
   const top=Object.values(camp).sort((a,b)=>b.r-a.r)[0];
   el('lnInsight').innerHTML=`這段期間 LINE 帶來 <b>${fm(lo)}</b> 筆訂單、<b>${nt(lr)}</b> 營收，佔官網 <b>${ar?(lr/ar*100).toFixed(1):0}%</b>。`+Object.entries(byType).sort((a,b)=>b[1].r-a[1].r).map(([t,x])=>`${t} ${nt(x.r)}`).join('、')+'。'+(top?` 業績最好的是 <b>${e(top.k)}</b>（${nt(top.r)}）。`:'')+(hasSend?'':' <span class="tag t-amb">發送數尚未接上</span> 目前只有業績面；要比較「發多少則、賺多少」需要 LINE 的發送資料。');
-  window.__lnc?.destroy();window.__lnc=new Chart(el('lnChart'),{type:'bar',data:{labels:days.map(d=>d.slice(5)),datasets:[...Object.keys(TC).map(t=>({label:t+'營收',data:days.map(d=>Math.round(byDay[d]?.[t]||0)),backgroundColor:TC[t],stack:'r',yAxisID:'y'})),...(hasSend?[{type:'line',label:'推播發送則數',data:days.map(d=>sentOf(d)),borderColor:'#2b2b2b',pointRadius:2,tension:.3,yAxisID:'y1',spanGaps:true}]:[])]},
+  window.__lnc?.destroy();window.__lnc=new Chart(el('lnChart'),{type:'bar',data:{labels:days.map(d=>d.slice(5)),datasets:[...Object.keys(TC).map(t=>({label:t+'營收',data:days.map(d=>Math.round(byDay[d]?.[t]||0)),backgroundColor:TC[t],stack:'r',yAxisID:'y'})),...(hasSend?[{type:'line',label:'推播發送則數',data:days.map(d=>sentOf(d)),borderColor:'#2b2b2b',pointRadius:2,tension:0,yAxisID:'y1',spanGaps:true}]:[])]},
     options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{x:{stacked:true,ticks:{maxTicksLimit:14}},y:{stacked:true,title:{display:true,text:'營收 NT$'}},...(hasSend?{y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'發送則數'}}}:{})}}});
   const R=Object.values(camp).sort((a,b)=>b.r-a.r);
-  el('lnTable').innerHTML='<tr><th>類型</th><th>活動（UTM）</th><th>首筆訂單日</th><th class="n">發送數</th><th class="n">開封</th><th class="n">點擊</th><th class="n">訂單</th><th class="n">營收</th><th class="n">客單價</th><th class="n">每千則營收</th><th class="n">取消</th></tr>'
-    +R.map(x=>{const c=CAMP[x.k]||{};return `<tr><td><span class="tag" style="background:${TC[x.t]}22;color:${TC[x.t]}">${x.t}</span></td><td class="mono">${e(x.k)}</td><td>${x.first.slice(5)}</td><td class="n">${fm(c.sent)}</td><td class="n">${fm(c.opens)}</td><td class="n">${fm(c.clicks)}</td><td class="n">${fm(x.o)}</td><td class="n"><b>${nt(x.r)}</b></td><td class="n">${x.o?nt(x.r/x.o):'—'}</td><td class="n">${c.sent?nt(x.r/c.sent*1000):'—'}</td><td class="n">${x.c||''}</td></tr>`}).join('');
+  el('lnTable').innerHTML='<tr><th>類型</th><th>活動（UTM）</th><th>首筆訂單日</th><th class="n">發送數</th><th class="n">開封</th><th class="n">點擊</th><th class="n">訂單</th><th class="n">營收</th><th class="n">客單價</th><th class="n">每千則營收</th><th class="n">MAAC 歸因營收</th><th class="n">取消</th></tr>'
+    +R.map(x=>{const c=CAMP[x.k]||{};return `<tr><td><span class="tag" style="background:${TC[x.t]}22;color:${TC[x.t]}">${x.t}</span></td><td class="mono">${e(x.k)}${c.name&&c.name!==x.k?`<div style="color:var(--mut);font-family:inherit">${e(c.name)}</div>`:''}</td><td>${x.first.slice(5)}</td><td class="n">${fm(c.sent)}</td><td class="n">${fm(c.opens)}</td><td class="n">${fm(c.clicks)}</td><td class="n">${fm(x.o)}</td><td class="n"><b>${nt(x.r)}</b></td><td class="n">${x.o?nt(x.r/x.o):'—'}</td><td class="n">${c.sent?nt(x.r/c.sent*1000):'—'}</td><td class="n">${c.sent?nt(c.maac_revenue):'—'}</td><td class="n">${x.c||''}</td></tr>`}).join('');
 }
 document.querySelectorAll('#lnRange button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lnRange button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.d)});
 draw(28);})();

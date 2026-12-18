@@ -1,4 +1,4 @@
-# 京盛宇 SEO 排名監測儀表板
+# 京盛宇官網儀表板
 
 每天台北時間 06:17，GitHub Actions 會用 Google Search Console API 抓 jsy-tea.com 的最新資料，產生 `seo_data.json`，並重新部署到 GitHub Pages。打開網址就是最新排名，不需要 Looker Studio，也不受 Windsor 試用版 30 天的限制（GSC 可回溯約 16 個月）。
 

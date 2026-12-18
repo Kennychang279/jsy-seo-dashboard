@@ -2,5 +2,313 @@
  "updated": null,
  "source": null,
  "daily": {},
- "campaigns": []
+ "campaigns": [
+  {
+   "utm": "1214",
+   "date": "2026-12-14",
+   "name": "1214",
+   "sent": 18240,
+   "opens": 4078,
+   "clicks": 162,
+   "unique_clicks": 110,
+   "maac_revenue": 7286
+  },
+  {
+   "utm": "1212_b1g1_lastcall",
+   "date": "2026-12-12",
+   "name": "1212 雙12 最後三小時",
+   "sent": 18239,
+   "opens": 4404,
+   "clicks": 164,
+   "unique_clicks": 127,
+   "maac_revenue": 3060
+  },
+  {
+   "utm": "",
+   "date": "2026-12-12",
+   "name": "1212 雙12 聚餐品味罐 18:00",
+   "sent": 18239,
+   "opens": 3290,
+   "clicks": 118,
+   "unique_clicks": 69,
+   "maac_revenue": 4445
+  },
+  {
+   "utm": "1212_b1g1_afternoon",
+   "date": "2026-12-12",
+   "name": "1212 雙12 午後茶包",
+   "sent": 18239,
+   "opens": 3380,
+   "clicks": 120,
+   "unique_clicks": 76,
+   "maac_revenue": 14545
+  },
+  {
+   "utm": "1212_b1g1_morning",
+   "date": "2026-12-12",
+   "name": "1212 雙12 早上",
+   "sent": 18239,
+   "opens": 3425,
+   "clicks": 161,
+   "unique_clicks": 113,
+   "maac_revenue": 13615
+  },
+  {
+   "utm": "1212_b1g1_launch",
+   "date": "2026-12-11",
+   "name": "1211 雙12 開賣",
+   "sent": 18239,
+   "opens": 3571,
+   "clicks": 300,
+   "unique_clicks": 184,
+   "maac_revenue": 57978
+  },
+  {
+   "utm": "1209",
+   "date": "2026-12-09",
+   "name": "1209 感謝祭倒數",
+   "sent": 18222,
+   "opens": 4257,
+   "clicks": 85,
+   "unique_clicks": 69,
+   "maac_revenue": 8007
+  },
+  {
+   "utm": "1208",
+   "date": "2026-12-08",
+   "name": "1208 交換禮物",
+   "sent": 18228,
+   "opens": 4681,
+   "clicks": 65,
+   "unique_clicks": 59,
+   "maac_revenue": 2287
+  },
+  {
+   "utm": "1201",
+   "date": "2026-12-01",
+   "name": "1201",
+   "sent": 18178,
+   "opens": 4987,
+   "clicks": 108,
+   "unique_clicks": 85,
+   "maac_revenue": 8844
+  },
+  {
+   "utm": "1127",
+   "date": "2026-11-27",
+   "name": "1127",
+   "sent": 18178,
+   "opens": 4960,
+   "clicks": 122,
+   "unique_clicks": 104,
+   "maac_revenue": 19538
+  },
+  {
+   "utm": "1125",
+   "date": "2026-11-25",
+   "name": "1125",
+   "sent": 18120,
+   "opens": 4767,
+   "clicks": 132,
+   "unique_clicks": 101,
+   "maac_revenue": 4000
+  },
+  {
+   "utm": "1118",
+   "date": "2026-11-19",
+   "name": "1118（11/19）",
+   "sent": 18120,
+   "opens": 5010,
+   "clicks": 68,
+   "unique_clicks": 65,
+   "maac_revenue": 0
+  },
+  {
+   "utm": "1118",
+   "date": "2026-11-18",
+   "name": "1118",
+   "sent": 18121,
+   "opens": 4732,
+   "clicks": 55,
+   "unique_clicks": 53,
+   "maac_revenue": 0
+  },
+  {
+   "utm": "1117",
+   "date": "2026-11-17",
+   "name": "1117",
+   "sent": 18122,
+   "opens": 4589,
+   "clicks": 121,
+   "unique_clicks": 93,
+   "maac_revenue": 4192
+  },
+  {
+   "utm": "1116",
+   "date": "2026-11-16",
+   "name": "1116",
+   "sent": 18122,
+   "opens": 4656,
+   "clicks": 74,
+   "unique_clicks": 62,
+   "maac_revenue": 2958
+  },
+  {
+   "utm": "1112",
+   "date": "2026-11-12",
+   "name": "1112 亞冠賽",
+   "sent": 18122,
+   "opens": 4979,
+   "clicks": 98,
+   "unique_clicks": 79,
+   "maac_revenue": 2618
+  },
+  {
+   "utm": "1111-4",
+   "date": "2026-11-11",
+   "name": "1111 最後倒數",
+   "sent": 18141,
+   "opens": 4557,
+   "clicks": 136,
+   "unique_clicks": 121,
+   "maac_revenue": 20843
+  },
+  {
+   "utm": "1111-3",
+   "date": "2026-11-11",
+   "name": "1111-3",
+   "sent": 18141,
+   "opens": 4237,
+   "clicks": 87,
+   "unique_clicks": 67,
+   "maac_revenue": 8560
+  },
+  {
+   "utm": "1111-2",
+   "date": "2026-11-11",
+   "name": "1111-2",
+   "sent": 18120,
+   "opens": 4072,
+   "clicks": 100,
+   "unique_clicks": 74,
+   "maac_revenue": 2610
+  },
+  {
+   "utm": "1111-1",
+   "date": "2026-11-11",
+   "name": "11/11 早上",
+   "sent": 18120,
+   "opens": 4164,
+   "clicks": 188,
+   "unique_clicks": 137,
+   "maac_revenue": 23243
+  },
+  {
+   "utm": "1110-2",
+   "date": "2026-11-10",
+   "name": "11/10 會員搶先購",
+   "sent": 18120,
+   "opens": 4285,
+   "clicks": 292,
+   "unique_clicks": 202,
+   "maac_revenue": 65554
+  },
+  {
+   "utm": "1110-1",
+   "date": "2026-11-10",
+   "name": "11/10 5點預告",
+   "sent": 18120,
+   "opens": 4439,
+   "clicks": 200,
+   "unique_clicks": 158,
+   "maac_revenue": 6951
+  },
+  {
+   "utm": "1106",
+   "date": "2026-11-06",
+   "name": "1106",
+   "sent": 18120,
+   "opens": 4888,
+   "clicks": 95,
+   "unique_clicks": 84,
+   "maac_revenue": 1230
+  },
+  {
+   "utm": "1104",
+   "date": "2026-11-04",
+   "name": "1104",
+   "sent": 18106,
+   "opens": 4921,
+   "clicks": 148,
+   "unique_clicks": 128,
+   "maac_revenue": 6944
+  },
+  {
+   "utm": "1101",
+   "date": "2026-11-01",
+   "name": "1101",
+   "sent": 18106,
+   "opens": 4781,
+   "clicks": 114,
+   "unique_clicks": 86,
+   "maac_revenue": 19015
+  },
+  {
+   "utm": "1028",
+   "date": "2026-10-28",
+   "name": "1028",
+   "sent": 18086,
+   "opens": 4542,
+   "clicks": 62,
+   "unique_clicks": 54,
+   "maac_revenue": 13871
+  },
+  {
+   "utm": "1027-1",
+   "date": "2026-10-27",
+   "name": "1027-1",
+   "sent": 18086,
+   "opens": 4563,
+   "clicks": 90,
+   "unique_clicks": 79,
+   "maac_revenue": 0
+  },
+  {
+   "utm": "1022",
+   "date": "2026-10-22",
+   "name": "1022",
+   "sent": 18077,
+   "opens": 5167,
+   "clicks": 66,
+   "unique_clicks": 62,
+   "maac_revenue": 1450
+  },
+  {
+   "utm": "1019",
+   "date": "2026-10-19",
+   "name": "1019",
+   "sent": 18054,
+   "opens": 4925,
+   "clicks": 90,
+   "unique_clicks": 78,
+   "maac_revenue": 17697
+  },
+  {
+   "utm": "1016",
+   "date": "2026-10-16",
+   "name": "1016",
+   "sent": 18054,
+   "opens": 5260,
+   "clicks": 250,
+   "unique_clicks": 208,
+   "maac_revenue": 13388
+  }
+ ],
+ "campaigns_source": "MAAC 分眾廣播列表（2026-12-18 讀取）",
+ "followers": {
+  "date": "2026-12-17",
+  "followers": 32137,
+  "targetedReaches": 18266,
+  "blocks": 13871
+ }
 }
