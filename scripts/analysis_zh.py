@@ -4,7 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 import inspect_urls as iu
 UA = {"User-Agent": "Mozilla/5.0 (JSY SEO dashboard bot)"}
-urls = [u for u, _ in iu.locs("https://www.jsy-tea.com/sitemap.xml")]
+x = requests.get("https://www.jsy-tea.com/sitemap.xml?locale=default", headers=UA, timeout=60).text
+urls = [u.replace("&amp;", "&") for u in re.findall(r"<loc>([^<]+)</loc>", x)]
+print("raw", len(urls), x[:200].replace("\n", " "))
 urls = [u for u in urls if not re.search(r"jsy-tea\.com/(en|ja|ko|th|id|de|fr|zh-hant)(/|$)", u)]
 print("zh urls", len(urls))
 han = re.compile(r"[\u4e00-\u9fff]")
