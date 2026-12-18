@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T16:45+08:00",
+ "updated": "2026-12-18T08:58+08:00",
  "days": [
   {
    "date": "2026-12-16",
@@ -133,6 +133,93 @@
     }
    ],
    "progress": "今日修改：2 項完成（mountaintea-meaning、ruby-brew，下午再次確認前台正常），2 項因已有同連結跳過，20261217-1 無需修改，失敗 0 項。下午送出 11 個索引，第 12 個（/ko/blog/posts/ruby-black-tea-guide）遇到配額上限停止。備份存於後台 localStorage jsy_bk_post_<id>_20261217。"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "點擊週增 15%（2,152 vs 1,875），排名持平 6.78；金萱系列續進步，梨山茶 10.9→9.2。中文近 28 天點擊仍比前期少 29%，白茶文章掉最多。今天 1 個內部連結＋3 個網址補送索引，無需確認的大改。",
+   "metrics": {
+    "brief_generated": "2026-12-18T05:42+08:00",
+    "week_end": "2026-12-16",
+    "site_week": {
+     "this": {
+      "clicks": 2152,
+      "imp": 113131,
+      "pos": 6.78
+     },
+     "last": {
+      "clicks": 1875,
+      "imp": 96617,
+      "pos": 6.78
+     },
+     "last_year": {
+      "clicks": 4036,
+      "imp": 220137,
+      "pos": 5.0
+     }
+    },
+    "languages_28d": {
+     "zh": {
+      "clicks": 5699,
+      "prev_clicks": 8079,
+      "yoy_clicks": 14695
+     },
+     "ja": {
+      "clicks": 903,
+      "prev_clicks": 703,
+      "yoy_clicks": 245
+     },
+     "en": {
+      "clicks": 521,
+      "prev_clicks": 497,
+      "yoy_clicks": 81
+     },
+     "zh-hant": {
+      "clicks": 537,
+      "prev_clicks": 647,
+      "yoy_clicks": 203
+     },
+     "ko": {
+      "clicks": 242,
+      "prev_clicks": 183,
+      "yoy_clicks": 0
+     }
+    },
+    "ai_sessions_28d": {
+     "cur": 525,
+     "prev": 476,
+     "chatgpt": 496
+    },
+    "zh_hant_share_of_chinese_clicks": 0.081,
+    "ads_7d": {
+     "from": "2026-12-11",
+     "to": "2026-12-17",
+     "spend": 70548,
+     "orders": 83,
+     "revenue": 238083,
+     "roas": 3.37,
+     "prev_roas": 1.68
+    }
+   },
+   "auto": [
+    {
+     "what": "白茶文章加連到白茶系列頁的內部連結",
+     "url": "/blog/posts/white-tea-benefit",
+     "keyword": "白茶",
+     "issue": "「白茶」近 28 天曝光 5,991、第 6.44 名、點擊 33；本文 28 天點擊 586→274、排名 4.48→5.06，是全站掉最多的頁。前台內文只連到 3 個單品，沒有連到白茶系列頁 /pages/tea-type-white-tea。",
+     "change": "在「京盛宇精選白茶：白毛猴白茶、大慢種白茶、梨山白茶」段落結尾新增一段，不改原文：<p>想比較三款白茶的風味再挑選，請看<a href=\"https://www.jsy-tea.com/pages/tea-type-white-tea\">白茶系列：白毛猴、大慢種、梨山白茶</a>。</p>（只改 v2 的 zh-hant；先讀後台現況，若內文已有同一連結就跳過並回報。）",
+     "status": "planned_auto"
+    },
+    {
+     "what": "送索引：3 個沒送到的網址排到最前面",
+     "url": "/blog/posts/oriental-beauty",
+     "keyword": "東方美人茶、冷泡茶比例、紅玉紅茶",
+     "issue": "oriental-beauty、cold-brew-tea 12/8 改版後昨天仍不在當天待送清單；/ko/blog/posts/ruby-black-tea-guide 昨天遇到配額上限沒送出。",
+     "change": "已移到 config.json index.queue 最前面：/blog/posts/oriental-beauty、/blog/posts/cold-brew-tea、/ko/blog/posts/ruby-black-tea-guide",
+     "status": "done"
+    }
+   ],
+   "proposals": [],
+   "progress": ""
   }
  ]
 }
