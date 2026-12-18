@@ -203,5 +203,65 @@
   "date": "2026-12-17",
   "url": "https://www.jsy-tea.com/ko/blog/posts/ruby-black-tea-guide",
   "result": "QUOTA"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/blog/posts/white-tea-benefit",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/blog/posts/oriental-beauty",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/blog/posts/cold-brew-tea",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/ko/blog/posts/ruby-black-tea-guide",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/th",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/id",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/de",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/fr",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/th/blog",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/id/blog",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/de/blog",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://www.jsy-tea.com/fr/blog",
+  "result": "QUOTA"
  }
 ]
