@@ -81,3 +81,28 @@ for s, e in ((cs, ce), (ys, ye)):
 print("\n## searchAppearance zh cur vs ly")
 for s, e in ((cs, ce), (ys, ye)):
     print(s, [(r["keys"][0], int(r["clicks"]), int(r["impressions"])) for r in q(s, e, ["searchAppearance"], ZHALL)])
+
+print("\n## HOMEPAGE daily (/ and /zh-hant)")
+HP = [{"dimension": "page", "operator": "includingRegex", "expression": r"^https://www\.jsy-tea\.com/(zh-hant/?)?$"}]
+for r in q(date(2026, 11, 1), end, ["date"], HP):
+    print(r["keys"][0], int(r["clicks"]), int(r["impressions"]), f"{r['ctr']*100:.1f}%", f"{r['position']:.1f}")
+def hq(s, e):
+    m = {}
+    for r in q(s, e, ["query"], HP):
+        m[r["keys"][0]] = (r["clicks"], r["impressions"], r["position"])
+    return m
+B, A = hq(date(2026, 11, 20), date(2026, 12, 3)), hq(date(2026, 12, 4), end)
+LB, LA = hq(date(2025, 11, 20), date(2025, 12, 3)), hq(date(2025, 12, 4), end - timedelta(days=364))
+for nm, M in (("before 11/20-12/3", B), ("after 12/4-", A), ("ly before", LB), ("ly after", LA)):
+    tc = sum(v[0] for v in M.values()); ti = sum(v[1] for v in M.values())
+    br = sum(v[0] for k, v in M.items() if "京盛宇" in k or "jsy" in k.lower() or "jing" in k.lower())
+    print(nm, "clicks", int(tc), "imp", int(ti), "brand clicks", int(br))
+print("homepage queries before vs after (top by before clicks)")
+for k in sorted(set(B) | set(A), key=lambda k: -(B.get(k, (0,))[0] + A.get(k, (0,))[0]))[:25]:
+    b, a = B.get(k, (0, 0, 0)), A.get(k, (0, 0, 0))
+    print(k, f"before {int(b[0])}c/{int(b[1])}i/p{b[2]:.1f}", f"after {int(a[0])}c/{int(a[1])}i/p{a[2]:.1f}")
+print("\n## brand query trend monthly (京盛宇*)")
+rows = q(end - timedelta(days=479), end, ["date"], [{"dimension": "query", "operator": "contains", "expression": "京盛宇"}])
+m = defaultdict(lambda: [0, 0])
+for r in rows: m[r["keys"][0][:7]][0] += r["clicks"]; m[r["keys"][0][:7]][1] += r["impressions"]
+for k in sorted(m): print(k, int(m[k][0]), int(m[k][1]))
