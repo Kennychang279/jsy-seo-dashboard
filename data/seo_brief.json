@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T14:08+08:00",
+ "generated": "2026-12-18T14:30+08:00",
  "week_end": "2026-12-16",
  "site_week": {
   "this": {
@@ -1753,6 +1753,48 @@
    "path": "/pages/tea-type-hei-cha",
    "label": "黑茶推薦（六大茶系頁）",
    "note": "中文 SEO 原本空白（顯示泰文），補上並改為「X茶推薦」格式"
+  },
+  {
+   "date": "2026-12-18",
+   "path": "/blog/posts/tea-type",
+   "label": "茶的種類（改寫）",
+   "note": "開頭直接回答＋六大茶系一覽表（連到 6 個 X茶推薦頁）＋FAQ 4 題"
+  },
+  {
+   "date": "2026-12-18",
+   "path": "/blog/posts/puer-tea-brew",
+   "label": "普洱沖泡（改寫）",
+   "note": "開頭直接回答＋沖泡速查表＋FAQ 5 題；標題拿掉「好喝」；修錯字"
+  },
+  {
+   "date": "2026-12-18",
+   "path": "/blog/posts/tea-expired",
+   "label": "茶葉保存期限（改寫）",
+   "note": "開頭直接回答新效期（茶包 2 年、茶葉 2 或 3 年）＋FAQ 5 題"
+  },
+  {
+   "date": "2026-12-18",
+   "path": "/blog/posts/puer-brew",
+   "label": "普洱茶是什麼",
+   "note": "SEO 標題改「普洱茶是什麼？生普熟普差別、泡法與保存一次看懂」"
+  },
+  {
+   "date": "2026-12-18",
+   "path": "/blog/posts/black-tea-type",
+   "label": "紅茶種類",
+   "note": "SEO 標題與描述改寫；加連結到紅玉文章與紅茶推薦頁"
+  },
+  {
+   "date": "2026-12-18",
+   "path": "/categories/tea-bag",
+   "label": "茶包分類",
+   "note": "SEO 標題改「茶包推薦｜100% 台灣原葉茶包・光之茶系列」與描述"
+  },
+  {
+   "date": "2026-12-18",
+   "path": "/categories/festival-set",
+   "label": "茶葉禮盒分類",
+   "note": "SEO 標題改「茶葉禮盒推薦｜…」，描述拿掉禁用字「頂級」"
   }
  ]
 }
