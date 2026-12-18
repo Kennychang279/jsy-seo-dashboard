@@ -88,6 +88,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <button data-t="tc">💰 流量與轉換</button>
   <button data-t="ta">📢 廣告成效</button>
   <button data-t="tu">🔗 UTM 成效</button>
+  <button data-t="tl">💬 LINE 成效</button>
   <button data-t="tb">📝 部落格</button>
   <button data-t="t2">📈 關鍵字排名追蹤</button>
   <button data-t="t3">🛠 改版追蹤</button>
@@ -156,11 +157,19 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   </div>
 </section>
 
+<section class="tab" id="tl">
+  <div class="card"><div class="tools" style="justify-content:space-between"><div class="hint" id="lnHint" style="margin:0"></div><div class="seg" id="lnRange"><button data-d="7">近 7 天</button><button data-d="28" class="on">近 28 天</button><button data-d="90">近 90 天</button><button data-d="9999">全部</button></div></div>
+  <div class="insight" id="lnInsight" style="margin-top:10px"></div></div>
+  <div class="grid g4" id="lnKpis" style="margin-top:14px"></div>
+  <div class="card" style="margin-top:14px"><h3>每日 LINE 發送數 vs LINE 帶來的官網營收</h3><div class="hint">長條 = Shopline 實際訂單營收（utm_source = line，已排除取消，依類型堆疊）；折線 = 當天 LINE 官方帳號發出的推播訊息則數（LINE Messaging API）</div><div style="height:280px;position:relative"><canvas id="lnChart"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><h3>各次推播與 LINE 入口的業績</h3><div class="hint">依 UTM 分組。「發送數、開封、點擊」要有 MAAC 或 LINE 後台的匯出資料才會顯示；沒有的顯示 —。每千則營收 = 營收 ÷ 發送數 × 1000。</div><div class="scroll" style="max-height:560px"><table id="lnTable"></table></div></div>
+</section>
+
 <section class="tab" id="tb">
   <div class="insight" id="blogInsight"></div>
   <div class="grid g4" id="blogKpis"></div>
   <div class="card" style="margin-top:14px">
-    <h3>各篇文章 × 四語系表現</h3>
+    <h3>各篇文章 × 八語系表現</h3>
     <div class="hint"><span class="cl">近 28 天</span>點擊／曝光／平均排名；收錄狀態來自 Google 網址檢查（每天輪流檢查約 200 個網址，3 天全部更新一次）。✅ 已收錄　⚠️ 已檢索未收錄／已發現未收錄　❌ 其他問題　· 尚未檢查。點一列看細節。</div>
     <div class="tools">
       <input class="search" id="bSearch" placeholder="搜尋文章標題或網址…">
@@ -206,8 +215,9 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Math.round(n).toLocaleString('en-US');
 const f1=n=>n==null||isNaN(n)?'—':(+n).toFixed(1);
 const pct=(c,i)=>i?(c/i*100).toFixed(2)+'%':'—';
-const LANG={zh:'🇹🇼 繁中主站',en:'🇬🇧 英文',ja:'🇯🇵 日文',ko:'🇰🇷 韓文','zh-hant':'⚠️ 繁中重複路徑'};
-const LCOL={zh:'#3d5a45',en:'#3b6fd8',ja:'#d9822b',ko:'#8a5a2b','zh-hant':'#a8a29e'};
+const LANG={zh:'🇹🇼 繁中主站',en:'🇬🇧 英文',ja:'🇯🇵 日文',ko:'🇰🇷 韓文',th:'🇹🇭 泰文',id:'🇮🇩 印尼文',de:'🇩🇪 德文',fr:'🇫🇷 法文','zh-hant':'⚠️ 繁中重複路徑'};
+const FL=['en','ja','ko','th','id','de','fr'];const LRE=new RegExp('^/('+FL.join('|')+'|zh-hant)(?=/)');
+const LCOL={zh:'#3d5a45',en:'#3b6fd8',ja:'#d9822b',ko:'#8a5a2b',th:'#7c4dff',id:'#c0504d',de:'#2a9d8f',fr:'#d4a017','zh-hant':'#a8a29e'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let D,SH=null,IX={titles:{},urls:{}},charts={};Chart.defaults.maintainAspectRatio=false;Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;
 
@@ -272,8 +282,8 @@ async function gsc(s,e,dims,max=25000){const url=`https://searchconsole.googleap
 async function ga(body){const j=await api(`https://analyticsdata.googleapis.com/v1beta/properties/${D.meta.ga4_property}:runReport`,body);
   return (j.rows||[]).map(r=>[...r.dimensionValues.map(d=>d.value),...r.metricValues.map(m=>+m.value)])}
 const PATH=u=>{try{return new URL(u).pathname||'/'}catch(e){return u}};
-const LANGOF=u=>{const p=PATH(u);for(const c of ['en','ja','ko','zh-hant'])if(p.startsWith('/'+c+'/')||p==='/'+c)return c;return 'zh'};
-const STRIP=p=>{for(const c of ['en','ja','ko','zh-hant']){if(p.startsWith('/'+c+'/'))return p.slice(c.length+1);if(p==='/'+c)return '/'}return p};
+const LANGOF=u=>{const p=PATH(u);for(const c of [...FL,'zh-hant'])if(p.startsWith('/'+c+'/')||p==='/'+c)return c;return 'zh'};
+const STRIP=p=>{for(const c of [...FL,'zh-hant']){if(p.startsWith('/'+c+'/'))return p.slice(c.length+1);if(p==='/'+c)return '/'}return p};
 const PTYPE=u=>{const p=STRIP(PATH(u));if(p===''||p==='/')return 'home';if(p.startsWith('/blog/posts/'))return 'blog';if(p.startsWith('/blog'))return 'blog_index';if(p.startsWith('/products/'))return 'product';if(p.startsWith('/categories/'))return 'category';if(p.startsWith('/pages/'))return 'page';return 'other'};
 const SLUG=u=>{const p=STRIP(PATH(u));return p.startsWith('/blog/posts/')?p.slice(12).replace(/\/+$/,''):null};
 const R2=x=>Math.round(x*100)/100;
@@ -326,11 +336,11 @@ function resetRange(){if(!DEF)return;D=DEF;RANGE=null;$('#rS').value=D.meta.cur[
 /* ---------- Tab 1 ---------- */
 function renderOverview(){
   const L=D.lang,B=D.blog_lang;
-  const foreign=['en','ja','ko'].reduce((s,k)=>s+(L[k]?.clicks||0),0);
+  const foreign=FL.reduce((s,k)=>s+(L[k]?.clicks||0),0);
   const total=Object.values(L).reduce((s,v)=>s+v.clicks,0);
   const prevTotal=Object.values(L).reduce((s,v)=>s+(v.prev_clicks||0),0);
   const dup=L['zh-hant']?.clicks||0;
-  $('#insight').innerHTML=`${CL()}全站共 <b>${fmt(total)}</b> 次點擊（${PL()} ${fmt(prevTotal)}，${total>=prevTotal?'成長':'減少'} ${prevTotal?Math.abs((total-prevTotal)/prevTotal*100).toFixed(1):'—'}%）。EN / JA / KO 三語系合計 <b>${fmt(foreign)}</b> 次點擊，佔 <b>${total?(foreign/total*100).toFixed(1):0}%</b>。`+(dup?` /zh-hant/ 重複路徑仍有 <b>${fmt(dup)}</b> 次點擊，建議持續觀察 canonical 是否收斂。`:'');
+  $('#insight').innerHTML=`${CL()}全站共 <b>${fmt(total)}</b> 次點擊（${PL()} ${fmt(prevTotal)}，${total>=prevTotal?'成長':'減少'} ${prevTotal?Math.abs((total-prevTotal)/prevTotal*100).toFixed(1):'—'}%）。七個外語語系（英、日、韓、泰、印尼、德、法）合計 <b>${fmt(foreign)}</b> 次點擊，佔 <b>${total?(foreign/total*100).toFixed(1):0}%</b>。`+(dup?` /zh-hant/ 重複路徑仍有 <b>${fmt(dup)}</b> 次點擊，建議持續觀察 canonical 是否收斂。`:'');
   const TYPES=[['blog','部落格'],['product','商品'],['category','分類'],['page','頁面'],['home','首頁']];
   const SM=D.sitemap||{};
   const card=(lg,title,path)=>{const o=L[lg]||{clicks:0,imp:0,pages:0,types:{}};const d=o.prev_clicks?((o.clicks-o.prev_clicks)/o.prev_clicks*100):null;const sm=SM[lg]?.total;
@@ -338,7 +348,7 @@ function renderOverview(){
     <div class="big">${fmt(o.clicks)}<small>點擊</small> ${d==null?'':deltaTag(d)}</div>
     <div class="row"><div>曝光<b>${fmt(o.imp)}</b></div><div>CTR<b>${pct(o.clicks,o.imp)}</b></div><div>有曝光頁<b>${fmt(o.pages)}${sm?' / '+fmt(sm):''}</b></div></div>
     <div class="types">${TYPES.map(([k,n])=>{const t=(o.types||{})[k];return t?`<span>${n} <b>${fmt(t[0])}</b></span>`:''}).join('')}</div></div>`};
-  $('#kpis').innerHTML=card('zh','🇹🇼 繁中主站','/')+card('en','🇬🇧 英文','/en/')+card('ja','🇯🇵 日文','/ja/')+card('ko','🇰🇷 韓文','/ko/');
+  $('#kpis').innerHTML=card('zh',LANG.zh,'/')+FL.map(k=>card(k,LANG[k],'/'+k+'/')).join('');
   document.getElementById('kpiHint')?.remove();$('#kpis').insertAdjacentHTML('afterend',`<div class="hint" id="kpiHint" style="margin:6px 2px 0">「有曝光頁 / Sitemap」= 所選期間在 Google 有曝光的網址數 / 該語系 Sitemap 網址總數；下方小標為各頁面類型的點擊數。</div>`);
   // donut
   const keys=Object.keys(L).sort((a,b)=>L[b].clicks-L[a].clicks);
@@ -353,16 +363,16 @@ function renderOverview(){
   if(FRESH.length)$('#trendHint').textContent=`點擊與曝光，可看最長約 16 個月（7 日平均）。虛線是 ${FRESH[0][0].slice(5)}–${FRESH[FRESH.length-1][0].slice(5)} 的初步數字，Google 之後還會補，通常會往上修。`;
   segBind('#trendRange',d=>drawTrend(+d));drawTrend(90);
   // lang tables
-  const langs=['en','ja','ko','zh','zh-hant'].filter(k=>D.queries[k]||D.pages.some(p=>p[1]===k));
+  const langs=[...FL,'zh','zh-hant'].filter(k=>D.queries[k]||D.pages.some(p=>p[1]===k));
   $('#langSeg').innerHTML=langs.map((k,i)=>`<button data-d="${k}" class="${i?'':'on'}">${LANG[k]}</button>`).join('');
   let cur=langs[0];
   const draw=()=>{const s=$('#qSearch').value.trim().toLowerCase();
     const P=D.pages.filter(p=>p[1]===cur&&(!s||p[0].toLowerCase().includes(s))).slice(0,200);
     sortable($('#tPages'),P,[{h:'頁面',v:r=>r[0]},{h:'點擊',n:1,def:1,v:r=>r[2]},{h:'曝光',n:1,v:r=>r[3]},{h:'CTR',n:1,v:r=>r[3]?r[2]/r[3]:0},{h:'排名',n:1,v:r=>r[4]},{h:'vs 前期',n:1,v:r=>r[6]!=null?r[6]-r[4]:null}],
-      r=>`<tr><td class="mono"><a href="https://www.jsy-tea.com${esc(r[0])}" target="_blank">${esc(r[0].replace(/^\/(en|ja|ko|zh-hant)\//,'/').replace('/blog/posts/',''))}</a></td><td class="n"><b>${fmt(r[2])}</b></td><td class="n">${fmt(r[3])}</td><td class="n">${pct(r[2],r[3])}</td><td class="n">${f1(r[4])}</td><td class="n">${r[6]!=null?deltaTag(r[6]-r[4],false):'<span class="tag t-grn">新</span>'}</td></tr>`);
+      r=>`<tr><td class="mono"><a href="https://www.jsy-tea.com${esc(r[0])}" target="_blank">${esc(r[0].replace(LRE,'').replace('/blog/posts/',''))}</a></td><td class="n"><b>${fmt(r[2])}</b></td><td class="n">${fmt(r[3])}</td><td class="n">${pct(r[2],r[3])}</td><td class="n">${f1(r[4])}</td><td class="n">${r[6]!=null?deltaTag(r[6]-r[4],false):'<span class="tag t-grn">新</span>'}</td></tr>`);
     const Q=(D.queries[cur]||[]).filter(q=>!s||q[0].toLowerCase().includes(s));
-    const tagOf=q=>{if(cur==='zh'||cur==='zh-hant')return '';const han=/[一-鿿]/.test(q),kana=/[぀-ヿ]/.test(q),hang=/[가-힯]/.test(q);
-      if(cur==='ja'&&kana||cur==='ko'&&hang||cur==='en'&&!han&&!kana&&!hang)return '<span class="tag t-tgt">目標外語</span>';if(han&&!kana&&!hang)return '<span class="tag t-zh">繁中殘留</span>';return '<span class="tag t-amb">其他</span>'};
+    const tagOf=q=>{if(cur==='zh'||cur==='zh-hant')return '';const han=/[一-鿿]/.test(q),kana=/[぀-ヿ]/.test(q),hang=/[가-힯]/.test(q),thai=/[\u0E00-\u0E7F]/.test(q),latin=!han&&!kana&&!hang&&!thai;
+      if(cur==='ja'&&kana||cur==='ko'&&hang||cur==='th'&&thai||['en','id','de','fr'].includes(cur)&&latin)return '<span class="tag t-tgt">目標外語</span>';if(han&&!kana&&!hang)return '<span class="tag t-zh">繁中殘留</span>';return '<span class="tag t-amb">其他</span>'};
     sortable($('#tQueries'),Q,[{h:'搜尋詞',v:r=>r[0]},{h:'標記',v:r=>tagOf(r[0])},{h:'點擊',n:1,def:1,v:r=>r[1]},{h:'曝光',n:1,v:r=>r[2]},{h:'CTR',n:1,v:r=>r[2]?r[1]/r[2]:0},{h:'排名',n:1,v:r=>r[3]}],
       r=>`<tr><td>${esc(r[0])}</td><td>${tagOf(r[0])}</td><td class="n"><b>${fmt(r[1])}</b></td><td class="n">${fmt(r[2])}</td><td class="n">${pct(r[1],r[2])}</td><td class="n">${f1(r[3])}</td></tr>`);
   };
@@ -493,7 +503,7 @@ function renderConv(){
 }
 
 /* ---------- Blog tab ---------- */
-const BL=['zh','en','ja','ko'];const BLN={zh:'中',en:'EN',ja:'JA',ko:'KO'};
+const BL=['zh',...FL];const BLN={zh:'中',en:'EN',ja:'JA',ko:'KO',th:'TH',id:'ID',de:'DE',fr:'FR'};
 function ixOf(sl,lg){const pre=lg==='zh'?'':'/'+lg;return IX.urls?.['https://www.jsy-tea.com'+pre+'/blog/posts/'+sl]}
 function ixIcon(x){if(!x)return '<span class="ix" title="尚未檢查">·</span>';const c=x.coverage||'';if(x.verdict==='PASS'||/已編入索引|indexed/i.test(c)&&!/not|未/i.test(c))return `<span class="ix" title="${esc(c)}｜最後檢索 ${x.last_crawl||'—'}">✅</span>`;if(/檢索|發現|Crawled|Discovered/i.test(c))return `<span class="ix" title="${esc(c)}">⚠️</span>`;return `<span class="ix" title="${esc(c||x.verdict||'')}">❌</span>`}
 function canonBad(sl,lg){const x=ixOf(sl,lg);return x&&x.google_canonical&&x.user_canonical&&x.google_canonical!==x.user_canonical}
@@ -508,7 +518,7 @@ function renderBlog(){
     <div class="big">${fmt(p.c)}<small>點擊</small> ${p.pc?deltaTag((p.c-p.pc)/p.pc*100):''}</div>
     <div class="row"><div>曝光<b>${fmt(p.i)}</b></div><div>有曝光文章<b>${p.withImp} / ${n}</b></div><div>已收錄<b>${p.checked?p.indexed+' / '+p.checked:'檢查中'}</b></div></div></div>`).join('');
   const notIdx=per.reduce((s,p)=>s+(p.checked-p.indexed),0);const canonN=rows.filter(r=>r.canon).length;
-  $('#blogInsight').innerHTML=`共 <b>${n}</b> 篇文章（Sitemap），每篇有中／英／日／韓四個版本。${CL()}部落格點擊：${per.map(p=>BLN[p.lg]+' <b>'+fmt(p.c)+'</b>').join('、')}。`+(notIdx?` 已檢查的網址中有 <b>${notIdx}</b> 個未被 Google 收錄。`:'')+(canonN?` 有 <b>${canonN}</b> 篇文章的某語系版本，Google 選的 canonical 和網站設定不同。`:'')+(IX.updated?`（收錄資料更新：${IX.updated}）`:'');
+  $('#blogInsight').innerHTML=`共 <b>${n}</b> 篇文章（Sitemap），每篇有中、英、日、韓、泰、印尼、德、法八個版本。${CL()}部落格點擊：${per.map(p=>BLN[p.lg]+' <b>'+fmt(p.c)+'</b>').join('、')}。`+(notIdx?` 已檢查的網址中有 <b>${notIdx}</b> 個未被 Google 收錄。`:'')+(canonN?` 有 <b>${canonN}</b> 篇文章的某語系版本，Google 選的 canonical 和網站設定不同。`:'')+(IX.updated?`（收錄資料更新：${IX.updated}）`:'');
   let metric=1,filter='all',sel=null;
   const draw=()=>{const s=$('#bSearch').value.trim().toLowerCase();
     const R=rows.filter(r=>(!s||r.t.toLowerCase().includes(s)||r.sl.includes(s))&&(filter==='all'||filter==='noindex'&&r.noIdx||filter==='zero'&&r.zero||filter==='canon'&&r.canon));
@@ -533,7 +543,7 @@ function kwStats(){
   const end=D.meta.end;const l7=addDays(end,-6),p7e=addDays(end,-7),p7=addDays(end,-13);
   KW=D.tracked.map(t=>{const a=wavg(t.daily,l7,end),b=wavg(t.daily,p7,p7e),w=wavg(t.daily,D.meta.cur[0],end);
     const AL=D.meta.alert||{};const share=AL.cannibal_share??0.15,cMin=AL.cannibal_min_imp??0;
-    const totalImp=t.pages.reduce((s,p)=>s+p[2],0);const grp={};t.pages.forEach(p=>{const k=p[0].replace(/^\/(en|ja|ko|zh-hant)(?=\/)/,'');grp[k]=(grp[k]||0)+p[2]});
+    const totalImp=t.pages.reduce((s,p)=>s+p[2],0);const grp={};t.pages.forEach(p=>{const k=p[0].replace(LRE,'');grp[k]=(grp[k]||0)+p[2]});
     let rivals=totalImp>=cMin?Object.entries(grp).filter(([k,v])=>totalImp&&v/totalImp>=share).map(([k,v])=>[k,0,v]):[];
     const okPair=rivals.length>=2&&rivals.every((a,i)=>rivals.every((b,j)=>j<=i||(AL.cannibal_ok||[]).some(pr=>pr.includes(a[0])&&pr.includes(b[0]))));
     const best=t.pages[0];
@@ -704,6 +714,45 @@ const ST={pending:'⏳ 待您確認',approved:'👍 已確認，待執行',done:
 h.textContent=`${D.date}・更新於 ${(S.updated||'').replace('T',' ').slice(0,16)}`;
 const li=x=>`<li><b>${e(x.keyword||x.what||'')}</b>${x.url?` <span class="mono">${e(x.url)}</span>`:''}<br><span class="hint">${e(x.issue||'')}${x.change?'　→ '+e(x.change):''}</span> <span class="tag t-zh">${ST[x.status]||e(x.status)}</span>${x.result?`<br><span class="hint">結果：${e(x.result)}</span>`:''}</li>`;
 el.innerHTML=(D.summary?`<p>${e(D.summary)}</p>`:'')+((D.auto||[]).length?'<div class="hint">低風險・自動處理</div><ul style="margin:4px 0 10px;padding-left:20px">'+D.auto.map(li).join('')+'</ul>':'')+((D.proposals||[]).length?'<div class="hint">大改・需要您確認</div><ul style="margin:4px 0;padding-left:20px">'+D.proposals.map(x=>li({...x,keyword:(x.id?'#'+x.id+' ':'')+(x.keyword||'')})).join('')+'</ul>':'')+(D.progress?`<p class="hint" style="margin-top:8px">下午進度：${e(D.progress)}</p>`:'');})();
+</script>
+<script>
+(async()=>{const el=id=>document.getElementById(id);
+const fm=n=>n==null?'—':Math.round(n).toLocaleString('en-US'),nt=n=>n==null?'—':'NT$'+fm(n),e=x=>String(x??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let SH=null,LN=null;try{SH=await (await fetch('data/shopline_utm.json?v='+Date.now())).json()}catch(_){}
+try{LN=await (await fetch('data/line_sends.json?v='+Date.now())).json()}catch(_){}
+if(!SH||!SH.rows){el('lnHint').textContent='Shopline 訂單資料尚未產生';return}
+const dd=(d,n)=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const isLine=r=>(r[1]||'').trim().toLowerCase()==='line';
+const TYPE=r=>{const m=(r[2]||'').toLowerCase(),c=(r[3]||'').toLowerCase();if(/broadcast/.test(m)||/^\d{4}(-\d+)?$/.test(m))return '推播';if(/menu/.test(m+c))return '圖文選單';if(/welcome|newmember|cart|remarket/.test(m+c))return '自動訊息';return '其他'};
+const TC={'推播':'#06c755','圖文選單':'#3b6fd8','自動訊息':'#d9a441','其他':'#a8a29e'};
+const KEY=r=>{const m=r[2]||'',c=r[3]||'';if(/broadcast/i.test(m))return c||m;if(!c||c===m)return m||'（未填）';return m+' / '+c};
+const SEND=(LN&&LN.daily)||{};const sentOf=d=>{const x=SEND[d];if(!x)return null;return ['broadcast','targeting','apiBroadcast','apiNarrowcast','apiMulticast'].reduce((s,k)=>s+(x[k]||0),0)};
+const CAMP={};(LN?.campaigns||[]).forEach(c=>{CAMP[c.utm]=c});
+const last=SH.last_date;
+function draw(n){n=+n;const from=n>9000?SH.first_date:dd(last,-(n-1)),pto=dd(from,-1),pfrom=n>9000?null:dd(from,-n);
+  const inR=(d,a,b)=>d>=a&&d<=b;let lo=0,lr=0,ao=0,ar=0,po=0,pr=0,pao=0,par=0;const byDay={},byType={},camp={};
+  SH.rows.forEach(r=>{const o=r[4],v=r[5];if(inR(r[0],from,last)){ao+=o;ar+=v;if(isLine(r)){lo+=o;lr+=v;const t=TYPE(r);(byDay[r[0]]=byDay[r[0]]||{})[t]=((byDay[r[0]]||{})[t]||0)+v;byType[t]=byType[t]||{o:0,r:0};byType[t].o+=o;byType[t].r+=v;
+      const k=KEY(r),x=camp[k]=camp[k]||{k,t,o:0,r:0,c:0,first:r[0]};x.o+=o;x.r+=v;x.c+=r[6]||0;if(r[0]<x.first)x.first=r[0]}}
+    if(pfrom&&inR(r[0],pfrom,pto)){pao+=o;par+=v;if(isLine(r)){po+=o;pr+=v}}});
+  const days=[];for(let d=from;d<=last;d=dd(d,1))days.push(d);
+  const sent=days.reduce((s,d)=>s+(sentOf(d)||0),0),hasSend=days.some(d=>sentOf(d)!=null);
+  const chg=(a,b)=>b?`<span class="tag ${a>=b?'t-grn':'t-red'}">${a>=b?'+':''}${Math.round((a-b)/b*100)}%</span>`:'';
+  el('lnHint').textContent=`${from} ～ ${last}${pfrom?`（對照前 ${n} 天 ${pfrom} ～ ${pto}）`:''}・訂單更新於 ${(SH.updated||'').replace('T',' ').slice(0,16)}${LN?.updated?'・LINE 發送數更新於 '+LN.updated:''}`;
+  const kpi=(t,v,sub)=>`<div class="card kpi"><div class="top"><span>${t}</span></div><div class="big">${v}</div><div class="hint" style="margin:0">${sub}</div></div>`;
+  el('lnKpis').innerHTML=kpi('LINE 帶來的營收',nt(lr)+' '+(pfrom?chg(lr,pr):''),`${fm(lo)} 筆訂單｜客單價 ${lo?nt(lr/lo):'—'}`)
+    +kpi('佔官網總營收',ar?(lr/ar*100).toFixed(1)+'%':'—',`官網全部 ${nt(ar)}${pfrom&&par?`｜前期 ${(pr/par*100).toFixed(1)}%`:''}`)
+    +kpi('推播訊息發送數',hasSend?fm(sent):'—',hasSend?`LINE 官方帳號群發＋分眾＋API 推播${LN?.followers?`｜好友 ${fm(LN.followers.followers)}、可觸及 ${fm(LN.followers.targetedReaches)}`:''}`:'尚未接上 LINE 發送資料')
+    +kpi('每千則訊息營收',hasSend&&sent?nt(lr/sent*1000):'—',hasSend?`推播類營收 ${nt(byType['推播']?.r||0)}，每千則 ${sent?nt((byType['推播']?.r||0)/sent*1000):'—'}`:'接上發送數後自動計算');
+  const top=Object.values(camp).sort((a,b)=>b.r-a.r)[0];
+  el('lnInsight').innerHTML=`這段期間 LINE 帶來 <b>${fm(lo)}</b> 筆訂單、<b>${nt(lr)}</b> 營收，佔官網 <b>${ar?(lr/ar*100).toFixed(1):0}%</b>。`+Object.entries(byType).sort((a,b)=>b[1].r-a[1].r).map(([t,x])=>`${t} ${nt(x.r)}`).join('、')+'。'+(top?` 業績最好的是 <b>${e(top.k)}</b>（${nt(top.r)}）。`:'')+(hasSend?'':' <span class="tag t-amb">發送數尚未接上</span> 目前只有業績面；要比較「發多少則、賺多少」需要 LINE 的發送資料。');
+  window.__lnc?.destroy();window.__lnc=new Chart(el('lnChart'),{type:'bar',data:{labels:days.map(d=>d.slice(5)),datasets:[...Object.keys(TC).map(t=>({label:t+'營收',data:days.map(d=>Math.round(byDay[d]?.[t]||0)),backgroundColor:TC[t],stack:'r',yAxisID:'y'})),...(hasSend?[{type:'line',label:'推播發送則數',data:days.map(d=>sentOf(d)),borderColor:'#2b2b2b',pointRadius:2,tension:.3,yAxisID:'y1',spanGaps:true}]:[])]},
+    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{x:{stacked:true,ticks:{maxTicksLimit:14}},y:{stacked:true,title:{display:true,text:'營收 NT$'}},...(hasSend?{y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'發送則數'}}}:{})}}});
+  const R=Object.values(camp).sort((a,b)=>b.r-a.r);
+  el('lnTable').innerHTML='<tr><th>類型</th><th>活動（UTM）</th><th>首筆訂單日</th><th class="n">發送數</th><th class="n">開封</th><th class="n">點擊</th><th class="n">訂單</th><th class="n">營收</th><th class="n">客單價</th><th class="n">每千則營收</th><th class="n">取消</th></tr>'
+    +R.map(x=>{const c=CAMP[x.k]||{};return `<tr><td><span class="tag" style="background:${TC[x.t]}22;color:${TC[x.t]}">${x.t}</span></td><td class="mono">${e(x.k)}</td><td>${x.first.slice(5)}</td><td class="n">${fm(c.sent)}</td><td class="n">${fm(c.opens)}</td><td class="n">${fm(c.clicks)}</td><td class="n">${fm(x.o)}</td><td class="n"><b>${nt(x.r)}</b></td><td class="n">${x.o?nt(x.r/x.o):'—'}</td><td class="n">${c.sent?nt(x.r/c.sent*1000):'—'}</td><td class="n">${x.c||''}</td></tr>`}).join('');
+}
+document.querySelectorAll('#lnRange button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lnRange button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.d)});
+draw(28);})();
 </script>
 </body>
 </html>

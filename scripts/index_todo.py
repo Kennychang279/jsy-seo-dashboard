@@ -57,6 +57,20 @@ def main():
         if reason:
             todo.append({"url": u, "path": path(u), "reason": reason, "last_crawl": lc, "lastmod": lm,
                          "queue": u in queue})
+    if seen == 0:
+        # 配額用完、一個都沒檢查到：沿用上一份清單中還沒送的，再補上手動加入的待送網址，避免當天清單變空
+        prevp = os.path.join(ROOT, "data", "index_todo.json")
+        old = json.load(open(prevp)).get("todo", []) if os.path.exists(prevp) else []
+        sent = {e["url"] for e in log if e.get("result") == "OK"}
+        have = set()
+        for t in old:
+            if t["url"] not in sent and t["url"] not in recent:
+                todo.append(t); have.add(t["url"])
+        for u in cands:
+            if u in queue and u not in have and u not in lastreq:
+                todo.append({"url": u, "path": path(u), "reason": "手動加入的待送網址（今天配額用完，未檢查）",
+                             "last_crawl": None, "lastmod": sm.get(u), "queue": True})
+        print("quota fallback: carried", len(todo))
     todo.sort(key=lambda t: (not t["queue"], rank(t["url"])))
     out = {"generated": datetime.now(g.TPE).strftime("%Y-%m-%d %H:%M"), "checked": seen, "todo": todo,
            "recent_requests": sorted([e for e in log if e["date"] >= str(today - timedelta(days=14))],

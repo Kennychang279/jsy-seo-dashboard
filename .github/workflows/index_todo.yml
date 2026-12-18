@@ -2,6 +2,7 @@ name: Index to-do list
 on:
   schedule:
     - cron: "13 21 * * *"   # 台北 05:13，在 06:17 儀表板更新前完成
+    - cron: "7 8 * * *"     # 台北 16:07，Google 檢查配額 16:00 重置後再更新一次，給 16:30 送索引用
   workflow_dispatch: {}
 permissions:
   contents: write

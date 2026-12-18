@@ -63,3 +63,9 @@ Repository →「Settings」→「Secrets and variables」→「Actions」→「
 ## 注意
 - GitHub Pages 是公開網址：任何拿到網址的人都看得到。頁面已設定 `noindex`，不會被 Google 收錄，但請勿把網址公開張貼。
 - 金鑰只放在 GitHub Secret，不要 commit 到 repository。
+
+## LINE 成效分頁
+- **業績**：直接用 `data/shopline_utm.json` 裡 utm_source = line 的實際訂單（已排除取消），依 utm_medium 自動分成推播、圖文選單、自動訊息、其他。
+- **發送數（自動）**：在 GitHub Secrets 加 `LINE_CHANNEL_TOKEN`（LINE Developers → 該官方帳號的 Messaging API channel → Channel access token (long-lived)）。每天 06:17 由 `scripts/fetch_line.py` 抓前 45 天每天的發送則數（群發、分眾、MAAC 等工具經 API 發的都算），寫入 `data/line_sends.json`。沒設定時自動略過。
+- **各活動的開封、點擊（手動）**：LINE API 沒有逐則活動的數字。可把 MAAC／LINE 後台匯出的數字填進 `data/line_sends.json` 的 `campaigns`，`utm` 要和儀表板表格裡「活動（UTM）」那欄一模一樣：
+  `{"utm": "1212_b1g1_launch", "date": "2026-12-11", "sent": 52000, "opens": 18000, "clicks": 1300}`

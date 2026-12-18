@@ -87,9 +87,12 @@ def query(start, end, dims, filters=None, row_limit=25000, max_rows=100000, data
         start_row += row_limit
 
 
+FOREIGN = ("en", "ja", "ko", "th", "id", "de", "fr")  # 繁中主站以外的 7 個語系（共 8 語）
+
+
 def lang_of(page):
     path = urlparse(page).path
-    for code in ("en", "ja", "ko", "zh-hant"):
+    for code in FOREIGN + ("zh-hant",):
         if path.startswith(f"/{code}/") or path == f"/{code}":
             return code
     return "zh"
@@ -103,7 +106,7 @@ def r4(x):
     return round(x, 2)
 
 
-LANG_PREFIX = ("en", "ja", "ko", "zh-hant")
+LANG_PREFIX = FOREIGN + ("zh-hant",)
 
 
 def strip_lang(path):
@@ -225,7 +228,7 @@ UA = {"User-Agent": "Mozilla/5.0 (JSY SEO dashboard bot)"}
 def fetch_sitemaps():
     """Per-locale sitemap URL lists (public)."""
     out = {}
-    locmap = {"default": "zh", "en": "en", "ja": "ja", "ko": "ko", "zh-hant": "zh-hant"}
+    locmap = {"default": "zh", **{c: c for c in FOREIGN}, "zh-hant": "zh-hant"}
     for loc, lg in locmap.items():
         try:
             r = requests.get(f"{CONFIG['site_origin']}/sitemap.xml?locale={loc}", headers=UA, timeout=60)
@@ -428,7 +431,7 @@ def main():
     for sl, b in blog.items():
         if not b["in_sitemap"]:
             continue
-        for lg in ("zh", "en", "ja", "ko"):
+        for lg in ("zh",) + FOREIGN:
             pre = "" if lg == "zh" else f"/{lg}"
             cand.append(f"{CONFIG['site_origin']}{pre}/blog/posts/{sl}")
     cand.sort(key=lambda u: (status.get(u) or {}).get("checked", ""))
@@ -440,7 +443,9 @@ def main():
             return u, None
     done = 0
     with ThreadPoolExecutor(6) as ex:
-        for u, res in ex.map(one, cand[: CONFIG.get("inspect_per_day", 200)]):
+        # 同一天已檢查過就不再檢查（push 觸發的重跑會吃掉 URL Inspection 每日配額，害送索引清單抓不到資料）
+        cap = 0 if prev.get("updated") == str(today) and not os.environ.get("FORCE_INSPECT") else CONFIG.get("inspect_per_day", 200)
+        for u, res in ex.map(one, cand[:cap]):
             if res:
                 status[u] = res
                 done += 1
