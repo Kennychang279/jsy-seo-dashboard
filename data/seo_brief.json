@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T09:31+08:00",
+ "generated": "2026-12-18T09:45+08:00",
  "week_end": "2026-12-16",
  "site_week": {
   "this": {
@@ -1257,11 +1257,11 @@
  },
  "languages": {
   "zh": {
-   "clicks": 5699,
-   "prev_clicks": 8079,
-   "yoy_clicks": 14695,
-   "imp": 310792,
-   "prev_imp": 424122
+   "clicks": 5697,
+   "prev_clicks": 8075,
+   "yoy_clicks": 14671,
+   "imp": 310443,
+   "prev_imp": 423708
   },
   "en": {
    "clicks": 521,
@@ -1290,13 +1290,41 @@
    "yoy_clicks": 0,
    "imp": 23619,
    "prev_imp": 18619
+  },
+  "de": {
+   "clicks": 2,
+   "prev_clicks": 4,
+   "yoy_clicks": 0,
+   "imp": 327,
+   "prev_imp": 347
+  },
+  "id": {
+   "clicks": 0,
+   "prev_clicks": 0,
+   "yoy_clicks": 2,
+   "imp": 5,
+   "prev_imp": 38
+  },
+  "th": {
+   "clicks": 0,
+   "prev_clicks": 0,
+   "yoy_clicks": 22,
+   "imp": 17,
+   "prev_imp": 27
+  },
+  "fr": {
+   "clicks": 0,
+   "prev_clicks": 0,
+   "yoy_clicks": 0,
+   "imp": 0,
+   "prev_imp": 2
   }
  },
  "blog_languages": {
   "zh": {
-   "clicks": 2612,
-   "imp": 180198,
-   "pages": 132
+   "clicks": 2611,
+   "imp": 179911,
+   "pages": 130
   },
   "zh-hant": {
    "clicks": 244,
@@ -1317,6 +1345,16 @@
    "clicks": 138,
    "imp": 17164,
    "pages": 124
+  },
+  "de": {
+   "clicks": 1,
+   "imp": 286,
+   "pages": 1
+  },
+  "th": {
+   "clicks": 0,
+   "imp": 1,
+   "pages": 1
   }
  },
  "pages_losing_clicks": [
