@@ -81,6 +81,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
       <span id="rStatus" class="hint" style="margin:0"></span></div>
   </div>
 </header>
+<div class="card" id="weekChg" style="margin-top:14px;display:none"></div>
 <div id="err"></div>
 <nav id="nav">
   <button data-t="t4" class="on">✅ 建議修改事項<span class="badge" id="alertCount" style="display:none"></span></button>
@@ -92,6 +93,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <button data-t="tb">📝 部落格</button>
   <button data-t="t2">📈 關鍵字排名追蹤</button>
   <button data-t="t3">🛠 改版追蹤</button>
+  <button data-t="tg">🗒 修改日誌</button>
 </nav>
 
 <section class="tab" id="t1">
@@ -155,6 +157,11 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
     <div class="card"><h3>命名需要整理的地方</h3><div class="hint">同一平台出現多種寫法，或 utm_medium 不是 GA4 認得的值</div><div id="utmIssues"></div></div>
     <div class="card"><h3>這些 UTM 被算進哪個來源</h3><div class="hint">依流量來源分組的工作階段與購買（同區間）</div><div class="scroll" style="max-height:320px"><table id="tUtmChan"></table></div></div>
   </div>
+</section>
+
+<section class="tab" id="tg">
+  <div class="card"><div class="tools" style="justify-content:space-between"><div class="hint" style="margin:0">官網所有修改的紀錄（頁面、SEO、翻譯、部落格、客服、索引、儀表板），最新在上。</div><div class="seg" id="cgArea"></div></div>
+  <div class="scroll" style="max-height:720px;margin-top:10px"><table id="cgTable"></table></div></div>
 </section>
 
 <section class="tab" id="tl">
@@ -754,6 +761,20 @@ function draw(n){n=+n;const from=n>9000?SH.first_date:dd(last,-(n-1)),pto=dd(fro
 }
 document.querySelectorAll('#lnRange button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lnRange button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.d)});
 draw(28);})();
+</script>
+<script>
+(async()=>{let C;try{C=await (await fetch('data/changelog.json?v='+Date.now())).json()}catch(_){return}
+const E=(C.entries||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));if(!E.length)return;
+const e=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const tw=new Date(Date.now()+8*36e5);const dow=(tw.getUTCDay()+6)%7;const mon=new Date(tw-dow*864e5).toISOString().slice(0,10);
+const wk=E.filter(x=>x.date>=mon);const box=document.getElementById('weekChg');
+const groups={};wk.forEach(x=>(groups[x.area]=groups[x.area]||[]).push(x));
+box.innerHTML='<h3 style="margin:0 0 8px">📌 本週變動（'+mon.slice(5).replace('-','/')+' 起，共 '+wk.length+' 項）</h3>'+(wk.length?'<ul style="margin:0;padding-left:18px;line-height:1.8">'+Object.entries(groups).map(([a,xs])=>'<li><b>'+e(a)+'</b>：'+xs.map(x=>e(x.item)).join('；')+'</li>').join('')+'</ul>':'<div class="hint" style="margin:0">本週尚無修改。</div>')+'<div class="hint" style="margin:8px 0 0">完整紀錄見「🗒 修改日誌」分頁。</div>';
+box.style.display='block';
+const areas=['全部',...new Set(E.map(x=>x.area))];const seg=document.getElementById('cgArea');let cur='全部';
+const draw=()=>{const R=E.filter(x=>cur==='全部'||x.area===cur);document.getElementById('cgTable').innerHTML='<tr><th style="width:96px">日期</th><th style="width:72px">類別</th><th>修改內容</th></tr>'+R.map(x=>'<tr><td>'+x.date+'</td><td>'+e(x.area)+'</td><td><b>'+e(x.item)+'</b>'+(x.detail?'<div class="hint" style="margin:2px 0 0">'+e(x.detail)+'</div>':'')+'</td></tr>').join('')};
+seg.innerHTML=areas.map(a=>'<button data-a="'+e(a)+'"'+(a===cur?' class="on"':'')+'>'+e(a)+'</button>').join('');
+seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.a;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw();})();
 </script>
 </body>
 </html>
