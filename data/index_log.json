@@ -263,5 +263,55 @@
   "date": "2026-12-18",
   "url": "https://www.jsy-tea.com/fr/blog",
   "result": "QUOTA"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/blog/posts/tea-type",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/blog/posts/puer-tea-brew",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/blog/posts/tea-expired",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/blog/posts/puer-brew",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/blog/posts/black-tea-type",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/categories/tea-bag",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/categories/festival-set",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/blog/posts/jingsyuan",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/blog/posts/lishan-tea",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-20",
+  "url": "https://www.jsy-tea.com/fr/blog",
+  "result": "QUOTA"
  }
 ]
