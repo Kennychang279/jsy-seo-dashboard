@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T08:49:39+08:00",
+ "updated": "2026-12-20T08:49:40+08:00",
  "days": [
   {
    "date": "2026-12-16",
@@ -299,6 +299,95 @@
     }
    ],
    "proposals": [],
+   "progress": ""
+  },
+  {
+   "date": "2026-12-20",
+   "summary": "點擊週增 6%（2,097 vs 1,984）、曝光增 11%、排名 6.84→6.68；金萱是什麼茶、東方美人茶、大禹嶺、紅玉紅茶、高山茶推薦、冷泡茶比例進步。梨山烏龍茶 5.8→8.0 低於基準 4.7，提案改 /pages/lishan-oolong 的 SEO 標題。12/18 改的 10 頁沒進今天的送索引清單，已調整 queue_since。今天週日下午任務不跑，沒有回覆的話提案等週一處理。",
+   "metrics": {
+    "brief_generated": "2026-12-20T05:42+08:00",
+    "week_end": "2026-12-18",
+    "site_week": {
+     "this": {
+      "clicks": 2097,
+      "imp": 113779,
+      "pos": 6.68
+     },
+     "last": {
+      "clicks": 1984,
+      "imp": 102397,
+      "pos": 6.84
+     },
+     "last_year": {
+      "clicks": 4103,
+      "imp": 225739,
+      "pos": 4.96
+     }
+    },
+    "languages_28d": {
+     "zh": {
+      "clicks": 5639,
+      "prev_clicks": 7948,
+      "yoy_clicks": 14852
+     },
+     "ja": {
+      "clicks": 935,
+      "prev_clicks": 724,
+      "yoy_clicks": 233
+     },
+     "en": {
+      "clicks": 532,
+      "prev_clicks": 494,
+      "yoy_clicks": 81
+     },
+     "zh-hant": {
+      "clicks": 534,
+      "prev_clicks": 624,
+      "yoy_clicks": 183
+     },
+     "ko": {
+      "clicks": 257,
+      "prev_clicks": 186,
+      "yoy_clicks": 0
+     }
+    },
+    "ai_sessions_28d": {
+     "cur": 515,
+     "prev": 502,
+     "chatgpt": 488
+    },
+    "zh_hant_share_of_chinese_clicks": 0.081,
+    "ads_7d": {
+     "from": "2026-12-13",
+     "to": "2026-12-19",
+     "spend": 54646,
+     "orders": 48,
+     "revenue": 140750,
+     "roas": 2.58,
+     "prev_roas": 2.55
+    }
+   },
+   "auto": [
+    {
+     "what": "送索引：讓 12/18 改過的 10 個網址重新進入待送清單",
+     "url": "/blog/posts/tea-type",
+     "keyword": "茶的種類、普洱茶、紅茶、白茶、茶包、茶葉禮盒",
+     "issue": "昨天已把 12/18 改的 10 頁排到 index.queue 最前面，但今天 index_todo.json 的 todo 一個都沒有：腳本只在 Google 上次讀取早於 queue_since（12/14）時才列入，12/15–12/17 讀過、12/18 才改的頁會被漏掉；index_log 也還沒有這 10 頁的送出紀錄。",
+     "change": "config.json index.queue_since 由 2026-12-14 改為 2026-12-18（queue 內容與順序不變）。下次產生 index_todo 時，Google 還沒讀到 12/18 新版的頁會回到清單最前面。",
+     "status": "done"
+    }
+   ],
+   "proposals": [
+    {
+     "id": "20261220-1",
+     "keyword": "梨山烏龍茶",
+     "url": "/pages/lishan-oolong",
+     "issue": "「梨山烏龍茶」本週 8.0 名、上週 5.82、基準 4.7（dropped＋below_baseline），主頁就是 /pages/lishan-oolong（82% 曝光）。這頁 SEO 標題「清香梨山烏龍｜蘭花冷香的梨山茶，…」沒有「梨山烏龍茶」完整字，反而主打「梨山茶」，和 12/9 起指定為「梨山茶」主頁的 /pages/divine-lishan-oolong 重疊（梨山茶已被判互搶）。這頁本身最近沒改過。",
+     "change": "只改 /pages/lishan-oolong 的繁中（zh-hant）SEO 標題：「清香梨山烏龍｜蘭花冷香的梨山茶，茶葉與茶包選購｜京盛宇 Jing Sheng Yu」→「清香梨山烏龍茶｜海拔兩千公尺蘭花冷香，茶葉與茶包選購｜京盛宇 Jing Sheng Yu」。H1、內文、SEO 描述、其他語言都不動。改完送索引。",
+     "risk": "每週曝光只有約 30 次，標題改動後 1–2 週排名可能先震盪；若「梨山茶」這頁的曝光下降，屬預期中（讓給神之梨山茶頁）。",
+     "status": "pending"
+    }
+   ],
    "progress": ""
   }
  ]

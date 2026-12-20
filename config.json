@@ -326,7 +326,7 @@
     "days": 7,
     "limit": 280,
     "minutes": 32,
-    "queue_since": "2026-12-14",
+    "queue_since": "2026-12-18",
     "skip_patterns": [
       "^/(en|ja|ko|th|id|de|fr)/pages/",
       "^/zh-hant/",
