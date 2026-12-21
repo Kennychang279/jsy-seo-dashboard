@@ -35,19 +35,21 @@ for t in D.get("tracked", []):
     dd = t["daily"]
     a = [r for r in dd if d(end, -6) <= r[0] <= end]
     b = [r for r in dd if d(end, -13) <= r[0] <= d(end, -7)]
-    pa, ia, ca = wpos(a); pb, ib, cb = wpos(b)
+    b4 = [r for r in dd if d(end, -34) <= r[0] <= d(end, -7)]
+    pa, ia, ca = wpos(a); pb, ib, cb = wpos(b); p4, i4, _ = wpos(b4)
     pages = sorted(t.get("pages", []), key=lambda r: -r[2])
     timp = sum(p[2] for p in pages) or 1
     top = [{"page": p[0], "clicks": p[1], "imp": p[2], "pos": p[3], "share": round(p[2] / timp, 2)} for p in pages[:5]]
     rivals = [p["page"] for p in top if p["share"] >= AL.get("cannibal_share", 0.25) and p["imp"] >= 20]
     flags = []
-    if pa and pb and ia >= 30 and pa - pb >= 1.5: flags.append("dropped")
-    if pa and pb and pb - pa >= 1.5: flags.append("improved")
+    # 對比前 4 週平均，避免單週小量波動誤報
+    if pa and p4 and ia >= 30 and pa - p4 >= 1.5: flags.append("dropped")
+    if pa and p4 and p4 - pa >= 1.5: flags.append("improved")
     if t.get("baseline") and pa and pa - t["baseline"] >= 2: flags.append("below_baseline")
     if len(rivals) >= 2 and not any(set(rivals) <= ok for ok in OK): flags.append("cannibalization")
     if pa and 4 <= pa <= 15 and ia >= 100: flags.append("striking_distance")
     zh_imp = sum(p[2] for p in t.get("pages", []) if p[0].startswith("/zh-hant/"))
-    kws.append({"q": t["q"], "zh_hant_share": round(zh_imp / timp, 2), "baseline": t.get("baseline"), "pos": pa, "pos_last_week": pb, "imp": ia, "clicks": ca,
+    kws.append({"q": t["q"], "zh_hant_share": round(zh_imp / timp, 2), "baseline": t.get("baseline"), "pos": pa, "pos_last_week": pb, "pos_prev4w": p4, "imp": ia, "clicks": ca,
                 "clicks_last_week": cb, "main_page": MAIN.get(t["q"]), "top_pages": top, "flags": flags})
 brief["keywords"] = kws
 
