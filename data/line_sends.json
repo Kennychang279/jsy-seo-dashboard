@@ -4,6 +4,16 @@
  "daily": {},
  "campaigns": [
   {
+   "utm": "1219",
+   "date": "2026-12-19",
+   "name": "1219 購物金回饋最高17%",
+   "sent": 18276,
+   "opens": 3890,
+   "clicks": 85,
+   "unique_clicks": 71,
+   "maac_revenue": 0
+  },
+  {
    "utm": "1214",
    "date": "2026-12-14",
    "name": "1214",
@@ -304,7 +314,7 @@
    "maac_revenue": 13388
   }
  ],
- "campaigns_source": "MAAC 分眾廣播列表（2026-12-18 讀取）",
+ "campaigns_source": "漸強 MAAC（MCP，2026-12-21 讀取）",
  "followers": {
   "date": "2026-12-17",
   "followers": 32137,
