@@ -4,6 +4,12 @@
   {
    "date": "2026-12-21",
    "area": "商品",
+   "item": "商品頁英文版系列名稱統一成官方英文名（96 款）",
+   "detail": "依維剛 12/21 定案：清香系列 Refreshing series、熟香系列 Roasted series、特殊風味 Special Fragrance、窖藏系列 Aged Series、珍稀系列 Rare Tea Series。取代原本的 Fresh & Floral、Distinctive Flavor、Special series、Aged series、Rare series 等寫法；其他語言與茶名不動。"
+  },
+  {
+   "date": "2026-12-21",
+   "area": "商品",
    "item": "最後 22 款商品頁改成 GEO 版型並補 Q&A，8 語完整版（商品頁全數 218 款完成）",
    "detail": "台灣茶氣泡飲 12 款（含海外含運組、十全十美禮盒組、孔廟聯名組）、茶組 6、客製小卡 2、創辦人書籍 2。氣泡飲文案依品牌禁用詞調整：頂級→優質、移除「革命性」「極致」「喝不胖」「健身族首選」「放鬆解葯」等說法，調酒段落加上「禁止酒駕、飲酒過量有害健康」警語；成分、營養標示、咖啡因、廠商字號照原文。外語氣泡飲名稱統一用商品標題既有譯名（Taiwan Sparkling Tea 等）。原文備份在後台 IndexedDB。"
   },
