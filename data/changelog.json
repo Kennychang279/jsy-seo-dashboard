@@ -4,6 +4,12 @@
   {
    "date": "2026-12-21",
    "area": "頁面",
+   "item": "風味總覽頁系列 Banner 加手機直式版",
+   "detail": "/pages/flavor-guide 8 語各加 4 張直式 Banner（4:5、白框置中），寬度 767px 以下顯示直式、電腦顯示橫式；切換樣式寫在頁面內，未動全站 CSS"
+  },
+  {
+   "date": "2026-12-21",
+   "area": "頁面",
    "item": "風味總覽頁加四系列 Banner",
    "detail": "/pages/flavor-guide 8 語各在清香、熟香、特殊風味、窖藏系列區塊上方加系列壓字 Banner（各語言版本，共 32 張，含 alt；錨點移到 Banner 上方）"
   },
