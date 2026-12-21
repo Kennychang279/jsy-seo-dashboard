@@ -334,6 +334,9 @@
       "[?]"
     ],
     "queue": [
+      "/pages/lishan-oolong",
+      "/blog/posts/tea-cultivar",
+      "/blog/posts/tea-drunk",
       "/blog/posts/tea-type",
       "/blog/posts/puer-tea-brew",
       "/blog/posts/tea-expired",
