@@ -635,11 +635,11 @@ function renderWeek(){
   const rows=Object.values(m);const w1=[addDays(last,-6),last],w0=[addDays(last,-13),addDays(last,-7)],y1=[addDays(last,-370),addDays(last,-364)];
   const a=wavg(rows,...w1),b=wavg(rows,...w0),y=wavg(rows,...y1);const pc=(x,z)=>z?((x/z-1)*100):null;
   const cell=(t,x,z,yy,inv)=>{const d=pc(x,z),dy=pc(x,yy);return `<div><small>${t}</small><b>${fmt(x)}</b><div style="font-size:12px">${d==null?'':`<span class="tag ${d>=0?'t-grn':'t-red'}">週 ${d>=0?'+':''}${d.toFixed(0)}%</span>`} ${dy==null?'':`<span class="tag ${dy>=0?'t-grn':'t-red'}">年 ${dy>=0?'+':''}${dy.toFixed(0)}%</span>`}</div></div>`};
-  const k1=[addDays(D.meta.end,-6),D.meta.end],k0=[addDays(D.meta.end,-13),addDays(D.meta.end,-7)];
-  const mv=D.tracked.map(t=>{const x=wavg(t.daily,...k1),z=wavg(t.daily,...k0);return {q:t.q,a:x.pos,b:z.pos,i:x.i+z.i}}).filter(o=>o.a!=null&&o.b!=null&&o.i>=50).map(o=>({...o,d:o.a-o.b})).sort((p,q)=>p.d-q.d);
+  const k1=[addDays(D.meta.end,-6),D.meta.end],k0=[addDays(D.meta.end,-34),addDays(D.meta.end,-7)];
+  const mv=D.tracked.map(t=>{const x=wavg(t.daily,...k1),z=wavg(t.daily,...k0);return {q:t.q,a:x.pos,b:z.pos,i:x.i+z.i}}).filter(o=>o.a!=null&&o.b!=null&&o.i>=150).map(o=>({...o,d:o.a-o.b})).sort((p,q)=>p.d-q.d);
   const up=mv.filter(o=>o.d<=-1).slice(0,5),dn=mv.filter(o=>o.d>=1).reverse().slice(0,5);
   const li=o=>`<li>${esc(o.q)}：${o.b.toFixed(1)} → <b>${o.a.toFixed(1)}</b></li>`;
-  $('#wkHint').textContent=`本週 ${w1[0]} ~ ${w1[1]}，上週 ${w0[0]} ~ ${w0[1]}，年 = 去年同週。最近 1–2 天為 Google 暫定數字；關鍵字用最終資料（至 ${D.meta.end}）。`;
+  $('#wkHint').textContent=`本週 ${w1[0]} ~ ${w1[1]}，上週 ${w0[0]} ~ ${w0[1]}，年 = 去年同週。最近 1–2 天為 Google 暫定數字；關鍵字用最終資料（至 ${D.meta.end}），本週排名對比前 4 週平均，曝光太少的字不列入。`;
   const tg=(x,z,l)=>{const d=pc(x,z);return d==null?'':`<div style="margin-top:4px"><span class="tag ${d>=0?'t-grn':'t-red'}">${l} ${d>=0?'+':''}${d.toFixed(0)}%</span></div>`};
   const box=(t,x,z,yy,num)=>`<div><small>${t}</small><b>${num(z)} → ${num(x)}</b>${tg(x,z,'週')}${tg(x,yy,'年')}</div>`;
   $('#wk').innerHTML=`<div class="chg">${box('點擊',a.c,b.c,y.c,fmt)}${box('曝光',a.i,b.i,y.i,fmt)}<div><small>平均排名</small><b>${f1(b.pos)} → ${f1(a.pos)}</b></div></div>
