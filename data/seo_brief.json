@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T09:20+08:00",
+ "generated": "2026-12-21T09:36+08:00",
  "week_end": "2026-12-19",
  "site_week": {
   "this": {
@@ -25,6 +25,7 @@
    "baseline": 4.5,
    "pos": 4.76,
    "pos_last_week": 2.36,
+   "pos_prev4w": 4.0,
    "imp": 290,
    "clicks": 9,
    "clicks_last_week": 22,
@@ -67,7 +68,6 @@
     }
    ],
    "flags": [
-    "dropped",
     "striking_distance"
    ]
   },
@@ -77,6 +77,7 @@
    "baseline": 6.1,
    "pos": 4.48,
    "pos_last_week": 4.64,
+   "pos_prev4w": 5.98,
    "imp": 492,
    "clicks": 10,
    "clicks_last_week": 6,
@@ -119,6 +120,7 @@
     }
    ],
    "flags": [
+    "improved",
     "striking_distance"
    ]
   },
@@ -128,6 +130,7 @@
    "baseline": 6.0,
    "pos": 4.06,
    "pos_last_week": 4.05,
+   "pos_prev4w": 5.48,
    "imp": 257,
    "clicks": 2,
    "clicks_last_week": 8,
@@ -179,6 +182,7 @@
    "baseline": 7.6,
    "pos": 8.62,
    "pos_last_week": 7.13,
+   "pos_prev4w": 8.29,
    "imp": 165,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -230,6 +234,7 @@
    "baseline": 7.4,
    "pos": 7.94,
    "pos_last_week": 7.53,
+   "pos_prev4w": 8.11,
    "imp": 103,
    "clicks": 3,
    "clicks_last_week": 0,
@@ -282,6 +287,7 @@
    "baseline": 4.7,
    "pos": 7.79,
    "pos_last_week": 5.84,
+   "pos_prev4w": 5.63,
    "imp": 33,
    "clicks": 1,
    "clicks_last_week": 0,
@@ -334,6 +340,7 @@
    "baseline": 12.2,
    "pos": 9.0,
    "pos_last_week": 9.15,
+   "pos_prev4w": 10.14,
    "imp": 168,
    "clicks": 0,
    "clicks_last_week": 1,
@@ -386,6 +393,7 @@
    "baseline": 9.0,
    "pos": 6.63,
    "pos_last_week": 7.68,
+   "pos_prev4w": 8.15,
    "imp": 96,
    "clicks": 2,
    "clicks_last_week": 2,
@@ -427,7 +435,9 @@
      "share": 0.01
     }
    ],
-   "flags": []
+   "flags": [
+    "improved"
+   ]
   },
   {
    "q": "東方美人茶",
@@ -435,6 +445,7 @@
    "baseline": 8.9,
    "pos": 7.83,
    "pos_last_week": 9.94,
+   "pos_prev4w": 8.9,
    "imp": 183,
    "clicks": 2,
    "clicks_last_week": 0,
@@ -477,7 +488,6 @@
     }
    ],
    "flags": [
-    "improved",
     "striking_distance"
    ]
   },
@@ -487,6 +497,7 @@
    "baseline": 6.8,
    "pos": 7.68,
    "pos_last_week": 6.75,
+   "pos_prev4w": 8.64,
    "imp": 161,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -532,6 +543,7 @@
    "baseline": 9.7,
    "pos": 8.09,
    "pos_last_week": 8.28,
+   "pos_prev4w": 8.4,
    "imp": 204,
    "clicks": 5,
    "clicks_last_week": 1,
@@ -583,6 +595,7 @@
    "baseline": 9.2,
    "pos": 8.83,
    "pos_last_week": 8.85,
+   "pos_prev4w": 8.89,
    "imp": 130,
    "clicks": 0,
    "clicks_last_week": 1,
@@ -634,6 +647,7 @@
    "baseline": 9.8,
    "pos": 8.25,
    "pos_last_week": 10.28,
+   "pos_prev4w": 9.73,
    "imp": 76,
    "clicks": 1,
    "clicks_last_week": 1,
@@ -675,9 +689,7 @@
      "share": 0.01
     }
    ],
-   "flags": [
-    "improved"
-   ]
+   "flags": []
   },
   {
    "q": "鐵觀音",
@@ -685,6 +697,7 @@
    "baseline": 8.8,
    "pos": 9.67,
    "pos_last_week": 8.27,
+   "pos_prev4w": 8.5,
    "imp": 42,
    "clicks": 1,
    "clicks_last_week": 1,
@@ -736,6 +749,7 @@
    "baseline": 39.0,
    "pos": 43.16,
    "pos_last_week": 30.43,
+   "pos_prev4w": 32.63,
    "imp": 6,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -788,6 +802,7 @@
    "baseline": null,
    "pos": null,
    "pos_last_week": null,
+   "pos_prev4w": null,
    "imp": 0,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -801,6 +816,7 @@
    "baseline": null,
    "pos": 1.0,
    "pos_last_week": 2.5,
+   "pos_prev4w": 2.5,
    "imp": 2,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -824,6 +840,7 @@
    "baseline": null,
    "pos": 9.32,
    "pos_last_week": 10.11,
+   "pos_prev4w": 10.95,
    "imp": 25,
    "clicks": 0,
    "clicks_last_week": 1,
@@ -865,7 +882,9 @@
      "share": 0.01
     }
    ],
-   "flags": []
+   "flags": [
+    "improved"
+   ]
   },
   {
    "q": "冷泡茶比例",
@@ -873,6 +892,7 @@
    "baseline": null,
    "pos": 5.05,
    "pos_last_week": 5.6,
+   "pos_prev4w": 4.27,
    "imp": 36,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -908,6 +928,7 @@
    "baseline": null,
    "pos": 11.4,
    "pos_last_week": 13.67,
+   "pos_prev4w": 13.8,
    "imp": 5,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -938,6 +959,7 @@
    "baseline": null,
    "pos": null,
    "pos_last_week": null,
+   "pos_prev4w": null,
    "imp": 0,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -951,6 +973,7 @@
    "baseline": null,
    "pos": 1.5,
    "pos_last_week": 6.6,
+   "pos_prev4w": 16.36,
    "imp": 2,
    "clicks": 1,
    "clicks_last_week": 0,
@@ -988,6 +1011,7 @@
    "baseline": null,
    "pos": null,
    "pos_last_week": null,
+   "pos_prev4w": null,
    "imp": 0,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -1001,6 +1025,7 @@
    "baseline": null,
    "pos": 24.37,
    "pos_last_week": 11.45,
+   "pos_prev4w": 15.64,
    "imp": 19,
    "clicks": 2,
    "clicks_last_week": 0,
@@ -1050,6 +1075,7 @@
    "baseline": null,
    "pos": 7.68,
    "pos_last_week": 10.38,
+   "pos_prev4w": 10.61,
    "imp": 35,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -1094,6 +1120,7 @@
    "baseline": null,
    "pos": 6.2,
    "pos_last_week": 4.92,
+   "pos_prev4w": 4.29,
    "imp": 5,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -1143,6 +1170,7 @@
    "baseline": null,
    "pos": 7.34,
    "pos_last_week": 8.8,
+   "pos_prev4w": 6.74,
    "imp": 56,
    "clicks": 1,
    "clicks_last_week": 2,
