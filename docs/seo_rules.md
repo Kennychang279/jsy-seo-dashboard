@@ -9,6 +9,14 @@
 - data/seo_actions.json：每天的發現、自動處理、待確認提案與結果（儀表板「建議修改事項」會顯示）。
 - config.json：alert.main_pages（各關鍵字指定主頁）、alert.cannibal_ok（刻意分工、不算互搶的網址組）、index.queue（待送索引）。
 
+## Search Console 外掛額度用完時（使用者 2026-12-21 指示）
+- 不要停在「額度用完」，也不用問使用者，直接改查 Search Console 本身的資料：
+  1. 先用 GitHub Actions「GSC query (on demand)」（gsc_query.yml，唯讀，在雲端跑，不需要使用者的電腦）：
+     `gh api -X POST repos/Kennychang279/jsy-seo-dashboard/actions/workflows/gsc_query.yml/dispatches -f ref=main -f 'inputs[page]=/pages/xxx' -f 'inputs[dims]=query'`
+     可用 inputs：page、query_regex、dims、days、rows。跑完下載 artifact「gsc_query」讀 gsc_query.json（本期與前期對照）。
+  2. 上面失敗、而且連得到使用者電腦時，用內建瀏覽器開 Search Console 後台的「成效」報表查（只看，不改設定、不輸入密碼）。
+  3. 兩個都不行才回報沒查到，並把要查的項目寫進 seo_actions.json 當天的 progress，下一次任務自動補查。
+
 ## 關鍵字主頁分工（不要違反）
 - 知識型查詢（XX是什麼、怎麼泡、差別、功效）→ 部落格文章為主頁。
 - 購買型查詢（推薦、選購、茶名本身）→ /pages 茶頁或分類頁為主頁。
