@@ -313,5 +313,65 @@
   "date": "2026-12-20",
   "url": "https://www.jsy-tea.com/fr/blog",
   "result": "QUOTA"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/pages/lishan-oolong",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/blog/posts/tea-cultivar",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/blog/posts/recommend-gift",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/blog/posts/tieguanyin",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/blog/posts/tea-extract",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/blog/posts/english-tea",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/products/cold-brew-tea-starter-set02",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/fr/blog",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/en/blog/posts/recommend-gift",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/ja/blog/posts/tea-plantation",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/ko/blog/posts/tea-plantation",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-21",
+  "url": "https://www.jsy-tea.com/ko/blog/posts/high-mountain-oolong-tea",
+  "result": "QUOTA"
  }
 ]
