@@ -1,21 +1,21 @@
 {
- "generated": "2026-12-21T13:04+08:00",
- "week_end": "2026-12-19",
+ "generated": "2026-12-21T13:47+08:00",
+ "week_end": "2026-12-20",
  "site_week": {
   "this": {
-   "clicks": 2050,
-   "imp": 115412,
-   "pos": 6.67
+   "clicks": 1838,
+   "imp": 108910,
+   "pos": 6.7
   },
   "last": {
-   "clicks": 2011,
-   "imp": 105119,
-   "pos": 6.9
+   "clicks": 2099,
+   "imp": 108026,
+   "pos": 6.82
   },
   "last_year": {
-   "clicks": 4144,
-   "imp": 224461,
-   "pos": 4.94
+   "clicks": 4105,
+   "imp": 224322,
+   "pos": 4.92
   }
  },
  "keywords": [
@@ -23,12 +23,12 @@
    "q": "金萱茶",
    "zh_hant_share": 0.08,
    "baseline": 4.5,
-   "pos": 4.76,
-   "pos_last_week": 2.36,
-   "pos_prev4w": 4.0,
-   "imp": 290,
-   "clicks": 9,
-   "clicks_last_week": 22,
+   "pos": 5.45,
+   "pos_last_week": 2.29,
+   "pos_prev4w": 3.89,
+   "imp": 233,
+   "clicks": 7,
+   "clicks_last_week": 19,
    "main_page": null,
    "top_pages": [
     {
@@ -68,6 +68,7 @@
     }
    ],
    "flags": [
+    "dropped",
     "striking_distance"
    ]
   },
@@ -75,12 +76,12 @@
    "q": "金萱",
    "zh_hant_share": 0.05,
    "baseline": 6.1,
-   "pos": 4.48,
-   "pos_last_week": 4.64,
-   "pos_prev4w": 5.98,
-   "imp": 492,
-   "clicks": 10,
-   "clicks_last_week": 6,
+   "pos": 4.56,
+   "pos_last_week": 4.53,
+   "pos_prev4w": 5.87,
+   "imp": 407,
+   "clicks": 7,
+   "clicks_last_week": 9,
    "main_page": null,
    "top_pages": [
     {
@@ -120,7 +121,6 @@
     }
    ],
    "flags": [
-    "improved",
     "striking_distance"
    ]
   },
@@ -128,12 +128,12 @@
    "q": "金萱是什麼茶",
    "zh_hant_share": 0.01,
    "baseline": 6.0,
-   "pos": 4.06,
-   "pos_last_week": 4.05,
-   "pos_prev4w": 5.48,
-   "imp": 257,
-   "clicks": 2,
-   "clicks_last_week": 8,
+   "pos": 4.97,
+   "pos_last_week": 3.47,
+   "pos_prev4w": 5.19,
+   "imp": 180,
+   "clicks": 0,
+   "clicks_last_week": 9,
    "main_page": null,
    "top_pages": [
     {
@@ -180,10 +180,10 @@
    "q": "四季春",
    "zh_hant_share": 0.0,
    "baseline": 7.6,
-   "pos": 8.62,
-   "pos_last_week": 7.13,
-   "pos_prev4w": 8.29,
-   "imp": 165,
+   "pos": 9.17,
+   "pos_last_week": 7.17,
+   "pos_prev4w": 8.15,
+   "imp": 115,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": "/blog/posts/si-ji-chun-tea",
@@ -232,10 +232,10 @@
    "q": "高山烏龍茶",
    "zh_hant_share": 0.06,
    "baseline": 7.4,
-   "pos": 7.94,
-   "pos_last_week": 7.53,
-   "pos_prev4w": 8.11,
-   "imp": 103,
+   "pos": 8.12,
+   "pos_last_week": 7.45,
+   "pos_prev4w": 8.06,
+   "imp": 73,
    "clicks": 3,
    "clicks_last_week": 0,
    "main_page": "/pages/alpine-tea",
@@ -277,18 +277,17 @@
     }
    ],
    "flags": [
-    "cannibalization",
-    "striking_distance"
+    "cannibalization"
    ]
   },
   {
    "q": "梨山烏龍茶",
    "zh_hant_share": 0.15,
    "baseline": 4.7,
-   "pos": 7.79,
-   "pos_last_week": 5.84,
-   "pos_prev4w": 5.63,
-   "imp": 33,
+   "pos": 7.72,
+   "pos_last_week": 6.68,
+   "pos_prev4w": 5.76,
+   "imp": 29,
    "clicks": 1,
    "clicks_last_week": 0,
    "main_page": null,
@@ -330,7 +329,6 @@
     }
    ],
    "flags": [
-    "dropped",
     "below_baseline"
    ]
   },
@@ -338,10 +336,10 @@
    "q": "梨山茶",
    "zh_hant_share": 0.04,
    "baseline": 12.2,
-   "pos": 9.0,
-   "pos_last_week": 9.15,
-   "pos_prev4w": 10.14,
-   "imp": 168,
+   "pos": 9.09,
+   "pos_last_week": 8.9,
+   "pos_prev4w": 10.08,
+   "imp": 147,
    "clicks": 0,
    "clicks_last_week": 1,
    "main_page": "/pages/divine-lishan-oolong",
@@ -391,12 +389,12 @@
    "q": "東方美人",
    "zh_hant_share": 0.08,
    "baseline": 9.0,
-   "pos": 6.63,
-   "pos_last_week": 7.68,
-   "pos_prev4w": 8.15,
-   "imp": 96,
-   "clicks": 2,
-   "clicks_last_week": 2,
+   "pos": 6.36,
+   "pos_last_week": 7.75,
+   "pos_prev4w": 8.25,
+   "imp": 78,
+   "clicks": 0,
+   "clicks_last_week": 4,
    "main_page": null,
    "top_pages": [
     {
@@ -443,10 +441,10 @@
    "q": "東方美人茶",
    "zh_hant_share": 0.02,
    "baseline": 8.9,
-   "pos": 7.83,
-   "pos_last_week": 9.94,
-   "pos_prev4w": 8.9,
-   "imp": 183,
+   "pos": 7.2,
+   "pos_last_week": 9.74,
+   "pos_prev4w": 9.06,
+   "imp": 152,
    "clicks": 2,
    "clicks_last_week": 0,
    "main_page": null,
@@ -488,6 +486,7 @@
     }
    ],
    "flags": [
+    "improved",
     "striking_distance"
    ]
   },
@@ -495,10 +494,10 @@
    "q": "東方美人茶是什麼茶",
    "zh_hant_share": 0.04,
    "baseline": 6.8,
-   "pos": 7.68,
-   "pos_last_week": 6.75,
-   "pos_prev4w": 8.64,
-   "imp": 161,
+   "pos": 7.37,
+   "pos_last_week": 7.03,
+   "pos_prev4w": 8.77,
+   "imp": 134,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": "/blog/posts/oriental-beauty",
@@ -541,12 +540,12 @@
    "q": "包種茶",
    "zh_hant_share": 0.02,
    "baseline": 9.7,
-   "pos": 8.09,
-   "pos_last_week": 8.28,
-   "pos_prev4w": 8.4,
-   "imp": 204,
-   "clicks": 5,
-   "clicks_last_week": 1,
+   "pos": 8.17,
+   "pos_last_week": 8.09,
+   "pos_prev4w": 8.36,
+   "imp": 149,
+   "clicks": 4,
+   "clicks_last_week": 2,
    "main_page": null,
    "top_pages": [
     {
@@ -593,10 +592,10 @@
    "q": "大禹嶺",
    "zh_hant_share": 0.23,
    "baseline": 9.2,
-   "pos": 8.83,
-   "pos_last_week": 8.85,
-   "pos_prev4w": 8.89,
-   "imp": 130,
+   "pos": 9.07,
+   "pos_last_week": 8.74,
+   "pos_prev4w": 8.83,
+   "imp": 60,
    "clicks": 0,
    "clicks_last_week": 1,
    "main_page": null,
@@ -637,18 +636,16 @@
      "share": 0.02
     }
    ],
-   "flags": [
-    "striking_distance"
-   ]
+   "flags": []
   },
   {
    "q": "紅玉紅茶",
    "zh_hant_share": 0.0,
    "baseline": 9.8,
-   "pos": 8.25,
-   "pos_last_week": 10.28,
-   "pos_prev4w": 9.73,
-   "imp": 76,
+   "pos": 8.03,
+   "pos_last_week": 10.27,
+   "pos_prev4w": 9.78,
+   "imp": 63,
    "clicks": 1,
    "clicks_last_week": 1,
    "main_page": null,
@@ -689,16 +686,18 @@
      "share": 0.01
     }
    ],
-   "flags": []
+   "flags": [
+    "improved"
+   ]
   },
   {
    "q": "鐵觀音",
    "zh_hant_share": 0.42,
    "baseline": 8.8,
-   "pos": 9.67,
-   "pos_last_week": 8.27,
+   "pos": 9.74,
+   "pos_last_week": 8.74,
    "pos_prev4w": 8.5,
-   "imp": 42,
+   "imp": 19,
    "clicks": 1,
    "clicks_last_week": 1,
    "main_page": null,
@@ -747,10 +746,10 @@
    "q": "冷泡茶",
    "zh_hant_share": 0.0,
    "baseline": 39.0,
-   "pos": 43.16,
-   "pos_last_week": 30.43,
-   "pos_prev4w": 32.63,
-   "imp": 6,
+   "pos": 37.6,
+   "pos_last_week": 32.64,
+   "pos_prev4w": 33.26,
+   "imp": 5,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -792,7 +791,6 @@
     }
    ],
    "flags": [
-    "below_baseline",
     "cannibalization"
    ]
   },
@@ -815,9 +813,9 @@
    "zh_hant_share": 0.0,
    "baseline": null,
    "pos": 1.0,
-   "pos_last_week": 2.5,
-   "pos_prev4w": 2.5,
-   "imp": 2,
+   "pos_last_week": 2.0,
+   "pos_prev4w": 2.0,
+   "imp": 1,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -830,18 +828,16 @@
      "share": 1.0
     }
    ],
-   "flags": [
-    "improved"
-   ]
+   "flags": []
   },
   {
    "q": "台茶18號",
    "zh_hant_share": 0.0,
    "baseline": null,
-   "pos": 9.32,
-   "pos_last_week": 10.11,
-   "pos_prev4w": 10.95,
-   "imp": 25,
+   "pos": 8.89,
+   "pos_last_week": 9.93,
+   "pos_prev4w": 10.91,
+   "imp": 18,
    "clicks": 0,
    "clicks_last_week": 1,
    "main_page": null,
@@ -890,10 +886,10 @@
    "q": "冷泡茶比例",
    "zh_hant_share": 0.19,
    "baseline": null,
-   "pos": 5.05,
-   "pos_last_week": 5.6,
-   "pos_prev4w": 4.27,
-   "imp": 36,
+   "pos": 6.04,
+   "pos_last_week": 4.51,
+   "pos_prev4w": 4.29,
+   "imp": 25,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -926,10 +922,10 @@
    "q": "冷泡茶怎麼泡",
    "zh_hant_share": 0.0,
    "baseline": null,
-   "pos": 11.4,
-   "pos_last_week": 13.67,
-   "pos_prev4w": 13.8,
-   "imp": 5,
+   "pos": 11.5,
+   "pos_last_week": 13.0,
+   "pos_prev4w": 13.33,
+   "imp": 4,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -972,7 +968,7 @@
    "zh_hant_share": 0.21,
    "baseline": null,
    "pos": 1.5,
-   "pos_last_week": 6.6,
+   "pos_last_week": 7.5,
    "pos_prev4w": 16.36,
    "imp": 2,
    "clicks": 1,
@@ -1023,10 +1019,10 @@
    "q": "高山茶",
    "zh_hant_share": 0.0,
    "baseline": null,
-   "pos": 24.37,
-   "pos_last_week": 11.45,
-   "pos_prev4w": 15.64,
-   "imp": 19,
+   "pos": 24.88,
+   "pos_last_week": 12.22,
+   "pos_prev4w": 15.84,
+   "imp": 17,
    "clicks": 2,
    "clicks_last_week": 0,
    "main_page": "/blog/posts/mountaintea-meaning",
@@ -1073,10 +1069,10 @@
    "q": "高山茶推薦",
    "zh_hant_share": 0.0,
    "baseline": null,
-   "pos": 7.68,
-   "pos_last_week": 10.38,
-   "pos_prev4w": 10.61,
-   "imp": 35,
+   "pos": 7.34,
+   "pos_last_week": 10.26,
+   "pos_prev4w": 10.54,
+   "imp": 29,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -1118,10 +1114,10 @@
    "q": "冷泡茶推薦",
    "zh_hant_share": 0.04,
    "baseline": null,
-   "pos": 6.2,
-   "pos_last_week": 4.92,
-   "pos_prev4w": 4.29,
-   "imp": 5,
+   "pos": 7.5,
+   "pos_last_week": 4.33,
+   "pos_prev4w": 4.12,
+   "imp": 4,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -1168,10 +1164,10 @@
    "q": "老茶",
    "zh_hant_share": 0.12,
    "baseline": null,
-   "pos": 7.34,
-   "pos_last_week": 8.8,
-   "pos_prev4w": 6.74,
-   "imp": 56,
+   "pos": 6.91,
+   "pos_last_week": 8.91,
+   "pos_prev4w": 6.85,
+   "imp": 46,
    "clicks": 1,
    "clicks_last_week": 2,
    "main_page": null,
