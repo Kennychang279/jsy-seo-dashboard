@@ -10,12 +10,11 @@
 - config.json：alert.main_pages（各關鍵字指定主頁）、alert.cannibal_ok（刻意分工、不算互搶的網址組）、index.queue（待送索引）。
 
 ## Search Console 外掛額度用完時（使用者 2026-12-21 指示）
-- 不要停在「額度用完」，也不用問使用者，直接改查 Search Console 本身的資料：
-  1. 先用 GitHub Actions「GSC query (on demand)」（gsc_query.yml，唯讀，在雲端跑，不需要使用者的電腦）：
-     `gh api -X POST repos/Kennychang279/jsy-seo-dashboard/actions/workflows/gsc_query.yml/dispatches -f ref=main -f 'inputs[page]=/pages/xxx' -f 'inputs[dims]=query'`
-     可用 inputs：page、query_regex、dims、days、rows。跑完下載 artifact「gsc_query」讀 gsc_query.json（本期與前期對照）。
-  2. 上面失敗、而且連得到使用者電腦時，用內建瀏覽器開 Search Console 後台的「成效」報表查（只看，不改設定、不輸入密碼）。
-  3. 兩個都不行才回報沒查到，並把要查的項目寫進 seo_actions.json 當天的 progress，下一次任務自動補查。
+- 不要停在「額度用完」，也不用再問使用者，改到 Search Console 後台查。
+- 早報任務（在雲端、連不到電腦）：把要查的項目寫進 seo_actions.json 當天的 lookups 陣列：{"what","url","query","period","status":"pending","result":""}。早報裡寫明「等電腦連線後自動補查」。
+- 任何連得到使用者電腦的任務（目前是下午執行任務）：修改完成後、送索引前，處理所有日期裡 status 為 pending 的 lookups。用內建瀏覽器開 Search Console 的「成效」報表，依項目設定網頁／查詢篩選與日期比較，只看、不改設定、不輸入密碼。查完把數字與判斷寫進 result、status 改 done，並在回報中說明。
+- 電腦沒連上：保持 pending，下一次連得到電腦的任務自動補查，不用使用者再提醒。早報寫新的一天時，把還是 pending 的 lookups 帶到當天。
+- GitHub Actions「GSC query (on demand)」（gsc_query.yml）也能唯讀查詢，但結果是附件，雲端任務目前無法下載；使用者可自行在 GitHub 下載。
 
 ## 關鍵字主頁分工（不要違反）
 - 知識型查詢（XX是什麼、怎麼泡、差別、功效）→ 部落格文章為主頁。
