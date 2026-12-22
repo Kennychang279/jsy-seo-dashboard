@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T16:50+08:00",
+ "updated": "2026-12-22T08:55+08:00",
  "days": [
   {
    "date": "2026-12-16",
@@ -510,6 +510,149 @@
      "note": "近 28 天點擊 148→55、排名 5.30→8.37。早上外掛額度用完，沒查到。只查原因，不修改頁面；需要改的話列為隔天提案。"
     }
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "summary": "週點擊 1,956（上週 2,099，-7%），曝光 +7%，排名 6.82→6.67；去年同期點擊 4,105（-52%）。東方美人茶、紅玉紅茶、高山茶推薦、老茶進步約 2 名；金萱茶 2.29→5.74、四季春 7.17→9.24 退步（兩頁都剛滿改版 2 週，先觀察）。白茶功效文章近 28 天點擊 566→236，是今天掉最多的頁，外掛額度用完，排入電腦補查。今天自動補 3 個導向主頁的內部連結；新提案 1 項（茶葉推薦頁 SEO 標題）。",
+   "metrics": {
+    "brief_generated": "2026-12-22T05:42+08:00",
+    "week_end": "2026-12-20",
+    "site_week": {
+     "this": {
+      "clicks": 1956,
+      "imp": 116115,
+      "pos": 6.67
+     },
+     "last": {
+      "clicks": 2099,
+      "imp": 108026,
+      "pos": 6.82
+     },
+     "last_year": {
+      "clicks": 4105,
+      "imp": 224322,
+      "pos": 4.92
+     }
+    },
+    "languages_28d": {
+     "zh": {
+      "clicks": 5565,
+      "prev_clicks": 7724,
+      "yoy_clicks": 14906
+     },
+     "ja": {
+      "clicks": 970,
+      "prev_clicks": 742,
+      "yoy_clicks": 242
+     },
+     "en": {
+      "clicks": 540,
+      "prev_clicks": 500,
+      "yoy_clicks": 90
+     },
+     "zh-hant": {
+      "clicks": 541,
+      "prev_clicks": 613,
+      "yoy_clicks": 162
+     },
+     "ko": {
+      "clicks": 271,
+      "prev_clicks": 180,
+      "yoy_clicks": 0
+     }
+    },
+    "ai_sessions_28d": {
+     "cur": 523,
+     "prev": 518,
+     "chatgpt": 497,
+     "gemini": 13
+    },
+    "zh_hant_share_of_chinese_clicks": 0.081,
+    "ads_7d": {
+     "from": "2026-12-15",
+     "to": "2026-12-21",
+     "spend": 52955,
+     "orders": 47,
+     "revenue": 157956,
+     "roas": 2.98,
+     "prev_roas": 2.46
+    }
+   },
+   "auto": [
+    {
+     "what": "鐵觀音文章加連到鐵觀音茶頁的內部連結",
+     "url": "/blog/posts/tieguanyin",
+     "keyword": "鐵觀音",
+     "issue": "「鐵觀音」本週 12.71 名、上週 8.74、基準 8.8（below_baseline＋cannibalization）：/zh-hant/ 重複網址 43%、本文 33%、茶頁 /pages/tie-guan-yin 21%。依規則茶名本身屬購買型查詢，主頁應是茶頁；本文 12/8 改版已滿 2 週，只新增連結不改原文。",
+     "change": "只改 v2 的 zh-hant：在文章最後一段（FAQ 之前；若無 FAQ 則放文末）新增一段，不改原文：<p>想直接挑選鐵觀音，請看<a href=\"https://www.jsy-tea.com/pages/tie-guan-yin\">京盛宇鐵觀音茶款與選購</a>。</p>（先讀後台現況：內文已有連到 /pages/tie-guan-yin 的連結就跳過並回報；連結一律用不帶 /zh-hant/ 的網址。）",
+     "status": "planned_auto"
+    },
+    {
+     "what": "東方美人茶頁加連到東方美人文章的內部連結",
+     "url": "/pages/oriental-beauty",
+     "keyword": "東方美人茶是什麼茶",
+     "issue": "「東方美人茶是什麼茶」本週 7.54 名、上週 7.03（cannibalization）：指定主頁 /blog/posts/oriental-beauty 70%、茶頁 /pages/oriental-beauty 25%。知識型查詢應由文章承接。",
+     "change": "只改 /pages/oriental-beauty 的 zh-hant 文字項目：在介紹茶款的第一個文字區塊結尾新增一句，不改原文：<p>想了解東方美人茶是什麼茶、名稱由來與小綠葉蟬著涎，請看<a href=\"https://www.jsy-tea.com/blog/posts/oriental-beauty\">東方美人茶是什麼茶？</a>。</p>（先讀後台現況：已有連到該文章的連結就跳過並回報；PUT 前備份 rows 與 SEO 到 localStorage。）",
+     "status": "planned_auto"
+    },
+    {
+     "what": "清香四季春茶頁加連到四季春文章的內部連結",
+     "url": "/pages/lightly-roasted-shiji-oolong",
+     "keyword": "四季春",
+     "issue": "「四季春」本週 9.24 名、上週 7.17、基準 7.6；指定主頁 /blog/posts/si-ji-chun-tea 73%、本茶頁 21%。文章 12/8 改版剛滿 2 週先不動，改由分到曝光的茶頁補一條指向主頁的連結。",
+     "change": "只改 /pages/lightly-roasted-shiji-oolong 的 zh-hant 文字項目：在介紹茶款的第一個文字區塊結尾新增一句，不改原文：<p>想多認識四季春的產地、風味與和金萱的差別，請看<a href=\"https://www.jsy-tea.com/blog/posts/si-ji-chun-tea\">四季春是什麼茶？</a>。</p>（先讀後台現況：已有連到該文章的連結就跳過並回報；PUT 前備份 rows 與 SEO。）",
+     "status": "planned_auto"
+    },
+    {
+     "what": "送索引：今天要改的 3 個網址排到最前面",
+     "url": "/blog/posts/tieguanyin",
+     "keyword": "鐵觀音、東方美人茶是什麼茶、四季春",
+     "issue": "修改完成後需要讓 Google 重新讀取。",
+     "change": "已加進 config.json index.queue 最前面：/blog/posts/tieguanyin、/pages/oriental-beauty、/pages/lightly-roasted-shiji-oolong。只送確實改完的網址；跳過的不送。",
+     "status": "done"
+    }
+   ],
+   "proposals": [
+    {
+     "id": "20261222-1",
+     "keyword": "茶葉推薦、台灣茶葉、茶葉",
+     "url": "/pages/jsy-loose-tea",
+     "issue": "此頁近 28 天點擊 142→57、排名 5.41→8.38（今天 pages_losing_clicks 第 5）。12/21 後台補查：「茶葉推薦」2.6→6.1 名且沒有被其他自家頁取代、「台灣茶葉」3.1→5.4、「茶葉」6.0→10.3（部分曝光轉到首頁）。下降是排名退步，不是點閱率問題；此頁最近沒有改動紀錄，也不在 2 週觀察期。",
+     "change": "只改 /pages/jsy-loose-tea 的繁中（zh-hant）SEO 標題，讓頁面直接對應購買型的「茶葉推薦／台灣茶葉」：新標題「茶葉推薦｜台灣茶葉選購：高山烏龍、金萱、東方美人原片茶葉｜京盛宇 Jing Sheng Yu」。改前把原標題記進 result；若原 SEO 描述空白，補上「京盛宇台灣茶葉推薦：從清香高山烏龍、金萱到熟香東方美人與紅茶，依風味與沖泡方式挑選原片茶葉，罐裝與補充包都有。」（已有描述就不動）。H1、內文、其他語言、首頁都不動。改完送索引。",
+     "risk": "標題變動後 1–2 週排名可能先震盪；「茶葉」這個大字仍可能由首頁承接，不保證回到 5 名內。若原標題已含「茶葉推薦」開頭，改動效益有限，執行時會先回報不改。",
+     "status": "pending"
+    }
+   ],
+   "lookups": [
+    {
+     "what": "查白茶功效文章點擊下降的原因",
+     "url": "/blog/posts/white-tea-benefit",
+     "query": "此頁所有查詢字詞（點擊、曝光、排名、CTR）；再看「白茶」「白茶功效」各由哪個網頁出現（是否被 /pages/tea-type-white-tea 或 /zh-hant/ 網址分走）",
+     "period": "最近 28 天對照前 28 天，另看每日走勢找出開始下降的日期",
+     "status": "pending",
+     "result": "",
+     "note": "近 28 天點擊 566→236、排名 4.49→5.13。早上外掛額度用完（12 月 20 次已用完，1/1 重置）。只查原因，不修改頁面。"
+    },
+    {
+     "what": "查「紅茶」點閱率異常低的原因",
+     "url": "",
+     "query": "查詢「紅茶」：由哪些網頁出現、各自排名與點擊；是否出現在圖片或其他版位",
+     "period": "最近 28 天",
+     "status": "pending",
+     "result": "",
+     "note": "「紅茶」近 28 天曝光 3,728、平均 5.87 名，只有 1 次點擊。只查原因，不修改。"
+    },
+    {
+     "what": "查首頁點擊下降的原因",
+     "url": "/",
+     "query": "首頁查詢字詞前 20 名，最近 28 天對照前 28 天，以及去年同期",
+     "period": "最近 28 天對照前 28 天與去年同期",
+     "status": "pending",
+     "result": "",
+     "note": "首頁近 28 天點擊 1,013→725、排名 6.53→6.79。只查原因；首頁修改屬大改。"
+    }
+   ],
+   "progress": ""
   }
  ]
 }

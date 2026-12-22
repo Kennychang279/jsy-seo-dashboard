@@ -334,6 +334,9 @@
       "[?]"
     ],
     "queue": [
+      "/blog/posts/tieguanyin",
+      "/pages/oriental-beauty",
+      "/pages/lightly-roasted-shiji-oolong",
       "/pages/lishan-oolong",
       "/blog/posts/tea-cultivar",
       "/blog/posts/tea-drunk",
@@ -375,7 +378,6 @@
       "/en/blog/posts/tea-plantation",
       "/ja/blog/posts/tea-plantation",
       "/ko/blog/posts/tea-plantation",
-      "/blog/posts/tieguanyin",
       "/blog/posts/corporate-gift",
       "/blog/posts/caffeine-free-tea-recommendation",
       "/blog/posts/teapot-overlay",
