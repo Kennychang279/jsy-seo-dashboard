@@ -3,6 +3,18 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "area": "頁面",
+   "item": "武夷雙星頁改版（Banner、雙色、風味圖）",
+   "detail": "/pages/wuyi-duo：Banner 圖移到頁首色塊上方；頁首雙色塊改用新版風味圖的熟茶紅 #B33A49 與生茶綠 #7C8B5A；在「什麼是台灣武夷茶」下方加入新版武夷雙星風味圖（生熟兩條時間軸，8 語）。備份 localStorage jsy_bk_page_6a6c53a4d241dd0010446b9a_20261222_wuyi。"
+  },
+  {
+   "date": "2026-12-22",
+   "area": "頁面",
+   "item": "風味總覽頁：武夷雙星＋世界選茶 4 款新版風味圖",
+   "detail": "/pages/flavor-guide 8 語：武夷雙星卡片改新版風味圖；世界選茶大吉嶺紅茶換新版圖，新增普洱熟茶（連 /products/puer-ripe-loose-tea）、普洱生茶（商品皆草稿，連 /pages/world-tea-section）、銀針白茶（連 /products/silver-white-loose-tea）三張卡片。風味圖 Drive 202612風味_<語言> 已上傳（27–31 號）。"
+  },
+  {
+   "date": "2026-12-22",
    "area": "部落格",
    "item": "四季春文章 SEO 描述/關鍵字移除 Four Seasons Spring",
    "detail": "si-ji-chun 文章英/印尼/德/法/泰 SEO 描述拿掉「(Four Seasons Spring)」、關鍵字刪除含該詞的項目，統一用 Si Ji Chun；網址、內文未動；備份後台 IndexedDB post_eb7d9939…_20261222_seo"
