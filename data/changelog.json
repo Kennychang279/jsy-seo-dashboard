@@ -4,6 +4,12 @@
     {
       "date": "2026-12-22",
       "area": "部落格",
+      "item": "四季春文章 SEO 描述/關鍵字移除 Four Seasons Spring",
+      "detail": "si-ji-chun 文章英/印尼/德/法/泰 SEO 描述拿掉「(Four Seasons Spring)」、關鍵字刪除含該詞的項目，統一用 Si Ji Chun；網址、內文未動；備份後台 IndexedDB post_eb7d9939…_20261222_seo"
+    },
+    {
+      "date": "2026-12-22",
+      "area": "部落格",
       "item": "5 篇文章標題舊茶名改為譯名表",
       "detail": "英/印尼/德/法標題與英文 SEO 標題：Jin Xuan→Jingsyuan、Guei Fei→Gui Fei、Tieguanyin→Tie Guan Yin（金萱、紅烏龍/貴妃、鐵觀音、奶茶選茶、台灣茶品種 5 篇）；網址與內文未動，原值備份於後台 IndexedDB post_<id>_20261222_titles"
     },
