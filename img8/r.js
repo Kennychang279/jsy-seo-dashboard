@@ -20,7 +20,7 @@ window.RD=async function(J,TR,img,lang,OV){
     const big=Math.max(...B.p.map(p=>p.s));
     B.p.forEach((p,pi)=>{ const t=TR[p.k]&&TR[p.k][li]; if(!t)return; const med=p.s>=big*.98&&B.p.length>1&&lang!=='ko';
       const setf=z=>{c.font=z+'px '+F(lang,med);c.letterSpacing=(z*LS[lang]*(t.length>45?.4:1)).toFixed(2)+'px';};
-      let z0=p.s*K[lang]*(o.k||1),z=z0,L; const mn=o.mn||.74; for(;z>z0*mn;z*=.97){setf(z);L=wrap(c,t,lang,mw);if(L.length<=(o.n||p.n))break;}
+      let z0=p.s*K[lang]*(o.k||1),z=z0,L; const mn=o.mn||.8; for(;z>z0*mn;z*=.97){setf(z);L=wrap(c,t,lang,mw);if(L.length<=(o.n||p.n))break;}
       setf(z);L=wrap(c,t,lang,mw); if(L.length>(o.n||p.n)){z=z0*Math.max(.86,mn);setf(z);}
       const prev=B.p[pi-1]; const g=P.length&&prev?Math.max(p.y[0]-prev.y[1],p.s*.35):0; P.push({t,z,setf,p,g,med});});
     if(!P.length)return; let f=1,lay; const oh=B.b[3]-B.b[1],mh=(o.mh||Math.max(oh*1.22,oh+big*.9));
