@@ -4,6 +4,12 @@
     {
       "date": "2026-12-23",
       "area": "商品頁",
+      "item": "商品頁茶款介紹圖卡英文名更新（4 張圖、28 款商品）",
+      "detail": "中文商品頁風味圖下方的茶款介紹圖卡，英文名改成現在的寫法：不知春 SIHJI OOLONG→SI JI CHUN、輕焙四季春 LIGHTLY ROASTED SIHJI OOLONG→LIGHTLY ROASTED SI JI CHUN、蜜香貴妃 GUEI FEI TEA→GUI FEI TEA、輕焙杉林溪烏龍 SANLINSI→SHANLINSI（Minion Pro，字級位置照原圖）。新圖 media id 存後台網域 localStorage jsy_card_en_fix_20261223；原描述備份 IndexedDB jsy_backup/bk 'prod_<id>_20261223_cardname'。其餘 16 張圖卡英文名已是現行寫法，未動。"
+    },
+    {
+      "date": "2026-12-23",
+      "area": "商品頁",
       "item": "商品頁風味圖換成新版（系列色波形，8 語）",
       "detail": "185 款商品（上架 129、隱藏 24、草稿 32）描述裡的舊直式風味圖換成新版：中文直接換圖；外語版原本是整張長圖內含舊風味圖，改成用 CSS 裁切遮掉舊風味圖那一格，原位置放該語言新版風味圖（沒有長圖的外語版在圖庫第一張後加上）。珍稀／世界選茶（梨山白茶、大慢種、銀針、汀普拉）用現行新版直式圖。大慢種商品原本誤用窖藏鐵觀音圖，一併更正。心願禮盒（粉）補上梨山紅茶風味圖。沒有新版圖、保留舊圖：大禹嶺、神之梨山、梨山新佳陽、花茶 4 款、單包茶包說明圖、御守袋茶。原描述備份在後台網域 IndexedDB jsy_backup/bk 'prod_<id>_20261223_flavorv2'。"
     },
