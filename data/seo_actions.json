@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T08:48+08:00",
+ "updated": "2026-12-23T16:50+08:00",
  "days": [
   {
    "date": "2026-12-16",
@@ -740,7 +740,8 @@
      "keyword": "鐵觀音",
      "issue": "「鐵觀音」本週 14.11 名、上週 8.8、基準 8.8（below_baseline＋cannibalization，週曝光 18）：/zh-hant/ 重複網址 44%、本文 31%、茶頁 /pages/tie-guan-yin 22%。茶名本身屬購買型查詢，主頁應是茶頁；本文 12/8 改版已滿 2 週，只新增連結不改原文。（12/22 下午未執行，帶到今天。）",
      "change": "只改 v2 的 zh-hant：在文章最後一段（FAQ 之前；若無 FAQ 則放文末）新增一段，不改原文：<p>想直接挑選鐵觀音，請看<a href=\"https://www.jsy-tea.com/pages/tie-guan-yin\">京盛宇鐵觀音茶款與選購</a>。</p>（先讀後台現況：內文已有連到 /pages/tie-guan-yin 的連結就跳過並回報；連結一律用不帶 /zh-hant/ 的網址。）",
-     "status": "planned_auto"
+     "status": "done",
+     "result": "已在文章 FAQ 區塊前新增「想直接挑選鐵觀音，請看京盛宇鐵觀音茶款與選購」連到 /pages/tie-guan-yin（v2 zh-hant，標題與 SEO 未動）；前台確認連結出現在 FAQ 前、版面正常。"
     },
     {
      "what": "東方美人茶頁加連到東方美人文章的內部連結",
@@ -748,7 +749,8 @@
      "keyword": "東方美人茶是什麼茶",
      "issue": "「東方美人茶是什麼茶」本週 7.47 名、上週 7.14（指定主頁 /blog/posts/oriental-beauty 74%、茶頁 /pages/oriental-beauty 22%）。知識型查詢應由文章承接。（12/22 下午未執行，帶到今天。）",
      "change": "只改 /pages/oriental-beauty 的 zh-hant 文字項目：在介紹茶款的第一個文字區塊結尾新增一句，不改原文：<p>想了解東方美人茶是什麼茶、名稱由來與小綠葉蟬著涎，請看<a href=\"https://www.jsy-tea.com/blog/posts/oriental-beauty\">東方美人茶是什麼茶？</a>。</p>（先讀後台現況：已有連到該文章的連結就跳過並回報；PUT 前備份 rows 與 SEO 到 localStorage。）",
-     "status": "planned_auto"
+     "status": "done",
+     "result": "跳過不改：茶頁第 2 段「想更認識」已連到 /blog/posts/oriental-beauty，另第 3 段與文末延伸閱讀也有，共 3 處，無需新增。"
     },
     {
      "what": "清香四季春茶頁加連到四季春文章的內部連結",
@@ -756,7 +758,8 @@
      "keyword": "四季春",
      "issue": "「四季春」本週 9.3 名、上週 7.36、基準 7.6；指定主頁 /blog/posts/si-ji-chun-tea 73%、本茶頁 21%。文章只新增連結不改，改由分到曝光的茶頁補一條指向主頁的連結。（12/22 下午未執行，帶到今天。）",
      "change": "只改 /pages/lightly-roasted-shiji-oolong 的 zh-hant 文字項目：在介紹茶款的第一個文字區塊結尾新增一句，不改原文：<p>想多認識四季春的產地、風味與和金萱的差別，請看<a href=\"https://www.jsy-tea.com/blog/posts/si-ji-chun-tea\">四季春是什麼茶？</a>。</p>（先讀後台現況：已有連到該文章的連結就跳過並回報；PUT 前備份 rows 與 SEO。）",
-     "status": "planned_auto"
+     "status": "done",
+     "result": "跳過不改：茶頁第 2 段已連到 /blog/posts/si-ji-chun-tea，文末延伸閱讀也有，共 2 處，無需新增。"
     },
     {
      "what": "梨山茶文章加連到梨山茶主頁的內部連結",
@@ -764,7 +767,8 @@
      "keyword": "梨山茶",
      "issue": "「梨山茶」本週 9.14 名、上週 9.2、基準 12.2；config 指定主頁 /pages/divine-lishan-oolong 只分到 20% 曝光（12.51 名），文章 /blog/posts/lishan-tea 66%（9.57 名）。茶名屬購買型查詢，文章 12/8、茶頁 12/9 改版都已滿 2 週，只新增一條指向主頁的連結。",
      "change": "只改 v2 的 zh-hant：在文章最後一段（FAQ 之前；若無 FAQ 則放文末）新增一段，不改原文：<p>想直接挑選梨山茶，請看<a href=\"https://www.jsy-tea.com/pages/divine-lishan-oolong\">京盛宇梨山茶茶款與選購</a>。</p>（先讀後台現況：內文已有連到 /pages/divine-lishan-oolong 的連結就跳過並回報；連結用不帶 /zh-hant/ 的網址；PUT 前備份整篇 v2。）",
-     "status": "planned_auto"
+     "status": "done",
+     "result": "已在 FAQ（第六節）前新增「想直接挑選梨山茶，請看京盛宇梨山茶茶款與選購」連到 /pages/divine-lishan-oolong（v2 zh-hant，標題與 SEO 未動）；前台確認連結出現在 FAQ 前、版面正常。"
     },
     {
      "what": "送索引：今天要改的 4 個網址排到最前面",
@@ -833,7 +837,7 @@
      "note": "近 28 天點擊 64→4，但排名 7.63→7.91 幾乎沒變，疑似某個高曝光字消失或季節性。只查原因，不修改。"
     }
    ],
-   "progress": ""
+   "progress": "12/23 16:33 下午執行：4 項連結處理完成（鐵觀音、梨山茶 2 篇文章已新增連到茶頁的連結並前台確認；東方美人、輕焙四季春茶頁原本就有連到文章的連結，跳過不改），失敗 0 項。Search Console 再次要求重新登入 Google，依規則未登入，送索引 0 個（待送最前面：/blog/posts/tieguanyin、/blog/posts/lishan-tea），lookups 仍 pending。提案 20261222-1 仍待確認。"
   }
  ]
 }
