@@ -16,7 +16,7 @@ window.RD=async function(J,TR,img,lang,OV){
   const li=LG.indexOf(lang),W=J.W,H=J.H,S=Math.min(1,2400/W),cv=document.createElement('canvas');cv.width=Math.round(W*S);cv.height=Math.round(H*S);
   const c=cv.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(img,0,0,cv.width,cv.height);c.scale(S,S);c.textBaseline='alphabetic';
   const warn=[];
-  J.B.forEach((B,bi)=>{ const o=Object.assign({},(OV||{})[bi]||{},((OV||{})[bi]||{})[lang]||{}); const mw=o.mw||B.mw, a=o.a||B.a; const P=[];
+  J.B.forEach((B,bi)=>{ const o=Object.assign(B.mn?{mn:B.mn}:{},(OV||{})[bi]||{},((OV||{})[bi]||{})[lang]||{}); const mw=o.mw||B.mw, a=o.a||B.a; const P=[];
     const big=Math.max(...B.p.map(p=>p.s));
     B.p.forEach((p,pi)=>{ let t=TR[p.k]&&TR[p.k][li]; if(!t)return; t=t.replace(/ ([·×｜:!?»>→〉])/g,'\u00a0$1').replace(/« /g,'«\u00a0'); const med=p.s>=big*.98&&B.p.length>1&&lang!=='ko';
       const setf=z=>{c.font=z+'px '+F(lang,med);c.letterSpacing=(z*LS[lang]*(t.length>45?.4:1)).toFixed(2)+'px';};
