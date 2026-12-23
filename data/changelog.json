@@ -2,6 +2,12 @@
   "note": "官網修改日誌。每筆：date（台北日期）、area（類別）、item（一句話）、detail（細節，可空）。最新的放最上面。",
   "entries": [
     {
+      "date": "2026-12-23",
+      "area": "SEO",
+      "item": "梨山茶分工：神之梨山頁 SEO 標題、2 條內部連結",
+      "detail": "/pages/divine-lishan-oolong 繁中 SEO 標題改「神之梨山茶｜京盛宇 Jing Sheng Yu」（原「梨山茶｜神之梨山茶與清香梨山烏龍，梨山高山茶比較與選購｜…」），延伸閱讀後加一句連到 /pages/lishan-oolong；/blog/posts/lishan-tea FAQ 前加「想直接挑選梨山烏龍茶，請看清香梨山烏龍茶款與選購」。只改中文，其他語言未動（維剛同意）。備份後台 IndexedDB page_649028…_20261223、post_<id>_20261223"
+    },
+    {
       "date": "2026-12-22",
       "area": "茶風味頁、風味總覽頁、武夷頁",
       "item": "新版風味圖波形改用系列色（8 語）",
