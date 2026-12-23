@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-23",
+      "area": "全站頁尾",
+      "item": "頁尾「深入了解」加上「會員制度」連結",
+      "detail": "在「商業合作」下方新增連結到 /pages/member-tiers，8 語文字已加上並發佈，前台 8 語確認過"
+    },
+    {
+      "date": "2026-12-23",
       "area": "商品頁",
       "item": "商品頁茶款介紹圖卡英文名更新（4 張圖、28 款商品）",
       "detail": "中文商品頁風味圖下方的茶款介紹圖卡，英文名改成現在的寫法：不知春 SIHJI OOLONG→SI JI CHUN、輕焙四季春 LIGHTLY ROASTED SIHJI OOLONG→LIGHTLY ROASTED SI JI CHUN、蜜香貴妃 GUEI FEI TEA→GUI FEI TEA、輕焙杉林溪烏龍 SANLINSI→SHANLINSI（Minion Pro，字級位置照原圖）。新圖 media id 存後台網域 localStorage jsy_card_en_fix_20261223；原描述備份 IndexedDB jsy_backup/bk 'prod_<id>_20261223_cardname'。其餘 16 張圖卡英文名已是現行寫法，未動。"
