@@ -28,8 +28,8 @@ window.RD=async function(J,TR,img,lang,OV){
     if(f<.72)warn.push(bi+':'+f.toFixed(2));
     let cy=(B.b[1]+B.b[3])/2+(o.dy||0), top=o.top!=null?o.top:cy-lay.h/2; const cx=o.cx||(B.b[0]+B.b[2])/2+(o.dx||0), x0=B.b[0]+(o.dx||0);
     for(const r of lay){ r.q.setf(r.z); const col=o.c||r.q.p.c; c.fillStyle='rgb('+col.join()+')'; const lum=(col[0]+col[1]+col[2])/3;
-      if(lum>190&&!o.ns){c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=r.z*.25*S;}else c.shadowColor='transparent';
-      const ls=parseFloat(c.letterSpacing)||0; r.L.forEach((s,i)=>{const w=c.measureText(s).width-ls;const x=a==='l'?x0:a==='r'?B.b[2]-w:cx-w/2;c.fillText(s,x,top+r.y+r.lh*i+r.z*.84);
+      if(lum>190&&!o.ns){const hv=(B.bl||0)>95;c.shadowColor=hv?'rgba(35,22,10,.75)':'rgba(0,0,0,.28)';c.shadowBlur=r.z*(hv?.38:.25)*S;r._h=hv;}else c.shadowColor='transparent';
+      const ls=parseFloat(c.letterSpacing)||0; r.L.forEach((s,i)=>{const w=c.measureText(s).width-ls;const x=a==='l'?x0:a==='r'?B.b[2]-w:cx-w/2;for(let q=0;q<(r._h?3:1);q++)c.fillText(s,x,top+r.y+r.lh*i+r.z*.84);
         if(w>mw*1.03)warn.push(bi+' wide');}); }
     c.shadowColor='transparent';
   });
