@@ -26,7 +26,7 @@ window.RD=async function(J,TR,img,lang,OV){
     if(!P.length)return; for(const q of P){const m=P.filter(r=>Math.abs(r.p.s/q.p.s-1)<.12).map(r=>r.z/r.p.s);q.z2=Math.min(...m)*q.p.s;} P.forEach(q=>q.z=q.z2); let f=1,lay; const oh=B.b[3]-B.b[1],mh=(o.mh||Math.max(oh*1.35,oh+big*1.3));
     for(let it=0;it<22;it++){ let h=0; lay=P.map((q,i)=>{const z=q.z*f;q.setf(z);const L=bal(c,q.t,lang,mw);const lh=z*LH[lang];const g=i?q.g*Math.min(1,f*(it?.92:1)):0;const y=h+g;h=y+lh*(L.length-1)+z;return{z,L,lh,y,q};}); lay.h=h; if(h<=mh)break; f*=.96;}
     if(f<.72)warn.push(bi+':'+f.toFixed(2));
-    let cy=(B.b[1]+B.b[3])/2+(o.dy||0), top=o.top!=null?o.top:cy-lay.h/2; const cx=o.cx||(B.b[0]+B.b[2])/2+(o.dx||0), x0=B.b[0]+(o.dx||0);
+    let cy=(B.b[1]+B.b[3])/2+(o.dy||0), top=o.top!=null?o.top:B.va==='t'?B.b[1]:B.va==='b'?B.b[3]-lay.h:cy-lay.h/2; const cx=o.cx||(B.b[0]+B.b[2])/2+(o.dx||0), x0=B.b[0]+(o.dx||0);
     for(const r of lay){ r.q.setf(r.z); const col=o.c||r.q.p.c; c.fillStyle='rgb('+col.join()+')'; const lum=(col[0]+col[1]+col[2])/3;
       if(lum>190&&!o.ns){const hv=(B.bl||0)>95;c.shadowColor=hv?'rgba(35,22,10,.75)':'rgba(0,0,0,.28)';c.shadowBlur=r.z*(hv?.38:.25)*S;r._h=hv;}else c.shadowColor='transparent';
       const ls=parseFloat(c.letterSpacing)||0; r.L.forEach((s,i)=>{const w=c.measureText(s).width-ls;const x=a==='l'?x0:a==='r'?B.b[2]-w:cx-w/2;for(let q=0;q<(r._h?3:1);q++)c.fillText(s,x,top+r.y+r.lh*i+r.z*.84);
