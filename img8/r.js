@@ -18,15 +18,15 @@ window.RD=async function(J,TR,img,lang,OV){
   const warn=[];
   J.B.forEach((B,bi)=>{ const o=Object.assign({},(OV||{})[bi]||{},((OV||{})[bi]||{})[lang]||{}); const mw=o.mw||B.mw, a=o.a||B.a; const P=[];
     const big=Math.max(...B.p.map(p=>p.s));
-    B.p.forEach((p,pi)=>{ const t=TR[p.k]&&TR[p.k][li]; if(!t)return; const med=p.s>=big*.98&&B.p.length>1&&lang!=='ko';
+    B.p.forEach((p,pi)=>{ let t=TR[p.k]&&TR[p.k][li]; if(!t)return; t=t.replace(/ ([·×｜:!?»>→〉])/g,'\u00a0$1').replace(/« /g,'«\u00a0'); const med=p.s>=big*.98&&B.p.length>1&&lang!=='ko';
       const setf=z=>{c.font=z+'px '+F(lang,med);c.letterSpacing=(z*LS[lang]*(t.length>45?.4:1)).toFixed(2)+'px';};
       let z0=p.s*K[lang]*(o.k||1),z=z0,L; const mn=o.mn||.8; for(;z>z0*mn;z*=.97){setf(z);L=wrap(c,t,lang,mw);if(L.length<=(o.n||p.n))break;}
       setf(z);L=wrap(c,t,lang,mw); if(L.length>(o.n||p.n)){z=z0*Math.max(.88,mn);setf(z);} for(let q=0;q<40&&Math.max(...wrap(c,t,lang,mw).map(s=>c.measureText(s).width))>mw*1.01;q++){z*=.96;setf(z);}
       const prev=B.p[pi-1]; const g=P.length&&prev?Math.max(p.y[0]-prev.y[1],p.s*.35):0; P.push({t,z,setf,p,g,med});});
-    if(!P.length)return; let f=1,lay; const oh=B.b[3]-B.b[1],mh=(o.mh||Math.max(oh*1.35,oh+big*1.3));
+    if(!P.length)return; for(const q of P){const m=P.filter(r=>Math.abs(r.p.s/q.p.s-1)<.12).map(r=>r.z/r.p.s);q.z2=Math.min(...m)*q.p.s;} P.forEach(q=>q.z=q.z2); let f=1,lay; const oh=B.b[3]-B.b[1],mh=(o.mh||Math.max(oh*1.35,oh+big*1.3));
     for(let it=0;it<22;it++){ let h=0; lay=P.map((q,i)=>{const z=q.z*f;q.setf(z);const L=bal(c,q.t,lang,mw);const lh=z*LH[lang];const g=i?q.g*Math.min(1,f*(it?.92:1)):0;const y=h+g;h=y+lh*(L.length-1)+z;return{z,L,lh,y,q};}); lay.h=h; if(h<=mh)break; f*=.96;}
     if(f<.72)warn.push(bi+':'+f.toFixed(2));
-    let cy=(B.b[1]+B.b[3])/2+(o.dy||0), top=o.top!=null?o.top:cy-lay.h/2; const cx=(B.b[0]+B.b[2])/2+(o.dx||0), x0=B.b[0]+(o.dx||0);
+    let cy=(B.b[1]+B.b[3])/2+(o.dy||0), top=o.top!=null?o.top:cy-lay.h/2; const cx=o.cx||(B.b[0]+B.b[2])/2+(o.dx||0), x0=B.b[0]+(o.dx||0);
     for(const r of lay){ r.q.setf(r.z); const col=o.c||r.q.p.c; c.fillStyle='rgb('+col.join()+')'; const lum=(col[0]+col[1]+col[2])/3;
       if(lum>190&&!o.ns){c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=r.z*.25*S;}else c.shadowColor='transparent';
       const ls=parseFloat(c.letterSpacing)||0; r.L.forEach((s,i)=>{const w=c.measureText(s).width-ls;const x=a==='l'?x0:a==='r'?B.b[2]-w:cx-w/2;c.fillText(s,x,top+r.y+r.lh*i+r.z*.84);
