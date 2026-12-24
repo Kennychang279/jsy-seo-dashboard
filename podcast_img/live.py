@@ -83,7 +83,7 @@ P=[('Apple Podcasts','https://podcasts.apple.com/podcast/id1547388471'),('Spotif
 E=[[('EP290','18:43','MhrQGqY-zLg'),('EP282','26:00','hgMsFx7EBdg'),('EP295','15:46','4x_k9B6SauI','/blog/posts/tea-expired')],
 [('EP297','21:07','H9PvagzGMwA'),('EP294','28:03','fDYBOFwwA_w','/blog/posts/tieguanyin'),('EP288','21:44','fvOwzHU5cfE')],
 [('EP84','21:40','6p2yXwgzttk'),('EP92','22:41','vBagLH5_EzA'),('EP99','14:27','8mCuagzjwFM','/blog/posts/white-tea-benefit')],
-[('EP298','19:07','yPyxOL-dmC8','/pages/founder-article'),('EP296','27:33','RLiFTVf7fbU','/pages/founder-article'),('EP291','28:56','UI56w5MnCTI')]]
+[('EP298','19:07','yPyxOL-dmC8','/pages/founder-article'),('EP296','27:33','RLiFTVf7fbU','/pages/founder-26nov'),('EP291','28:56','UI56w5MnCTI','/pages/founder-26oct')]]
 # k,n,intro,play,plat,new,newp,start, units[(title,desc,[3 eps],{idx:linktext})], more, of,ofp,shop, alt, seo_title, seo_desc
 T={}
 T['zh-hant']=dict(k='京盛宇 Podcast',n='《台灣茶你好》',i='2020 年底開播，由京盛宇創辦人林昱丞（林桑）與 Chloe 主持，聊茶知識、茶風味，也聊日常裡的體會。多數單集約 15 到 30 分鐘，剛好一壺茶的時間。',play='播放最新一集',plat='在常用的平台收聽',new='最新單集',newp='新節目上架後會自動排在最前面。點播放器裡的播放清單，可以往前找每一集。',start='第一次聽，從這裡開始',more='延伸閱讀：',
