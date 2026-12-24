@@ -124,6 +124,13 @@ u=[('Réussir son premier thé','Préparer une théière en partant de zéro : t
 ('Les classiques à réécouter','De bons épisodes des débuts, parfaits aussi pour une première écoute.',['Choisir son thé par la couleur, tout simplement','Pourquoi le thé de haute montagne est-il si cher ?','Qu’est-ce que le thé blanc, si rare à Taïwan ?'],'Qu’est-ce que le thé blanc ?'),
 ('Réflexions sur la vie','Au-delà de la tasse : le Tao Te King, la famille et le quotidien.',['Mourir sans être oublié, c’est vivre longtemps','L’honneur suprême se passe d’éloges','17 ans : la lenteur, c’est la vitesse'],None)],
 of='5 % de réduction pour les auditeurs',ofp='Le code se trouve dans la description de l’émission sur chaque plateforme. Une fois votre thé choisi, saisissez-le au moment du paiement.',shop='Découvrir les thés de Taïwan',alt='Illustration de l’animateur du podcast en train de verser le thé',st='Podcast « Bonjour, thé de Taïwan » | Jing Sheng Yu',sd='Le podcast en mandarin sur le thé de Taïwan de Jing Sheng Yu, animé par son fondateur Yu-Cheng Lin et Chloe depuis fin 2020. Infusion, saveurs et réflexions du quotidien, le plus souvent en 15 à 30 minutes.')
+def fx(o,l):
+    if isinstance(o,str): return o.replace('’',"'").replace('„','»').replace('“','«' if l=='de' else '"').replace('”','"')
+    if isinstance(o,dict): return {k:fx(v,l) for k,v in o.items()}
+    if isinstance(o,(list,tuple)): return type(o)(fx(v,l) for v in o)
+    return o
+# 中文字體會把彎引號撐成全形，拉丁語系改用直引號與 »«
+for l in ('en','th','id','de','fr'): T[l]=fx(T[l],l)
 e=lambda s:html.escape(s,quote=True)
 def page(l,img=IMG):
     t=T[l];pre='' if l=='zh-hant' else '/'+l
