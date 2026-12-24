@@ -10,7 +10,7 @@ CSS='''.Grid-row-wrapper{width:100%!important;max-width:none!important;padding:0
 @media (max-width:1199px){.pdc .an{top:-56px;} }
 .pdc{font-family:'Zapf Humanist','Noto Serif TC','Songti TC','STSongti-TC-Regular','PMingLiU',serif;color:#1c1b1b;font-size:15px;line-height:2;background:#f7f7f5;text-align:left;}
 .pdc h1,.pdc h2,.pdc h3,.pdc p,.pdc a,.pdc span{font-family:'Zapf Humanist','Noto Serif TC','Songti TC','STSongti-TC-Regular','PMingLiU',serif!important;}
-.pdc .in{max-width:1080px;margin:0 auto;padding:0 40px;box-sizing:border-box;}
+.pdc .in{max-width:1144px;margin:0 auto;padding:0 72px;box-sizing:border-box;}
 .pdc p{margin:0;font-size:15px;line-height:2;letter-spacing:1px;color:#383838;text-align:left;}
 .pdc h1{margin:0 0 22px;font-weight:700;color:#1c1b1b;text-align:left;font-size:40px;line-height:1.45;letter-spacing:4px;}
 .pdc h1 .k{display:block;font-size:18.4px;line-height:1.6;letter-spacing:2px;font-weight:400;}
@@ -21,7 +21,7 @@ CSS='''.Grid-row-wrapper{width:100%!important;max-width:none!important;padding:0
 .pdc .hero{padding:48px 0 60px;}
 .pdc .hero .in{display:flex;align-items:center;}
 .pdc .hero .tx{flex:1 1 0;min-width:0;}
-.pdc .hero .im{flex:0 0 380px;margin-left:72px;}
+.pdc .hero .im{flex:0 0 38%;max-width:380px;margin-right:56px;}
 .pdc .hero .im img{display:block;width:100%;height:auto;margin:0;}
 .pdc a.btn{display:inline-block;box-sizing:border-box;background:#333240;color:#f7f7f5!important;text-decoration:none!important;text-align:center;font-size:16px;letter-spacing:1.5px;line-height:24px;padding:14px 36px;border-radius:9999px;}
 .pdc a.btn:hover{background:#1c1b1b;}
@@ -56,6 +56,9 @@ CSS='''.Grid-row-wrapper{width:100%!important;max-width:none!important;padding:0
 .pdc.lt h1 .k,.pdc.lt h2,.pdc.lt h3,.pdc.lt p,.pdc.lt a.btn,.pdc.lt .ep a.t,.pdc.lt a.x,.pdc.lt .pl a{letter-spacing:.2px;}
 .pdc.lt h2{font-size:28px;}
 .pdc a:focus-visible{outline:2px solid #3f7a48;outline-offset:3px;}
+@media (max-width:960px){.pdc .in{padding:0 48px;}
+.pdc .hero .im,.pdc .sd{margin-right:36px;}
+.pdc .sd{flex-basis:220px;} }
 @media (max-width:768px){.pdc .in{padding:0 24px;}
 .pdc .hero{padding:24px 0 44px;}
 .pdc .hero .in,.pdc .new .in,.pdc .un,.pdc .of .in{display:block;}
