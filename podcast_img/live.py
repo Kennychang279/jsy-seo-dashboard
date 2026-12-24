@@ -6,7 +6,8 @@ CSS='''.Grid-row-wrapper{width:100%!important;max-width:none!important;padding:0
 .pdc h1,.pdc h2,.pdc h3,.pdc p{padding:0!important;}
 .pdc a.btn{border-radius:9999px!important;border:0!important;}
 .pdc .new{position:relative;}
-.pdc .an{position:absolute;top:-56px;left:0;width:1px;height:1px;}
+.pdc .an{position:absolute;top:-160px;left:0;width:1px;height:1px;}
+@media (max-width:1199px){.pdc .an{top:-56px;} }
 .pdc{font-family:'Zapf Humanist','Noto Serif TC','Songti TC','STSongti-TC-Regular','PMingLiU',serif;color:#1c1b1b;font-size:15px;line-height:2;background:#f7f7f5;text-align:left;}
 .pdc h1,.pdc h2,.pdc h3,.pdc p,.pdc a,.pdc span{font-family:'Zapf Humanist','Noto Serif TC','Songti TC','STSongti-TC-Regular','PMingLiU',serif!important;}
 .pdc .in{max-width:1080px;margin:0 auto;padding:0 40px;box-sizing:border-box;}
