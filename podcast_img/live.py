@@ -1,7 +1,13 @@
 import json,html
 PL='PLy3tHh4jqcMRe5XBHuHlr4GJH7c70bWPL'
 IMG='__IMG__'
-CSS='''.pdc{font-family:'Zapf Humanist','Noto Serif TC','Songti TC','STSongti-TC-Regular','PMingLiU',serif;color:#1c1b1b;font-size:15px;line-height:2;background:#f7f7f5;text-align:left;}
+CSS='''.Grid-row-wrapper{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;}
+.Grid-row-wrapper .Grid-row,.Grid-row-wrapper .Grid-item,.Grid-row-wrapper .Grid-item-content{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;}
+.pdc h1,.pdc h2,.pdc h3,.pdc p{padding:0!important;}
+.pdc a.btn{border-radius:9999px!important;border:0!important;}
+.pdc .new{position:relative;}
+.pdc .an{position:absolute;top:-56px;left:0;width:1px;height:1px;}
+.pdc{font-family:'Zapf Humanist','Noto Serif TC','Songti TC','STSongti-TC-Regular','PMingLiU',serif;color:#1c1b1b;font-size:15px;line-height:2;background:#f7f7f5;text-align:left;}
 .pdc h1,.pdc h2,.pdc h3,.pdc p,.pdc a,.pdc span{font-family:'Zapf Humanist','Noto Serif TC','Songti TC','STSongti-TC-Regular','PMingLiU',serif!important;}
 .pdc .in{max-width:1080px;margin:0 auto;padding:0 40px;box-sizing:border-box;}
 .pdc p{margin:0;font-size:15px;line-height:2;letter-spacing:1px;color:#383838;text-align:left;}
@@ -39,14 +45,14 @@ CSS='''.pdc{font-family:'Zapf Humanist','Noto Serif TC','Songti TC','STSongti-TC
 .pdc .ep .e{flex:0 0 74px;font-size:14px;line-height:28px;color:#5f5e5a;}
 .pdc .ep .c{flex:1 1 0;min-width:0;}
 .pdc .ep a.t{display:block;color:#1c1b1b!important;text-decoration:none!important;font-size:17px;line-height:28px;letter-spacing:.8px;}
-.pdc .ep a.x{display:inline-block;color:#3f7a48!important;font-size:14px;line-height:22px;letter-spacing:.5px;padding:4px 0;text-decoration:underline!important;}
+.pdc a.x{display:inline-block;color:#3f7a48!important;font-size:14px;line-height:22px;letter-spacing:.5px;padding:4px 0;text-decoration:underline!important;}
 .pdc .ep .d{flex:0 0 auto;margin-left:18px;font-size:14px;line-height:28px;color:#5f5e5a;}
 .pdc .of{background:#fdf3ea;padding:54px 0;}
 .pdc .of .in{display:flex;align-items:center;justify-content:space-between;}
 .pdc .of .o1{flex:1 1 0;min-width:0;margin-right:56px;}
 .pdc .of h2{margin-bottom:8px;}
 .pdc.lt h1{font-size:38px;letter-spacing:.5px;}
-.pdc.lt h1 .k,.pdc.lt h2,.pdc.lt h3,.pdc.lt p,.pdc.lt a.btn,.pdc.lt .ep a.t,.pdc.lt .ep a.x,.pdc.lt .pl a{letter-spacing:.2px;}
+.pdc.lt h1 .k,.pdc.lt h2,.pdc.lt h3,.pdc.lt p,.pdc.lt a.btn,.pdc.lt .ep a.t,.pdc.lt a.x,.pdc.lt .pl a{letter-spacing:.2px;}
 .pdc.lt h2{font-size:28px;}
 .pdc a:focus-visible{outline:2px solid #3f7a48;outline-offset:3px;}
 @media (max-width:768px){.pdc .in{padding:0 24px;}
@@ -131,6 +137,8 @@ def fx(o,l):
     return o
 # 中文字體會把彎引號撐成全形，拉丁語系改用直引號與 »«
 for l in ('en','th','id','de','fr'): T[l]=fx(T[l],l)
+NP={'zh-hant': ('新節目上架後會自動排在最前面。', '到 YouTube 看全部節目'), 'en': ('New episodes appear here first, automatically.', 'See all episodes on YouTube'), 'ja': ('新しい回は自動的に先頭に表示されます。', 'YouTubeで全エピソードを見る'), 'ko': ('새 에피소드는 자동으로 맨 앞에 표시됩니다.', 'YouTube에서 전체 에피소드 보기'), 'th': ('ตอนใหม่จะขึ้นเป็นอันดับแรกโดยอัตโนมัติ', 'ดูทุกตอนบน YouTube'), 'id': ('Episode baru otomatis muncul paling depan.', 'Lihat semua episode di YouTube'), 'de': ('Neue Folgen erscheinen automatisch an erster Stelle.', 'Alle Folgen auf YouTube ansehen'), 'fr': ('Les nouveaux épisodes apparaissent automatiquement en premier.', 'Voir tous les épisodes sur YouTube')}
+for l in T: T[l]['newp'],T[l]['all']=NP[l]
 e=lambda s:html.escape(s,quote=True)
 def page(l,img=IMG):
     t=T[l];pre='' if l=='zh-hant' else '/'+l
@@ -139,7 +147,7 @@ def page(l,img=IMG):
     q=' q' if l in('zh-hant','ja','ko') else ''
     H+=f'<div class="hero"><div class="in"><div class="im"><img src="{img}" alt="{e(t["alt"])}" width="647" height="900"></div><div class="tx"><h1><span class="k">{e(t["k"])}</span><span class="n{q}">{e(t["n"])}</span></h1><p>{e(t["i"])}</p>'
     H+=a('class="btn" ',f'{pre}/pages/podcast#latest',t['play'],False)+f'<p class="pt">{e(t["plat"])}</p><div class="pl">'+''.join(a('',u,n) for n,u in P)+'</div></div></div></div>'
-    H+=f'<div class="new" id="latest"><div class="in"><div class="sd"><h2>{e(t["new"])}</h2><p>{e(t["newp"])}</p></div><div class="mn"><div class="vd"><iframe src="https://www.youtube.com/embed/videoseries?list={PL}" title="{e(t["n"])}" width="560" height="315" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></div>'
+    H+=f'<div class="new"><div class="an" id="latest"></div><div class="in"><div class="sd"><h2>{e(t["new"])}</h2><p>{e(t["newp"])}</p>'+a('class="x" ',P[2][1],t['all'])+f'</div><div class="mn"><div class="vd"><iframe src="https://www.youtube.com/embed/videoseries?list={PL}" title="{e(t["n"])}" width="560" height="315" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></div>'
     H+=f'<div class="st"><div class="in"><h2>{e(t["start"])}</h2>'
     for (ti,ds,eps,lk),es in zip(t['u'],E):
         H+=f'<div class="un"><div class="sd"><h3>{e(ti)}</h3><p>{e(ds)}</p></div><div class="mn">'
