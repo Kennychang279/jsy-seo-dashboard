@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-24",
+      "area": "部落格",
+      "item": "高山茶文章連到選購頁的錨文字改為「高山茶推薦」",
+      "detail": "/blog/posts/mountaintea-meaning 繁中連到 /pages/alpine-tea 的錨文字「高山烏龍茶推薦：四大茶區比較」改為「高山茶推薦：四大茶區比較」；網址、其他內容與語言未動（維剛同意）。「高山茶」主頁維持此文章。備份後台 IndexedDB post_<id>_20261224"
+    },
+    {
+      "date": "2026-12-24",
       "area": "多語系圖片",
       "item": "7 種外語的中文壓字 Banner／圖片換成各語言版",
       "detail": "英、日、韓、泰、印尼、德、法：/pages/aboutus（12/23）、首頁、約 100 個一般頁面、部落格 118 篇（文末會員購物金 Banner，另 20 篇內文圖）。中文版、文字、網址、SEO 標題未改。/pages/taiwanteatravel 互動地圖存檔時被 Shopline 刪掉，8 語改為地圖連結"
