@@ -146,16 +146,16 @@ def page(l,img=IMG):
     a=lambda c,u,x,ext=True:f'<a {c}href="{e(u)}"'+(' target="_blank" rel="noopener"' if ext else '')+f'>{e(x)}</a>'
     H=f'<style>{CSS}</style>\n<div class="pdc{"" if l in("zh-hant","ja") else " lt"}">'
     q=' q' if l in('zh-hant','ja','ko') else ''
-    H+=f'<div class="hero"><div class="in"><div class="im"><img src="{img}" alt="{e(t["alt"])}" width="647" height="900"></div><div class="tx"><h1><span class="k">{e(t["k"])}</span><span class="n{q}">{e(t["n"])}</span></h1><p>{e(t["i"])}</p>'
+    H+=f'<div class="hero"><div class="in"><div class="im"><img src="{img}" alt="{e(t["alt"])}" width="647" height="900"></div><div class="tx"><h1><span class="k">{e(t["k"])}</span> <span class="n{q}">{e(t["n"])}</span></h1><p>{e(t["i"])}</p>'
     H+=a('class="btn" ',f'{pre}/pages/podcast#latest',t['play'],False)+f'<p class="pt">{e(t["plat"])}</p><div class="pl">'+''.join(a('',u,n) for n,u in P)+'</div></div></div></div>'
     H+=f'<div class="new"><div class="an" id="latest"></div><div class="in"><div class="sd"><h2>{e(t["new"])}</h2><p>{e(t["newp"])}</p>'+a('class="x" ',P[2][1],t['all'])+f'</div><div class="mn"><div class="vd"><iframe src="https://www.youtube.com/embed/videoseries?list={PL}" title="{e(t["n"])}" width="560" height="315" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></div>'
     H+=f'<div class="st"><div class="in"><h2>{e(t["start"])}</h2>'
     for (ti,ds,eps,lk),es in zip(t['u'],E):
         H+=f'<div class="un"><div class="sd"><h3>{e(ti)}</h3><p>{e(ds)}</p></div><div class="mn">'
         for n,x in zip(eps,es):
-            H+=f'<div class="ep"><span class="e">{x[0]}</span><div class="c">'+a('class="t" ',f'https://www.youtube.com/watch?v={x[2]}&list={PL}',n)+(a('class="x" ',x[3],t['more']+lk,False) if len(x)>3 and lk else '')+f'</div><span class="d">{x[1]}</span></div>'
+            H+=f'<div class="ep"><span class="e">{x[0]}</span><div class="c">'+a('class="t" ',f'https://www.youtube.com/watch?v={x[2]}&list={PL}',n)+(a('class="x" ',pre+x[3],t['more']+lk,False) if len(x)>3 and lk else '')+f'</div><span class="d">{x[1]}</span></div>'
         H+='</div></div>'
-    H+=f'</div></div><div class="of"><div class="in"><div class="o1"><h2>{e(t["of"])}</h2><p>{e(t["ofp"])}</p></div>'+a('class="btn" ','/products',t['shop'],False)+'</div></div></div>'
+    H+=f'</div></div><div class="of"><div class="in"><div class="o1"><h2>{e(t["of"])}</h2><p>{e(t["ofp"])}</p></div>'+a('class="btn" ',pre+'/products',t['shop'],False)+'</div></div></div>'
     return H
 if __name__=='__main__':
     json.dump({l:{'c':page(l),'st':T[l]['st'],'sd':T[l]['sd']} for l in T},open('/home/user/repo/podcast_img/content.json','w'),ensure_ascii=False)
