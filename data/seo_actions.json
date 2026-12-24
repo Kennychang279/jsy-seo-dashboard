@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T08:55+08:00",
+ "updated": "2026-12-24T16:45+08:00",
  "days": [
   {
    "date": "2026-12-16",
@@ -929,7 +929,8 @@
      "keyword": "白茶",
      "issue": "此文近 28 天點擊 554→203、排名 4.50→5.16（今天掉最多的頁）。「白茶」週曝光 5,673、平均 6.44 名、點擊 30（4–15 名機會字第 2）。茶名本身屬購買型查詢，主頁應是 /pages/tea-type-white-tea（12/18 改版，觀察期內不動該頁）；本文近期沒有改動，只新增一條指向主頁的連結、不改原文。",
      "change": "只改 v2 的 zh-hant：在文章最後一段（FAQ 之前；若無 FAQ 則放文末）新增一段，不改原文：<p>想直接挑選白茶，請看<a href=\"https://www.jsy-tea.com/pages/tea-type-white-tea\">白茶推薦｜京盛宇白茶茶款</a>。</p>（先讀後台現況：內文已有連到 /pages/tea-type-white-tea 的連結就跳過並回報；連結用不帶 /zh-hant/ 的網址；PUT 前備份整篇 v2；標題與 SEO 不動。）",
-     "status": "planned_auto"
+     "status": "skipped",
+     "result": "12/24 16:33 讀後台 v2（post 681）：zh-hant 內文已有連到 https://www.jsy-tea.com/pages/tea-type-white-tea 的連結（「白茶系列：白毛猴、大慢種、梨山白茶」，位於「京盛宇精選白茶」段），依項目說明跳過不改、不送索引；已備份 localStorage jsy_bk_post_681_2026-12-24。"
     },
     {
      "what": "整理送索引清單：移除沒改的網址、今天與昨天改過的排最前",
@@ -1007,7 +1008,7 @@
      "note": "近 28 天曝光 1,495、點擊 37、平均 5.93 名；品牌字應在第 1 名附近。只查原因，不修改。"
     }
    ],
-   "progress": ""
+   "progress": "12/24 16:33 下午執行：自動 2 項中 1 項早上已完成（整理送索引清單），白茶功效文章原本就有連到白茶推薦頁，跳過不改；失敗 0 項。Search Console 第 3 天要求重新登入 Google，依規則未登入，送索引 0 個（待送最前面：/blog/posts/tieguanyin、/blog/posts/lishan-tea），6 項 lookups 仍 pending。提案 20261222-1 仍待確認。Shopline 後台登入正常。"
   }
  ]
 }
