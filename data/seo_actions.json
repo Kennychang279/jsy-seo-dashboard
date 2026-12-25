@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T08:55+08:00",
+ "updated": "2026-12-25T17:56+08:00",
  "days": [
   {
    "date": "2026-12-16",
@@ -1109,7 +1109,8 @@
      "keyword": "四季春",
      "issue": "「四季春」本週 9.15 名、上週 7.96、基準 7.6（退步超過 1 名）；指定主頁 /blog/posts/si-ji-chun-tea 74%、/pages/lightly-roasted-shiji-oolong 20%（已有連結）、/pages/si-ji-chun 4%（15.79 名）。文章 12/8 改版已滿 2 週，只由分到曝光的茶頁新增一條指向主頁的連結。",
      "change": "只改 /pages/si-ji-chun 的 zh-hant 文字項目：在介紹茶款的第一個文字區塊結尾新增一句，不改原文：<p>想多認識四季春的產地、風味與和金萱的差別，請看<a href=\"https://www.jsy-tea.com/blog/posts/si-ji-chun-tea\">四季春是什麼茶？</a>。</p>（先讀後台現況：已有連到該文章的連結就跳過並回報、不送索引；PUT 前備份 rows 與 SEO 到 localStorage。）",
-     "status": "planned_auto"
+     "status": "skipped",
+     "result": "12/25 17:55 讀後台（page 61c4230550ef96157e619216）：zh-hant「京盛宇的不知春」介紹段與「延伸閱讀」段都已有連到 https://www.jsy-tea.com/blog/posts/si-ji-chun-tea 的連結，依項目說明跳過不改、不送索引。"
     },
     {
      "what": "高山茶文章加連到高山茶推薦頁的內部連結",
@@ -1117,7 +1118,8 @@
      "keyword": "高山烏龍茶",
      "issue": "「高山烏龍茶」本週 7.78 名（cannibalization）：指定主頁 /pages/alpine-tea 只分到 16% 曝光、11.11 名；文章 /blog/posts/mountaintea-meaning 40%、/ja/categories/highmoutain-tea 31%。這組是刻意分工（cannibal_ok），但購買型查詢應由主頁承接；/pages/alpine-tea 12/10 改版已滿 2 週，只在文章新增一條指向主頁的連結、不改原文。",
      "change": "只改 v2 的 zh-hant：在文章最後一段（FAQ 之前；若無 FAQ 則放文末）新增一段，不改原文：<p>想直接挑選高山烏龍茶，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山烏龍茶推薦｜梨山、大禹嶺、阿里山茶區比較</a>。</p>（先讀後台現況：內文已有連到 /pages/alpine-tea 的連結就跳過並回報、不送索引；連結用不帶 /zh-hant/ 的網址；PUT 前備份整篇 v2；標題與 SEO 不動。）",
-     "status": "planned_auto"
+     "status": "skipped",
+     "result": "12/25 17:55 讀後台 v2（post 5c757b9cac484236a6eadbb8346a8ed0）：zh-hant 內文已有連到 https://www.jsy-tea.com/pages/alpine-tea 的連結（「高山茶推薦：四大茶區比較」），依項目說明跳過不改、不送索引；標題與 SEO 未動。"
     },
     {
      "what": "整理送索引清單：今天要改的與 12/23 改過還沒送的排最前",
@@ -1204,7 +1206,7 @@
      "note": "4–15 名機會字：近 28 天曝光 1,875、點擊 6、平均 8.02 名。查清楚主頁後再決定加內部連結或提案。只查原因，不修改。"
     }
    ],
-   "progress": ""
+   "progress": "12/25 17:55 下午執行：自動 2 項內部連結（四季春茶頁、高山茶文章）都原本就有指向主頁的連結，跳過不改；整理送索引清單早上已完成；失敗 0 項。Search Console 第 4 天要求重新登入 Google，依規則未登入，送索引 0 個（待送最前面：/blog/posts/tieguanyin、/blog/posts/lishan-tea），7 項 lookups 仍 pending。提案 20261222-1 仍待確認。Shopline 後台登入正常。"
   }
  ]
 }
