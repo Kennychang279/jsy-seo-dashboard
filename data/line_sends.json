@@ -4,6 +4,16 @@
  "daily": {},
  "campaigns": [
   {
+   "utm": "1222",
+   "date": "2026-12-22",
+   "name": "1222 聖誕交換禮物 隨行包巡禮 17:30",
+   "sent": 18276,
+   "opens": 4235,
+   "clicks": 83,
+   "unique_clicks": 67,
+   "maac_revenue": 0
+  },
+  {
    "utm": "1219",
    "date": "2026-12-19",
    "name": "1219 購物金回饋最高17%",
@@ -314,7 +324,7 @@
    "maac_revenue": 13388
   }
  ],
- "campaigns_source": "漸強 MAAC（MCP，2026-12-21 讀取）",
+ "campaigns_source": "漸強 MAAC（MCP，2026-12-28 讀取）",
  "followers": {
   "date": "2026-12-17",
   "followers": 32137,
