@@ -3,6 +3,18 @@
   "entries": [
     {
       "date": "2026-12-28",
+      "area": "SEO",
+      "item": "冷泡茶頁中文 SEO 標題改為購買導向",
+      "detail": "/pages/cold-brew-tea：「冷泡茶推薦｜冷泡茶怎麼泡、比例與適合冷泡的茶葉茶包｜京盛宇 Jing Sheng Yu」→「冷泡茶推薦｜100% 台灣原葉冷泡茶包與茶葉選購｜京盛宇」；茶頁接購買、文章接泡法，今天起觀察兩週（維剛同意）"
+    },
+    {
+      "date": "2026-12-28",
+      "area": "頁面",
+      "item": "關閉首頁與 25 個頁面的 noindex 選項（預防）",
+      "detail": "首頁、store-info、founder-article、payment-shipping、career-tea-barista、oversea-shipping、12th/15th/16th/17th-anniversary、tea-bar、festival-set、fushoushan-oolong-tea、jsy-831、jsy-bleubook、large-can、si-ji-chun、lishan-oolong、lightly-roasted-alishan-oolong、lightly-roasted-dongding-oolong、jsy-citizenm、cold-brew-tea、midnight-chamuro、product-insurance、new-year-gift-set、jsy-memory。前台原本就沒輸出 noindex；其他欄位已讀回確認未變（維剛同意）。備份 IndexedDB page_<slug>_20261228_noindex_orig"
+    },
+    {
+      "date": "2026-12-28",
       "area": "儀表板",
       "item": "LINE 推播數據更新：新增 1 次推播、更新 2 次",
       "detail": "依維剛指示，每週改為順便更新近 14 天推播的成效；這次更新 12/14 與 12/19 兩筆。"
