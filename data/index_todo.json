@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29 12:09",
- "checked": 275,
+ "generated": "2026-12-30 00:57",
+ "checked": 279,
  "todo": [
   {
    "url": "https://www.jsy-tea.com/products/canned-tea-set08",
@@ -75,35 +75,11 @@
    "queue": true
   },
   {
-   "url": "https://www.jsy-tea.com/ko/blog/posts/japanese-tea-benefit",
-   "path": "/ko/blog/posts/japanese-tea-benefit",
-   "reason": "手動加入的待送網址",
-   "last_crawl": "2026-11-18",
-   "lastmod": "2023-03-03",
-   "queue": true
-  },
-  {
    "url": "https://www.jsy-tea.com/en/blog/posts/corporate-gift",
    "path": "/en/blog/posts/corporate-gift",
    "reason": "手動加入的待送網址",
    "last_crawl": "2026-12-17",
    "lastmod": "2026-05-05",
-   "queue": true
-  },
-  {
-   "url": "https://www.jsy-tea.com/ko/blog/posts/taiwan-wuyi-tea",
-   "path": "/ko/blog/posts/taiwan-wuyi-tea",
-   "reason": "手動加入的待送網址",
-   "last_crawl": "2026-12-17",
-   "lastmod": "2026-08-28",
-   "queue": true
-  },
-  {
-   "url": "https://www.jsy-tea.com/ko/blog/posts/taiwan-tea",
-   "path": "/ko/blog/posts/taiwan-tea",
-   "reason": "手動加入的待送網址",
-   "last_crawl": "2026-12-17",
-   "lastmod": "2025-01-15",
    "queue": true
   },
   {
@@ -334,7 +310,7 @@
    "url": "https://www.jsy-tea.com/de/blog/posts/taiwan-tea",
    "path": "/de/blog/posts/taiwan-tea",
    "reason": "未收錄：這是重複網頁；Google 選擇的標準網頁和使用者的選擇不同",
-   "last_crawl": "2026-12-26",
+   "last_crawl": "2026-12-29",
    "lastmod": null,
    "queue": true
   },
@@ -342,7 +318,7 @@
    "url": "https://www.jsy-tea.com/fr/blog/posts/taiwan-tea",
    "path": "/fr/blog/posts/taiwan-tea",
    "reason": "未收錄：這是重複網頁；Google 選擇的標準網頁和使用者的選擇不同",
-   "last_crawl": "2026-12-25",
+   "last_crawl": "2026-12-29",
    "lastmod": null,
    "queue": true
   },
@@ -403,14 +379,6 @@
    "queue": false
   },
   {
-   "url": "https://www.jsy-tea.com/en/categories/loose-tea",
-   "path": "/en/categories/loose-tea",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
-   "last_crawl": "2026-12-26",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
    "url": "https://www.jsy-tea.com/en/categories/large-can-100-200g",
    "path": "/en/categories/large-can-100-200g",
    "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
@@ -435,14 +403,6 @@
    "queue": false
   },
   {
-   "url": "https://www.jsy-tea.com/en/categories/new-arrival",
-   "path": "/en/categories/new-arrival",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-16",
-   "last_crawl": "2026-12-16",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
    "url": "https://www.jsy-tea.com/en/categories/scented-tea",
    "path": "/en/categories/scented-tea",
    "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
@@ -461,14 +421,6 @@
   {
    "url": "https://www.jsy-tea.com/en/categories/tea-loose-leafs-fresh",
    "path": "/en/categories/tea-loose-leafs-fresh",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
-   "last_crawl": "2026-12-25",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/en/products/assorted-tea-bags-wooden-gift-box",
-   "path": "/en/products/assorted-tea-bags-wooden-gift-box",
    "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
    "last_crawl": "2026-12-25",
    "lastmod": "2026-12-28",
@@ -515,30 +467,6 @@
    "queue": false
   },
   {
-   "url": "https://www.jsy-tea.com/en/products/5pcs-carry-pack",
-   "path": "/en/products/5pcs-carry-pack",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
-   "last_crawl": "2026-12-26",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/en/products/perfect-blessing-teabags-2027-limited",
-   "path": "/en/products/perfect-blessing-teabags-2027-limited",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-18",
-   "last_crawl": "2026-12-18",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/en/products/tranquility-5pcs-carry-pack",
-   "path": "/en/products/tranquility-5pcs-carry-pack",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
-   "last_crawl": "2026-12-26",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
    "url": "https://www.jsy-tea.com/en/products/joy-5pcs-carry-pack",
    "path": "/en/products/joy-5pcs-carry-pack",
    "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
@@ -555,50 +483,10 @@
    "queue": false
   },
   {
-   "url": "https://www.jsy-tea.com/en/products/osmanthus-oolong-tea-bag",
-   "path": "/en/products/osmanthus-oolong-tea-bag",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
-   "last_crawl": "2026-12-25",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/en/products/healing-tea-bag",
-   "path": "/en/products/healing-tea-bag",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-24",
-   "last_crawl": "2026-12-24",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/en/products/joy-tea-bag",
-   "path": "/en/products/joy-tea-bag",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
-   "last_crawl": "2026-12-25",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/en/products/burnt-cream-set",
-   "path": "/en/products/burnt-cream-set",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
-   "last_crawl": "2026-12-25",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
    "url": "https://www.jsy-tea.com/en/products/alishan-jingsyuan-300g",
    "path": "/en/products/alishan-jingsyuan-300g",
    "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-27",
    "last_crawl": "2026-12-27",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/en/products/fushoushan-oolong-large-can",
-   "path": "/en/products/fushoushan-oolong-large-can",
-   "reason": "未收錄：已檢索 - 目前尚未建立索引",
-   "last_crawl": "2026-08-21",
    "lastmod": "2026-12-28",
    "queue": false
   },
@@ -635,14 +523,6 @@
    "queue": false
   },
   {
-   "url": "https://www.jsy-tea.com/ja/categories/monthly-campaigns",
-   "path": "/ja/categories/monthly-campaigns",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-16",
-   "last_crawl": "2026-12-16",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
    "url": "https://www.jsy-tea.com/ja/categories/hot-sale-tea",
    "path": "/ja/categories/hot-sale-tea",
    "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
@@ -663,22 +543,6 @@
    "path": "/ja/categories/tea-type-white-tea",
    "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-24",
    "last_crawl": "2026-12-24",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/ja/categories/caffeine-free-tea-selection",
-   "path": "/ja/categories/caffeine-free-tea-selection",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
-   "last_crawl": "2026-12-26",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/ja/categories/loose-tea",
-   "path": "/ja/categories/loose-tea",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
-   "last_crawl": "2026-12-26",
    "lastmod": "2026-12-28",
    "queue": false
   },
@@ -723,10 +587,10 @@
    "queue": false
   },
   {
-   "url": "https://www.jsy-tea.com/ja/products/assorted-tea-bags-wooden-gift-box",
-   "path": "/ja/products/assorted-tea-bags-wooden-gift-box",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-27",
-   "last_crawl": "2026-12-27",
+   "url": "https://www.jsy-tea.com/ja/categories/limited-sale",
+   "path": "/ja/categories/limited-sale",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
+   "last_crawl": "2026-12-26",
    "lastmod": "2026-12-28",
    "queue": false
   },
@@ -811,46 +675,6 @@
    "queue": false
   },
   {
-   "url": "https://www.jsy-tea.com/ja/products/osmanthus-oolong-tea-bag",
-   "path": "/ja/products/osmanthus-oolong-tea-bag",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
-   "last_crawl": "2026-12-25",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/ja/products/healing-tea-bag",
-   "path": "/ja/products/healing-tea-bag",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
-   "last_crawl": "2026-12-25",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/ja/products/joy-tea-bag",
-   "path": "/ja/products/joy-tea-bag",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
-   "last_crawl": "2026-12-25",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/ja/products/soothing-tea-bag",
-   "path": "/ja/products/soothing-tea-bag",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-26",
-   "last_crawl": "2026-12-26",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
-   "url": "https://www.jsy-tea.com/ja/products/burnt-cream-set",
-   "path": "/ja/products/burnt-cream-set",
-   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
-   "last_crawl": "2026-12-25",
-   "lastmod": "2026-12-28",
-   "queue": false
-  },
-  {
    "url": "https://www.jsy-tea.com/ja/products/alishan-jingsyuan-300g",
    "path": "/ja/products/alishan-jingsyuan-300g",
    "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-24",
@@ -913,9 +737,126 @@
    "last_crawl": "2026-12-27",
    "lastmod": "2026-12-28",
    "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/da-man-zhong-white-tea",
+   "path": "/ko/categories/da-man-zhong-white-tea",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-27",
+   "last_crawl": "2026-12-27",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/6-type-of-tea",
+   "path": "/ko/categories/6-type-of-tea",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-16",
+   "last_crawl": "2026-12-16",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/monthly-campaigns",
+   "path": "/ko/categories/monthly-campaigns",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-16",
+   "last_crawl": "2026-12-16",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/hot-sale-tea",
+   "path": "/ko/categories/hot-sale-tea",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
+   "last_crawl": "2026-12-25",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/limited-fushoushan-oolong",
+   "path": "/ko/categories/limited-fushoushan-oolong",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-24",
+   "last_crawl": "2026-12-24",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/sustainable-package",
+   "path": "/ko/categories/sustainable-package",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-19",
+   "last_crawl": "2026-12-19",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/tea-type-white-tea",
+   "path": "/ko/categories/tea-type-white-tea",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-11-11",
+   "last_crawl": "2026-11-11",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/loose-tea",
+   "path": "/ko/categories/loose-tea",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-24",
+   "last_crawl": "2026-12-24",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/large-can-100-200g",
+   "path": "/ko/categories/large-can-100-200g",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-24",
+   "last_crawl": "2026-12-24",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/alpine-tea",
+   "path": "/ko/categories/alpine-tea",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-25",
+   "last_crawl": "2026-12-25",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/new-arrival",
+   "path": "/ko/categories/new-arrival",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-22",
+   "last_crawl": "2026-12-22",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/scented-tea",
+   "path": "/ko/categories/scented-tea",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-24",
+   "last_crawl": "2026-12-24",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/limited-sale",
+   "path": "/ko/categories/limited-sale",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-19",
+   "last_crawl": "2026-12-19",
+   "lastmod": "2026-12-28",
+   "queue": false
+  },
+  {
+   "url": "https://www.jsy-tea.com/ko/categories/tea-loose-leafs-fresh",
+   "path": "/ko/categories/tea-loose-leafs-fresh",
+   "reason": "已更新（2026-12-28）但 Google 上次讀取是 2026-12-24",
+   "last_crawl": "2026-12-24",
+   "lastmod": "2026-12-28",
+   "queue": false
   }
  ],
  "recent_requests": [
+  {
+   "date": "2026-12-29",
+   "url": "https://www.jsy-tea.com/blog/posts/scenting-tea",
+   "result": "QUOTA"
+  },
   {
    "date": "2026-12-21",
    "url": "https://www.jsy-tea.com/pages/lishan-oolong",
