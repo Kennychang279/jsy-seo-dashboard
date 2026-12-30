@@ -697,11 +697,12 @@ function draw(n){n=+n;const to=last,from=dd(last,-(n-1)),pto=dd(from,-1),pfrom=d
   el('adHint').textContent=`${from} ～ ${to}（對照前 ${n} 天 ${pfrom} ～ ${pto}）・廣告資料更新於 ${A.updated.replace('T',' ').slice(0,16)}`;
   const chg=(a,b)=>b?`<span class="tag ${a>=b?'t-grn':'t-red'}">${a>=b?'+':''}${Math.round((a-b)/b*100)}%</span>`:'';
   const card=(t,x,y)=>`<div class="card kpi"><div class="top"><span>${t}</span></div><div class="big">${nt(x.s)}<small>花費</small> ${chg(x.s,y.s)}</div>
-   <div class="row"><div>官網實際訂單<b>${fm(x.o)}</b></div><div>實際營收<b>${nt(x.r)}</b></div><div>實際 ROAS<b>${ro(x.r,x.s)}</b></div></div>
-   <div class="types"><span>平台回報購買 <b>${fm(x.p)}</b></span><span>平台 ROAS <b>${ro(x.v,x.s)}</b></span><span>點擊 <b>${fm(x.c)}</b></span><span>前期實際 ROAS <b>${ro(y.r,y.s)}</b></span></div></div>`;
+   <div class="row"><div>平台回報購買<b>${fm(x.p)}</b></div><div>平台回報營收<b>${nt(x.v)}</b></div><div>平台 ROAS<b>${ro(x.v,x.s)}</b></div></div>
+   <div class="types"><span>前期平台 ROAS <b>${ro(y.v,y.s)}</b></span><span>點擊 <b>${fm(x.c)}</b></span></div>
+   <div class="types"><span>官網實際訂單 <b>${fm(x.o)}</b></span><span>實際營收 <b>${nt(x.r)}</b></span><span>實際 ROAS <b>${ro(x.r,x.s)}</b></span><span>前期實際 ROAS <b>${ro(y.r,y.s)}</b></span></div></div>`;
   const T=k=>({s:c.meta[k]+c.google[k]}),tot={},totp={};['s','i','c','p','v','o','r'].forEach(k=>{tot[k]=c.meta[k]+c.google[k];totp[k]=p.meta[k]+p.google[k]});
   el('adKpis').innerHTML=card('📢 廣告合計',tot,totp)+card('📢 '+PN.meta,c.meta,p.meta)+card('📢 '+PN.google,c.google,p.google);
-  el('adInsight').innerHTML=`近 ${n} 天廣告共花 <b>${nt(tot.s)}</b>，官網實際帶來 <b>${fm(tot.o)}</b> 筆訂單、<b>${nt(tot.r)}</b> 營收，實際 ROAS <b>${ro(tot.r,tot.s)}</b>（前期 ${ro(totp.r,totp.s)}）。Meta 實際 ROAS ${ro(c.meta.r,c.meta.s)}、Google ${ro(c.google.r,c.google.s)}。`;
+  el('adInsight').innerHTML=`近 ${n} 天廣告共花 <b>${nt(tot.s)}</b>，平台回報 <b>${nt(tot.v)}</b> 營收，平台 ROAS <b>${ro(tot.v,tot.s)}</b>（前期 ${ro(totp.v,totp.s)}）；Meta ${ro(c.meta.v,c.meta.s)}、Google ${ro(c.google.v,c.google.s)}。<br><small>官網實際（Shopline 訂單 UTM）：${fm(tot.o)} 筆、${nt(tot.r)} 營收，實際 ROAS ${ro(tot.r,tot.s)}（前期 ${ro(totp.r,totp.s)}）；Meta ${ro(c.meta.r,c.meta.s)}、Google ${ro(c.google.r,c.google.s)}。</small>`;
   // daily chart
   const days=[];for(let d=from;d<=to;d=dd(d,1))days.push(d);const sp={meta:{},google:{}},rv={};A.rows.forEach(r=>{sp[r[0]][r[1]]=(sp[r[0]][r[1]]||0)+r[3]});(SH?.rows||[]).forEach(r=>{if(plat(r[1],r[2]))rv[r[0]]=(rv[r[0]]||0)+r[5]-(r[7]||0)});
   window.__adc?.destroy();window.__adc=new Chart(el('adChart'),{type:'bar',data:{labels:days.map(d=>d.slice(5)),datasets:[{label:'Meta 花費',data:days.map(d=>Math.round(sp.meta[d]||0)),backgroundColor:'#5b7fbf',stack:'s'},{label:'Google 花費',data:days.map(d=>Math.round(sp.google[d]||0)),backgroundColor:'#d9a441',stack:'s'},{type:'line',label:'官網廣告訂單營收',data:days.map(d=>Math.round(rv[d]||0)),borderColor:'#3d5a45',pointRadius:2,tension:.3}]},options:{interaction:{mode:'index',intersect:false},scales:{y:{title:{display:true,text:'NT$'}}}}});
