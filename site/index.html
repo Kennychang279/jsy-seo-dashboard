@@ -696,8 +696,8 @@ function agg(from,to){const o={meta:{s:0,i:0,c:0,p:0,v:0,o:0,r:0},google:{s:0,i:
 function draw(n){n=+n;const to=last,from=dd(last,-(n-1)),pto=dd(from,-1),pfrom=dd(from,-n);const c=agg(from,to),p=agg(pfrom,pto);
   el('adHint').textContent=`${from} ～ ${to}（對照前 ${n} 天 ${pfrom} ～ ${pto}）・廣告資料更新於 ${A.updated.replace('T',' ').slice(0,16)}`;
   const chg=(a,b)=>b?`<span class="tag ${a>=b?'t-grn':'t-red'}">${a>=b?'+':''}${Math.round((a-b)/b*100)}%</span>`:'';
-  const card=(t,x,y)=>`<div class="card kpi"><div class="top"><span>${t}</span></div><div class="big">${nt(x.s)}<small>花費</small> ${chg(x.s,y.s)}</div>
-   <div class="row"><div>平台回報購買<b>${fm(x.p)}</b></div><div>平台回報營收<b>${nt(x.v)}</b></div><div>平台 ROAS<b>${ro(x.v,x.s)}</b></div></div>
+  const card=(t,x,y)=>`<div class="card kpi"><div class="top"><span>${t}</span></div><div class="big">${nt(x.v)}<small>平台回報營收</small> ${chg(x.v,y.v)}</div>
+   <div class="row"><div>平台回報購買<b>${fm(x.p)}</b></div><div>廣告花費<b>${nt(x.s)}</b></div><div>平台 ROAS<b>${ro(x.v,x.s)}</b></div></div>
    <div class="types"><span>前期平台 ROAS <b>${ro(y.v,y.s)}</b></span><span>點擊 <b>${fm(x.c)}</b></span></div>
    <div class="types"><span>官網實際訂單 <b>${fm(x.o)}</b></span><span>實際營收 <b>${nt(x.r)}</b></span><span>實際 ROAS <b>${ro(x.r,x.s)}</b></span><span>前期實際 ROAS <b>${ro(y.r,y.s)}</b></span></div></div>`;
   const T=k=>({s:c.meta[k]+c.google[k]}),tot={},totp={};['s','i','c','p','v','o','r'].forEach(k=>{tot[k]=c.meta[k]+c.google[k];totp[k]=p.meta[k]+p.google[k]});
