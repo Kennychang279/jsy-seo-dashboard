@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:50+08:00",
+ "updated": "2026-12-30 16:55",
  "days": [
   {
    "date": "2026-12-17",
@@ -2278,7 +2278,8 @@
      "keyword": "紫砂壺",
      "issue": "「紫砂壺」近 28 天曝光 2,083、7.98 名、點擊 7（4–15 名機會字）。12/29 後台查：主頁 /pages/yixing-clay-teapot 7.2 名，此文 11.1 名；補站內連結把權重導向主頁。",
      "change": "只改 v2 的 zh-hant：在文章最後一段（FAQ 之前；若無 FAQ 則放文末 Podcast／會員區塊前）新增一段，不改原文：<p>想直接挑選紫砂壺，請看<a href=\"https://www.jsy-tea.com/pages/yixing-clay-teapot\">京盛宇紫砂壺選購｜宜興紫砂壺推薦</a>。</p>（先讀後台現況：找不到這篇中文文章，或內文已有連到該網址的連結，就跳過並回報、不送索引；連結用不帶 /zh-hant/ 的網址；PUT 前備份整篇 v2；標題、SEO、開頭與內文段落都不動。）",
-     "status": "planned_auto"
+     "status": "skipped",
+     "result": "12/30 16:40 讀後台 v2（post 469ccf0fe6554c95a904eb05ccf22fc0）：zh-hant 內文已有連到 https://www.jsy-tea.com/pages/yixing-clay-teapot 的連結（「京盛宇堅持使用朱泥紫砂壺」段的圖片連結），依項目說明跳過不改、不送索引；已備份整篇 v2 到 localStorage。"
     },
     {
      "what": "茶壺特色文章加連到紫砂壺主頁的內部連結",
@@ -2286,7 +2287,8 @@
      "keyword": "紫砂壺",
      "issue": "同上；此文對「紫砂壺」曝光 192、12.0 名，12/29 lookup 建議兩篇茶壺文章都加連到主頁。",
      "change": "只改 v2 的 zh-hant：在文章最後一段（FAQ 之前；若無 FAQ 則放文末 Podcast／會員區塊前）新增一段，不改原文：<p>想直接挑選紫砂壺，請看<a href=\"https://www.jsy-tea.com/pages/yixing-clay-teapot\">京盛宇紫砂壺選購｜宜興紫砂壺推薦</a>。</p>（先讀後台現況：找不到這篇中文文章，或內文已有連到該網址的連結，就跳過並回報、不送索引；連結用不帶 /zh-hant/ 的網址；PUT 前備份整篇 v2；標題、SEO、開頭與內文段落都不動。）",
-     "status": "planned_auto"
+     "status": "skipped",
+     "result": "12/30 16:40 讀後台 v2（post 753cccf239434ab082b098ad82ade1e9）：zh-hant 內文已有 2 個連到 https://www.jsy-tea.com/pages/yixing-clay-teapot 的連結（文末「京盛宇紫砂壺」圖片與「探索京盛宇紫砂壺 →」按鈕），依項目說明跳過不改、不送索引；已備份整篇 v2 到 localStorage。"
     },
     {
      "what": "整理送索引清單：今天要改的 2 篇排最前，昨天改好還沒送的 3 篇緊接",
@@ -2318,7 +2320,7 @@
     }
    ],
    "lookups": [],
-   "progress": ""
+   "progress": "下午執行：2 項紫砂壺內部連結都因內文已有連到 /pages/yixing-clay-teapot 的連結而跳過（未改）；送索引 10 個成功，第 11 個 /ko/blog/posts/high-mountain-oolong-tea 遇到配額上限停止。提案 20261222-1、20261230-1 仍待確認。"
   }
  ]
 }
