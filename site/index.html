@@ -90,6 +90,7 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <button data-t="ta">📢 廣告成效</button>
   <button data-t="tu">🔗 UTM 成效</button>
   <button data-t="tl">💬 LINE 成效</button>
+  <button data-t="tp">👥 顧客輪廓</button>
   <button data-t="tb">📝 部落格</button>
   <button data-t="t2">📈 關鍵字排名追蹤</button>
   <button data-t="t3">🛠 改版追蹤</button>
@@ -170,6 +171,18 @@ footer{color:var(--mut);font-size:12px;margin-top:30px;text-align:center}
   <div class="grid g4" id="lnKpis" style="margin-top:14px"></div>
   <div class="card" style="margin-top:14px"><h3>每日 LINE 發送數 vs LINE 帶來的官網營收</h3><div class="hint">長條 = Shopline 實際訂單營收（utm_source = line，已排除取消，依類型堆疊）；折線 = 當天推播發出的訊息則數（漸強 MAAC 分眾廣播）</div><div style="height:280px;position:relative"><canvas id="lnChart"></canvas></div></div>
   <div class="card" style="margin-top:14px"><h3>各次推播與 LINE 入口的業績</h3><div class="hint">依 UTM 分組。「發送數、開封、點擊、MAAC 歸因營收」來自漸強 MAAC 分眾廣播報表（依推播名稱對到 UTM）；營收以 Shopline 實際訂單為準，MAAC 歸因營收僅供對照。每千則營收 = 營收 ÷ 發送數 × 1000。</div><div class="scroll" style="max-height:560px"><table id="lnTable"></table></div></div>
+</section>
+
+<section class="tab" id="tp">
+  <div class="card"><div class="tools" style="justify-content:space-between"><div class="hint" id="cpHint" style="margin:0"></div><div class="seg" id="cpRange"><button data-m="3">近 3 個月</button><button data-m="6">近半年</button><button data-m="12" class="on">近一年</button><button data-m="25">近兩年</button></div></div>
+  <div class="insight" id="cpInsight" style="margin-top:10px"></div></div>
+  <div class="grid g4" id="cpKpis" style="margin-top:14px"></div>
+  <div class="card" style="margin-top:14px"><h3>每月訂單：首購 vs 回購</h3><div class="hint">長條 = 訂單數（已排除取消）；折線 = 客單價。「首購」是這位顧客在資料期間（2024/12/30 起）的第一筆訂單，所以最初幾個月的首購會偏高。</div><div style="height:260px;position:relative"><canvas id="cpChart"></canvas></div></div>
+  <div class="grid g3" style="margin-top:14px" id="cpBlocks"></div>
+  <div class="card" style="margin-top:14px"><h3>熱銷商品</h3><div class="hint" id="cpProdHint"></div>
+    <div class="tools"><div class="seg" id="cpSort"><button data-k="2" class="on">依營收</button><button data-k="1">依數量</button><button data-k="3">依訂單數</button></div></div>
+    <div class="scroll" style="max-height:620px"><table id="cpProd"></table></div></div>
+  <div class="hint" style="margin-top:10px">資料來源：Shopline 後台「匯出訂單報表」，已排除取消訂單。頁面只放每月彙總數字，不含任何訂單編號或顧客個資；少於 3 筆的組別併入「其他」。</div>
 </section>
 
 <section class="tab" id="tb">
@@ -779,6 +792,44 @@ const areas=['全部',...new Set(E.map(x=>x.area))];const seg=document.getElemen
 const draw=()=>{const R=E.filter(x=>cur==='全部'||x.area===cur);document.getElementById('cgTable').innerHTML='<tr><th style="width:96px">日期</th><th style="width:72px">類別</th><th>修改內容</th></tr>'+R.map(x=>'<tr><td>'+x.date+'</td><td>'+e(x.area)+'</td><td><b>'+e(x.item)+'</b>'+(x.detail?'<div class="hint" style="margin:2px 0 0">'+e(x.detail)+'</div>':'')+'</td></tr>').join('')};
 seg.innerHTML=areas.map(a=>'<button data-a="'+e(a)+'"'+(a===cur?' class="on"':'')+'>'+e(a)+'</button>').join('');
 seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.a;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw();})();
+</script>
+<script>
+(async()=>{let P;try{P=await (await fetch('data/customer_profile.json?v='+Date.now())).json()}catch(e){P=null}
+const el=id=>document.getElementById(id);if(!P||!P.months){el('cpHint').textContent='顧客輪廓資料尚未產生';return}
+const fm=n=>Math.round(n||0).toLocaleString('en-US'),nt=n=>'NT$'+fm(n),pc=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+const e=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const MS=Object.keys(P.months).sort();
+const kpi=(t,v,sub)=>`<div class="card kpi"><div class="top"><span>${t}</span></div><div class="big">${v}</div><div class="hint" style="margin:0">${sub}</div></div>`;
+const add=(o,src)=>{Object.entries(src||{}).forEach(([k,[n,r]])=>{o[k]=o[k]||[0,0];o[k][0]+=n;o[k][1]+=r})};
+const ORDER={aov:['500 以下','500–999','1,000–1,999','2,000–2,999','3,000–4,999','5,000 以上'],tier:['一般會員','金萱','四季春','青心烏龍','鐵觀音']};
+function block(title,hint,o,key){let rows=Object.entries(o);const T=rows.reduce((a,[,v])=>a+v[0],0);if(!T)return`<div class="card"><h3>${title}</h3><div class="hint">${hint}</div><div class="hint">這個區間沒有資料</div></div>`;
+  if(ORDER[key])rows.sort((a,b)=>ORDER[key].indexOf(a[0])-ORDER[key].indexOf(b[0]));else rows.sort((a,b)=>(a[0]==='其他')-(b[0]==='其他')||b[1][0]-a[1][0]);
+  return`<div class="card"><h3>${title}</h3><div class="hint">${hint}</div>`+rows.map(([k,[n,r]])=>`<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${e(k)}</span><span><b>${pc(n,T)}</b> <span class="hint" style="margin:0">${fm(n)} 筆・${nt(r)}</span></span></div><div style="height:6px;background:#f1ede6;border-radius:4px;margin-top:3px"><div style="height:6px;width:${n/T*100}%;background:var(--g);border-radius:4px"></div></div></div>`).join('')+'</div>'}
+let sortK=2,cur=[];
+function prod(){const R=cur.slice().sort((a,b)=>(a[0]==='其他商品')-(b[0]==='其他商品')||b[sortK]-a[sortK]);const T=R.reduce((a,x)=>a+x[2],0);
+  el('cpProd').innerHTML='<tr><th>#</th><th>商品</th><th class="n">數量</th><th class="n">商品營收</th><th class="n">營收占比</th><th class="n">訂單數</th></tr>'+R.slice(0,50).map((x,i)=>`<tr><td>${x[0]==='其他商品'?'':i+1}</td><td>${e(x[0])}</td><td class="n">${fm(x[1])}</td><td class="n"><b>${nt(x[2])}</b></td><td class="n">${pc(x[2],T)}</td><td class="n">${fm(x[3])}</td></tr>`).join('')}
+function draw(n){n=+n;const ms=MS.slice(-n),from=ms[0],to=ms[ms.length-1];const A={};let O=0,R=0,C=0,X=0;
+  ['country','delivery','tier','aov','newret','pay','promo','city'].forEach(k=>A[k]={});const PR={},CAT={};let pm=0;
+  ms.forEach(m=>{const x=P.months[m];O+=x.orders||0;R+=x.revenue||0;X+=x.cancelled||0;C+=x.customers||0;Object.keys(A).forEach(k=>add(A[k],x[k]));
+    if(x.products){pm++;x.products.forEach(([nm,q,r,o])=>{PR[nm]=PR[nm]||[nm,0,0,0];PR[nm][1]+=q;PR[nm][2]+=r;PR[nm][3]+=o})}
+    Object.entries(x.categories||{}).forEach(([k,[q,r,o]])=>{CAT[k]=CAT[k]||[0,0];CAT[k][0]+=o;CAT[k][1]+=r})});
+  const partial=to===P.last_date.slice(0,7)&&P.last_date.slice(8)<'28';
+  el('cpHint').textContent=`${from} ～ ${to}（共 ${ms.length} 個月，資料到 ${P.last_date}${partial?'，最後一個月未滿':''}）・更新於 ${P.updated.replace('T',' ')}`;
+  const ret=(A.newret['回購']||[0,0]),fst=(A.newret['首購']||[0,0]),tw=(A.country['台灣']||[0,0]),ov=O-tw[0],ovr=R-tw[1];
+  const vip=Object.entries(A.tier).filter(([k])=>k!=='一般會員').reduce((a,[,v])=>[a[0]+v[0],a[1]+v[1]],[0,0]);
+  el('cpKpis').innerHTML=kpi('訂單數',fm(O),`營收 ${nt(R)}｜取消 ${fm(X)} 筆`)+kpi('客單價',nt(O?R/O:0),`每月平均 ${fm(O/ms.length)} 筆訂單`)+kpi('回購訂單',pc(ret[0],O),`回購營收占 ${pc(ret[1],R)}｜回購客單價 ${nt(ret[0]?ret[1]/ret[0]:0)}`)+kpi('海外訂單',pc(ov,O),`${fm(ov)} 筆・營收占 ${pc(ovr,R)}`);
+  const topC=Object.entries(A.country).filter(([k])=>k!=='台灣'&&k!=='其他').sort((a,b)=>b[1][0]-a[1][0])[0];
+  const topP=Object.values(PR).filter(x=>x[0]!=='其他商品').sort((a,b)=>b[2]-a[2])[0];
+  el('cpInsight').innerHTML=`這段期間共 <b>${fm(O)}</b> 筆訂單、營收 <b>${nt(R)}</b>，客單價 <b>${nt(O?R/O:0)}</b>。回購訂單占 <b>${pc(ret[0],O)}</b>（回購客單價 ${nt(ret[0]?ret[1]/ret[0]:0)}，首購 ${nt(fst[0]?fst[1]/fst[0]:0)}）；有會員等級（金萱以上）的顧客貢獻 <b>${pc(vip[1],R)}</b> 營收。海外訂單占 <b>${pc(ov,O)}</b>${topC?`，最多的是 <b>${e(topC[0])}</b>（${fm(topC[1][0])} 筆）`:''}。`+(topP?`營收最高的商品是 <b>${e(topP[0])}</b>（${nt(topP[2])}）。`:'');
+  el('cpBlocks').innerHTML=block('🌏 寄送國家／地區','依訂單收件國家',A.country,'country')+block('🚚 配送方式','超商、宅配、海外',A.delivery,'delivery')+block('🏅 會員等級','顧客「目前」的等級（匯出當下），不是下單時的等級',A.tier,'tier')
+    +block('💵 客單價分布','每筆訂單金額（訂單合計）',A.aov,'aov')+block('🔁 首購 vs 回購','依顧客在資料期間的第一筆訂單判斷',A.newret,'newret')+block('📦 商品類型','依商品名稱粗分；數字是含該類商品的訂單數',CAT,'cat')
+    +block('💳 付款方式',pm?'':'2025/12/30 之後才有',A.pay,'pay')+block('🎟 優惠／購物金使用','訂單有用優惠折扣或折抵購物金',A.promo,'promo')+block('🏙 宅配縣市（台灣）','只有宅配訂單有縣市；超商取貨不含地址',A.city,'city');
+  cur=Object.values(PR);el('cpProdHint').textContent=pm?`商品營收 = 結帳價 × 數量（未扣全單折扣）；同商品不同活動名稱已合併、0 元贈品不列入。${pm<ms.length?`商品明細從 ${P.items_first_date} 開始，這個區間只有 ${pm} 個月有商品資料。`:''}`:`商品明細從 ${P.items_first_date} 開始，這個區間沒有商品資料。`;prod();
+  window.__cpc?.destroy();window.__cpc=new Chart(el('cpChart'),{type:'bar',data:{labels:MS.map(m=>m.slice(2)),datasets:[{label:'首購',data:MS.map(m=>(P.months[m].newret?.['首購']||[0])[0]),backgroundColor:'#d9a441',stack:'o'},{label:'回購',data:MS.map(m=>(P.months[m].newret?.['回購']||[0])[0]),backgroundColor:'#3d5a45',stack:'o'},{type:'line',label:'客單價',data:MS.map(m=>{const x=P.months[m];return x.orders?Math.round(x.revenue/x.orders):null}),borderColor:'#8a6d3b',yAxisID:'y1',pointRadius:2,tension:.3}]},options:{interaction:{mode:'index',intersect:false},scales:{y:{title:{display:true,text:'訂單數'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'NT$'}}}}});
+}
+document.querySelectorAll('#cpRange button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cpRange button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.m)});
+document.querySelectorAll('#cpSort button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cpSort button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sortK=+b.dataset.k;prod()});
+draw(12);})();
 </script>
 </body>
 </html>
