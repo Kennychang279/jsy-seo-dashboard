@@ -4,6 +4,12 @@
     {
       "date": "2026-12-30",
       "area": "頁面",
+      "item": "Podcast 頁收聽平台加上圖示（/pages/podcast，8 語）",
+      "detail": "依維剛要求，Apple Podcasts、Spotify、YouTube、KKBOX、SoundOn、MixerBox 六個收聽連結前加上各平台官方圖示，連結不變。"
+    },
+    {
+      "date": "2026-12-30",
+      "area": "頁面",
       "item": "ESG 頁新增 12 月「台灣棒球 一棒接一棒」",
       "detail": "/pages/esg 最上方新增 12 月內容，2026 目錄加入 12 月；只有文字，沒有圖片。"
     },
