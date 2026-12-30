@@ -334,6 +334,8 @@
       "[?]"
     ],
     "queue": [
+      "/blog/posts/teapot-type",
+      "/blog/posts/teapot-feature",
       "/blog/posts/scenting-tea",
       "/blog/posts/tea-bag-recommend",
       "/blog/posts/corporate-gift",
