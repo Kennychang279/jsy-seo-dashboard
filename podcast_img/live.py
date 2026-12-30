@@ -28,8 +28,9 @@ CSS='''.Grid-row-wrapper{width:100%!important;max-width:none!important;padding:0
 .pdc .hero .btn{margin:26px 0;}
 .pdc p.pt{font-size:14px;line-height:22px;color:#5f5e5a;margin:0 0 10px;}
 .pdc .pl{display:flex;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #d9d8d3;}
-.pdc .pl a{display:block;width:30%;box-sizing:border-box;color:#1c1b1b!important;text-decoration:none!important;font-size:15px;line-height:24px;letter-spacing:.5px;padding:12px 0;border-bottom:1px solid #d9d8d3;}
+.pdc .pl a{display:flex;align-items:center;width:30%;box-sizing:border-box;color:#1c1b1b!important;text-decoration:none!important;font-size:15px;line-height:24px;letter-spacing:.5px;padding:12px 0;border-bottom:1px solid #d9d8d3;}
 .pdc .pl a:hover,.pdc .ep a.t:hover{color:#3f7a48!important;}
+.pdc .pl a img{display:block;width:26px!important;height:26px!important;margin:0 10px 0 0!important;flex:0 0 26px;}
 .pdc .new{background:#fff;border-top:1px solid #d9d8d3;border-bottom:1px solid #d9d8d3;padding:68px 0;}
 .pdc .new .in,.pdc .un{display:flex;}
 .pdc .new .in{align-items:center;}
@@ -58,7 +59,8 @@ CSS='''.Grid-row-wrapper{width:100%!important;max-width:none!important;padding:0
 .pdc a:focus-visible{outline:2px solid #3f7a48;outline-offset:3px;}
 @media (max-width:960px){.pdc .in{padding:0 48px;}
 .pdc .hero .im,.pdc .sd{margin-right:36px;}
-.pdc .sd{flex-basis:220px;} }
+.pdc .sd{flex-basis:220px;}
+.pdc .pl a{width:47%;} }
 @media (max-width:768px){.pdc .in{padding:0 24px;}
 .pdc .hero{padding:24px 0 44px;}
 .pdc .hero .in,.pdc .new .in,.pdc .un,.pdc .of .in{display:block;}
@@ -80,6 +82,8 @@ CSS='''.Grid-row-wrapper{width:100%!important;max-width:none!important;padding:0
 .pdc .of{padding:42px 0;}
 .pdc .of .o1{margin:0 0 24px;} }'''
 P=[('Apple Podcasts','https://podcasts.apple.com/podcast/id1547388471'),('Spotify','https://open.spotify.com/show/1oldEojJmOtNSUnXxgKx5A'),('YouTube','https://www.youtube.com/playlist?list='+PL),('KKBOX','https://podcast.kkbox.com/channel/SlifJ8TREozzNmcWnk'),('SoundOn','https://player.soundon.fm/p/7608c0fb-be98-465c-9318-f041d8b36845'),('MixerBox','https://www.mbplayer.com/podcast/1458400')]
+IC={'Apple Podcasts':'6b34c285dd43fe0014a500b2','Spotify':'6b34c286421422000b992fe7','YouTube':'6b34c286bce7d52e35804428','KKBOX':'6b34c287c58dec298d5740bb','SoundOn':'6b34c2874416220e0c501e7c','MixerBox':'6b34c28893f0e2349f97ef30'}
+def ico(n): return f'<img src="https://img.shoplineapp.com/media/image_clips/{IC[n]}/original.png" alt="" width="26" height="26">'
 E=[[('EP290','18:43','MhrQGqY-zLg'),('EP282','26:00','hgMsFx7EBdg'),('EP295','15:46','4x_k9B6SauI','/blog/posts/tea-expired')],
 [('EP297','21:07','H9PvagzGMwA'),('EP294','28:03','fDYBOFwwA_w','/blog/posts/tieguanyin'),('EP288','21:44','fvOwzHU5cfE')],
 [('EP84','21:40','6p2yXwgzttk'),('EP92','22:41','vBagLH5_EzA'),('EP99','14:27','8mCuagzjwFM','/blog/posts/white-tea-benefit')],
@@ -150,7 +154,7 @@ def page(l,img=IMG):
     H=f'<style>{CSS}</style>\n<div class="pdc{"" if l in("zh-hant","ja") else " lt"}">'
     q=' q' if l in('zh-hant','ja','ko') else ''
     H+=f'<div class="hero"><div class="in"><div class="im"><img src="{img}" alt="{e(t["alt"])}" width="647" height="900"></div><div class="tx"><h1><span class="k">{e(t["k"])}</span> <span class="n{q}">{e(t["n"])}</span></h1><p>{e(t["i"])}</p>'
-    H+=a('class="btn" ',f'{pre}/pages/podcast#latest',t['play'],False)+f'<p class="pt">{e(t["plat"])}</p><div class="pl">'+''.join(a('',u,n) for n,u in P)+'</div></div></div></div>'
+    H+=a('class="btn" ',f'{pre}/pages/podcast#latest',t['play'],False)+f'<p class="pt">{e(t["plat"])}</p><div class="pl">'+''.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{ico(n)}<span>{n}</span></a>' for n,u in P)+'</div></div></div></div>'
     H+=f'<div class="new"><div class="an" id="latest"></div><div class="in"><div class="sd"><h2>{e(t["new"])}</h2><p>{e(t["newp"])}</p>'+a('class="x" ',P[2][1],t['all'])+f'</div><div class="mn"><div class="vd"><iframe src="https://www.youtube.com/embed/videoseries?list={PL}" title="{e(t["n"])}" width="560" height="315" frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></div>'
     H+=f'<div class="st"><div class="in"><h2>{e(t["start"])}</h2>'
     for (ti,ds,eps,lk),es in zip(t['u'],E):
