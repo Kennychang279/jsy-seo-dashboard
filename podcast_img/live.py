@@ -61,6 +61,7 @@ CSS='''.Grid-row-wrapper{width:100%!important;max-width:none!important;padding:0
 .pdc .hero .im,.pdc .sd{margin-right:36px;}
 .pdc .sd{flex-basis:220px;} }
 @media (max-width:1040px){.pdc .pl a{width:47%;} }
+@media (max-width:360px){.pdc .pl a{white-space:normal;} }
 @media (max-width:768px){.pdc .in{padding:0 24px;}
 .pdc .hero{padding:24px 0 44px;}
 .pdc .hero .in,.pdc .new .in,.pdc .un,.pdc .of .in{display:block;}
