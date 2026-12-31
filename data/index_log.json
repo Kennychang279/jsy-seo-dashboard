@@ -433,5 +433,35 @@
   "date": "2026-12-30",
   "url": "https://www.jsy-tea.com/ko/blog/posts/high-mountain-oolong-tea",
   "result": "QUOTA"
+ },
+ {
+  "date": "2026-12-31",
+  "url": "https://www.jsy-tea.com/blog/posts/dadaocheng-tea-history",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-31",
+  "url": "https://www.jsy-tea.com/blog/posts/one-tea-tree-seven-teas",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-31",
+  "url": "https://www.jsy-tea.com/blog/posts/why-british-love-tea",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-31",
+  "url": "https://www.jsy-tea.com/blog/posts/matcha-history",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-31",
+  "url": "https://www.jsy-tea.com/en/blog/posts/one-tea-tree-seven-teas",
+  "result": "OK"
+ },
+ {
+  "date": "2026-12-31",
+  "url": "https://www.jsy-tea.com/ja/blog/posts/dadaocheng-tea-history",
+  "result": "QUOTA"
  }
 ]
