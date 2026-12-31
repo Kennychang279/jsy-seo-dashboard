@@ -1,132 +1,6 @@
 {
- "updated": "2026-12-30 16:55",
+ "updated": "2026-12-31T08:49:20+08:00",
  "days": [
-  {
-   "date": "2026-12-17",
-   "summary": "點擊週增 15%，金萱系列三個字都進步；中文近 28 天點擊仍比前期少 30%。今天補 4 個內部連結，1 項待確認。注意：索引待送清單昨天因 API 配額用完被清空。",
-   "metrics": {
-    "brief_generated": "2026-12-17T05:42+08:00",
-    "week_end": "2026-12-15",
-    "site_week": {
-     "this": {
-      "clicks": 2150,
-      "imp": 112918,
-      "pos": 6.87
-     },
-     "last": {
-      "clicks": 1868,
-      "imp": 93454,
-      "pos": 6.71
-     },
-     "last_year": {
-      "clicks": 3939,
-      "imp": 213842,
-      "pos": 5.0
-     }
-    },
-    "languages_28d": {
-     "zh": {
-      "clicks": 5739,
-      "prev_clicks": 8141,
-      "yoy_clicks": 14617
-     },
-     "ja": {
-      "clicks": 904,
-      "prev_clicks": 697,
-      "yoy_clicks": 253
-     },
-     "en": {
-      "clicks": 507,
-      "prev_clicks": 505,
-      "yoy_clicks": 81
-     },
-     "zh-hant": {
-      "clicks": 537,
-      "prev_clicks": 653,
-      "yoy_clicks": 207
-     },
-     "ko": {
-      "clicks": 247,
-      "prev_clicks": 175,
-      "yoy_clicks": 0
-     }
-    },
-    "ai_sessions_28d": {
-     "cur": 535,
-     "prev": 457
-    },
-    "zh_hant_share_of_chinese_clicks": 0.08,
-    "ads_7d": {
-     "from": "2026-12-10",
-     "to": "2026-12-16",
-     "spend": 64094,
-     "orders": 78,
-     "revenue": 232236,
-     "roas": 3.62,
-     "prev_roas": 1.25
-    }
-   },
-   "auto": [
-    {
-     "what": "送索引：4 個 12/8–12/10 改版頁排到最前面",
-     "url": "/pages/alpine-tea",
-     "keyword": "高山茶、東方美人茶、梨山茶、冷泡茶",
-     "issue": "這 4 頁改版後沒有送索引的紀錄，目前無法確認 Google 是否已讀到新版。",
-     "change": "已加進 config.json index.queue 最前面：/pages/alpine-tea、/blog/posts/oriental-beauty、/blog/posts/lishan-tea、/blog/posts/cold-brew-tea",
-     "status": "done",
-     "result": "下午已送索引：/pages/alpine-tea、/blog/posts/lishan-tea；oriental-beauty、cold-brew-tea 不在今天的待送清單，未送。"
-    },
-    {
-     "what": "高山茶園文章加連到高山茶主頁的內部連結",
-     "url": "/blog/posts/tea-plantation",
-     "keyword": "高山茶",
-     "issue": "「高山茶」14.4→19.0（本週曝光僅 30，樣本小）。這篇占 35% 曝光但排 35.7；先前讀到的內容（9/30 存檔）沒有連到主頁。",
-     "change": "在「高山茶的定義條件」段落結尾新增一段，不改原文：<p>想先弄懂定義，請看<a href=\"https://www.jsy-tea.com/blog/posts/mountaintea-meaning\">高山茶是什麼？高山烏龍茶的定義與產區</a>；想直接挑茶，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山茶推薦</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
-     "status": "skipped",
-     "result": "後台現況已有連到 mountaintea-meaning 與 /pages/alpine-tea 的導讀段落（12/16 修正上線），依規則跳過，未重複加。"
-    },
-    {
-     "what": "高山茶定義文章加連到選購主頁的內部連結",
-     "url": "/blog/posts/mountaintea-meaning",
-     "keyword": "高山烏龍茶",
-     "issue": "「高山烏龍茶」有 3 頁互搶：本文 29%、/pages/alpine-tea 28%、日文分類頁 28%。指定主頁是 /pages/alpine-tea，但本文沒有連過去。",
-     "change": "在「挑選指南」段落結尾新增一段，不改原文：<p>想比較各茶區的風味再選購，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山烏龍茶推薦：四大茶區比較</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
-     "status": "done",
-     "result": "已在「挑選指南」段落結尾新增連到 /pages/alpine-tea 的一段，原文未改；前台已確認。"
-    },
-    {
-     "what": "紅玉泡法文章加連到紅玉茶頁的內部連結",
-     "url": "/blog/posts/ruby-brew",
-     "keyword": "紅玉紅茶",
-     "issue": "「紅玉紅茶」第 10.05 名（基準 9.8），本週曝光 240、點擊 0，卡在第一頁邊緣。主頁 /pages/ruby-black-tea 沒有得到本文的連結。",
-     "change": "在延伸閱讀（紅玉紅茶是什麼）後新增一段，不改原文：<p>想了解風味與選購，請看<a href=\"https://www.jsy-tea.com/pages/ruby-black-tea\">紅玉紅茶（台茶18號）茶葉與茶包</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
-     "status": "done",
-     "result": "已在延伸閱讀後新增連到 /pages/ruby-black-tea 的一段，原文未改；前台已確認。"
-    },
-    {
-     "what": "大禹嶺文章加連到高山茶推薦頁的內部連結",
-     "url": "/blog/posts/dayuling-oolong-tea",
-     "keyword": "大禹嶺",
-     "issue": "「大禹嶺」第 8.65 名（上週 9.23），本週曝光 298、點擊 1。先前讀到的內容（11/4 存檔）只連到阿里山烏龍分類，讀者找不到大禹嶺比較資訊。",
-     "change": "在「大禹嶺茶風味特色」段落結尾新增一段，不改原文：<p>想比較大禹嶺與其他高山茶區，請看<a href=\"https://www.jsy-tea.com/pages/alpine-tea\">高山茶推薦：四大茶區比較</a>。</p>（先讀後台現況：若內文已有同一連結就跳過並回報。）",
-     "status": "skipped",
-     "result": "後台現況內文已有連到 /pages/alpine-tea 的連結，依規則跳過。"
-    }
-   ],
-   "proposals": [
-    {
-     "id": "20261217-1",
-     "keyword": "烏龍茶咖啡因",
-     "url": "/blog/posts/tea-caffeine",
-     "issue": "標題與內文仍用「臺灣」，與全站「台灣」寫法不一致。此頁近 28 天點擊 82→25、排名 4.80→5.27；掉點擊的原因尚未確認，這項修改主要是統一用字，不保證能拉回點擊。",
-     "change": "只改繁中（zh-hant）那一格：H1／文章標題、SEO 標題、SEO 描述與內文中的「臺灣」全部改成「台灣」，其他文字一字不動（例：「臺灣茶咖啡因」→「台灣茶咖啡因」）。不改網址，不動英日韓。改完加進送索引最前面。",
-     "risk": "低：標題變動後排名可能短期波動；修改前先備份，可還原。",
-     "status": "no_change_needed",
-     "result": "前台與後台繁中欄位的標題、SEO 標題、描述與內文都已是「台灣」，沒有「臺灣」；早報讀到的是 v1 底層欄位的舊資料，前台不會顯示。未修改、未送索引。"
-    }
-   ],
-   "progress": "今日修改：2 項完成（mountaintea-meaning、ruby-brew，下午再次確認前台正常），2 項因已有同連結跳過，20261217-1 無需修改，失敗 0 項。下午送出 11 個索引，第 12 個（/ko/blog/posts/ruby-black-tea-guide）遇到配額上限停止。備份存於後台 localStorage jsy_bk_post_<id>_20261217。"
-  },
   {
    "date": "2026-12-18",
    "summary": "點擊週增 15%（2,152 vs 1,875），排名持平 6.78；金萱系列續進步，梨山茶 10.9→9.2。中文近 28 天點擊仍比前期少 29%，白茶文章掉最多。今天 1 個內部連結＋3 個網址補送索引，無需確認的大改。",
@@ -2321,6 +2195,192 @@
    ],
    "lookups": [],
    "progress": "下午執行：2 項紫砂壺內部連結都因內文已有連到 /pages/yixing-clay-teapot 的連結而跳過（未改）；送索引 10 個成功，第 11 個 /ko/blog/posts/high-mountain-oolong-tea 遇到配額上限停止。提案 20261222-1、20261230-1 仍待確認。"
+  },
+  {
+   "date": "2026-12-31",
+   "summary": "週點擊 2,009（上週 1,899，+6%），曝光 126,047（+8%），排名 6.77→6.90；去年同期點擊 4,016（-50%）。金萱是什麼茶 6.69→3.95、梨山烏龍茶 7.55→3.52、高山茶 16.96→7.73 進步；東方美人 5.67→7.15 小退。金萱新標題 3 天檢查：三個字都沒有比基準退 3 名，不還原。昨天紫砂壺 2 篇已有連結而跳過、送索引 10 個。今天整理送索引清單（4 篇新文章中英日最前），2 項提案仍待確認。廣告 7 天官網 ROAS 2.96（前 7 天 1.53）。",
+   "metrics": {
+    "brief_generated": "2026-12-31T05:42+08:00",
+    "week_end": "2026-12-29",
+    "site_week": {
+     "this": {
+      "clicks": 2009,
+      "imp": 126047,
+      "pos": 6.9
+     },
+     "last": {
+      "clicks": 1899,
+      "imp": 116857,
+      "pos": 6.77
+     },
+     "last_year": {
+      "clicks": 4016,
+      "imp": 228326,
+      "pos": 5.4
+     }
+    },
+    "languages_28d": {
+     "zh": {
+      "clicks": 5381,
+      "prev_clicks": 6933,
+      "yoy_clicks": 15389
+     },
+     "en": {
+      "clicks": 538,
+      "prev_clicks": 524,
+      "yoy_clicks": 125
+     },
+     "ja": {
+      "clicks": 1124,
+      "prev_clicks": 780,
+      "yoy_clicks": 244
+     },
+     "zh-hant": {
+      "clicks": 570,
+      "prev_clicks": 549,
+      "yoy_clicks": 90
+     },
+     "ko": {
+      "clicks": 365,
+      "prev_clicks": 182,
+      "yoy_clicks": 0
+     },
+     "id": {
+      "clicks": 27,
+      "prev_clicks": 0,
+      "yoy_clicks": 5
+     },
+     "th": {
+      "clicks": 45,
+      "prev_clicks": 0,
+      "yoy_clicks": 15
+     },
+     "de": {
+      "clicks": 9,
+      "prev_clicks": 3,
+      "yoy_clicks": 0
+     },
+     "fr": {
+      "clicks": 1,
+      "prev_clicks": 0,
+      "yoy_clicks": 10
+     }
+    },
+    "ai_sessions_28d": {
+     "cur": 556,
+     "prev": 505,
+     "chatgpt": 522,
+     "gemini": 15,
+     "claude": 6,
+     "meta_ai": 10,
+     "ga4_ai_assistant": 539
+    },
+    "organic_search_sessions_28d": {
+     "cur": 9925,
+     "prev": 10962
+    },
+    "zh_hant_share_of_chinese_clicks": 0.088,
+    "index_last_sent": "2026-12-30",
+    "jingsyuan_title_check": {
+     "base": {
+      "金萱茶": 5.1,
+      "金萱": 6.2,
+      "金萱是什麼茶": 6.0
+     },
+     "now": {
+      "金萱茶": 5.74,
+      "金萱": 6.09,
+      "金萱是什麼茶": 3.95
+     },
+     "verdict": "不還原（沒有任一字比基準退 3 名以上；本週資料只含改版後 2 天，下午補查每日排名）"
+    },
+    "ads_7d": {
+     "from": "2026-12-24",
+     "to": "2026-12-30",
+     "spend": 49027,
+     "google": 16073,
+     "meta": 32954,
+     "orders": 43,
+     "revenue": 145061,
+     "roas": 2.96,
+     "prev_spend": 51688,
+     "prev_roas": 1.53,
+     "note": "官網訂單以 google/cpc、fb/ig/Facebook paid 的 UTM 計（扣除取消）；12/30 當天訂單可能尚未完整"
+    }
+   },
+   "auto": [
+    {
+     "what": "整理送索引清單：12/30 新上線 4 篇文章（中英日 12 個網址）排最前，移除昨天沒改的 2 篇茶壺文章",
+     "url": "/blog/posts/dadaocheng-tea-history",
+     "keyword": "大稻埕茶葉歷史、一棵茶樹做幾種茶、英國人為什麼愛喝茶、抹茶由來",
+     "issue": "4 篇新文章 12/30 傍晚才加入清單、尚未送出（index_todo 顯示「已找到 - 目前尚未建立索引」）；/blog/posts/teapot-type、teapot-feature 昨天因已有連結而沒改，不需要再送。",
+     "change": "config.json index.queue：保留最前 12 個新文章網址（/blog/posts、/en、/ja 的 dadaocheng-tea-history、one-tea-tree-seven-teas、why-british-love-tea、matcha-history），移除 /blog/posts/teapot-type、/blog/posts/teapot-feature，其餘順序不變。",
+     "status": "done"
+    }
+   ],
+   "proposals": [
+    {
+     "id": "20261222-1",
+     "keyword": "茶葉推薦、台灣茶葉、茶葉",
+     "url": "/pages/jsy-loose-tea",
+     "issue": "此頁近 28 天點擊 142→57、排名 5.41→8.38（今天 pages_losing_clicks 第 5）。12/21 後台補查：「茶葉推薦」2.6→6.1 名且沒有被其他自家頁取代、「台灣茶葉」3.1→5.4、「茶葉」6.0→10.3（部分曝光轉到首頁）。下降是排名退步，不是點閱率問題；此頁最近沒有改動紀錄，也不在 2 週觀察期。（12/24 更新：此頁近 28 天點擊 139→55、排名 5.53→8.45，仍在下滑，仍未確認。）（12/25 更新：此頁近 28 天點擊 138→50、排名 5.55→8.61，連續 4 天下滑，仍未確認。）（12/26 更新：此頁本週點擊 134→47、排名 5.61→8.85，連續 5 天下滑，仍未確認。）（12/27 更新：此頁本週點擊 135→43、排名 5.69→9.02，連續 6 天下滑，仍未確認。）（12/28 更新：此頁近 28 天點擊 137→37、排名 5.76→9.30，連續 7 天下滑，仍未確認。）（12/29 更新：此頁近 28 天點擊 138→31、排名 5.82→9.50，連續 8 天下滑，仍未確認。）（12/30 更新：此頁近 28 天點擊 129→32、排名 5.95→9.61，連續 9 天下滑，仍未確認。）（12/31 更新：此頁近 28 天點擊 122→32、排名 6.02→9.74，連續 10 天下滑，仍未確認。）",
+     "change": "只改 /pages/jsy-loose-tea 的繁中（zh-hant）SEO 標題，讓頁面直接對應購買型的「茶葉推薦／台灣茶葉」：新標題「茶葉推薦｜台灣茶葉選購：高山烏龍、金萱、東方美人原片茶葉｜京盛宇 Jing Sheng Yu」。改前把原標題記進 result；若原 SEO 描述空白，補上「京盛宇台灣茶葉推薦：從清香高山烏龍、金萱到熟香東方美人與紅茶，依風味與沖泡方式挑選原片茶葉，罐裝與補充包都有。」（已有描述就不動）。H1、內文、其他語言、首頁都不動。改完送索引。",
+     "risk": "標題變動後 1–2 週排名可能先震盪；「茶葉」這個大字仍可能由首頁承接，不保證回到 5 名內。若原標題已含「茶葉推薦」開頭，改動效益有限，執行時會先回報不改。",
+     "status": "pending"
+    },
+    {
+     "id": "20261230-1",
+     "keyword": "白茶是什麼、白茶功效、白茶",
+     "url": "/blog/posts/white-tea-benefit",
+     "issue": "全站掉最多的文章：近 28 天點擊 482→168、排名 4.60→5.32。12/29 後台查：主因「白茶是什麼」排名 1.6→3.9、CTR 8.8%→2.2%（點擊 238→36），疑似失去精選摘要；沒有被自家頁取代。「白茶」5,303 曝光、6.57 名，「白茶功效」1,371 曝光、4.25 名。12/18 只加過一條內部連結，內容未改過，不在觀察期。（12/31 更新：近 28 天點擊 460→166、排名 4.63→5.32。另查到 12/29 已手動更新此文推薦茶款（白毛猴已下架改銀針白茶、大慢種註明售完）與 Q4，標題與開頭未動；因此下方新段落改提在售茶款。若您希望嚴守 2 週觀察期，可延到 1/12 後再做。）",
+     "change": "只改 v2 的 zh-hant 內文：在文章最開頭（第一段之前）新增一段直接回答，原有段落、標題、SEO 標題與描述都不動，其他語言不動：<p><strong>白茶是什麼？</strong>白茶是六大茶類之一，製程最簡單：茶菁採摘後不殺青、不揉捻，只經過萎凋與乾燥，屬於輕微發酵的茶。茶湯顏色淺、口感清甜柔和，常帶有毫香與淡淡花果香。京盛宇目前的白茶有銀針白茶與梨山白茶，可依喜歡的香氣挑選。</p>（若文章開頭已有同樣的定義句，就不改並回報。）改完送索引。",
+     "risk": "開頭新增段落後 1–2 週排名可能先震盪；精選摘要是否回來不保證。內容不提功效，維持中性。",
+     "status": "pending"
+    }
+   ],
+   "lookups": [
+    {
+     "what": "金萱新標題 3 天檢查（12/28 改，還原條件：三個字有兩個以上比 12/21–26 基準 5.1／6.2／6.0 再退 3 名）",
+     "url": "/blog/posts/jingsyuan",
+     "query": "金萱茶、金萱、金萱是什麼茶",
+     "period": "12/21–12/30 每日（網頁篩選 /blog/posts/jingsyuan）",
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "what": "茶醉曝光多但點閱率極低，看是否值得提案改標題",
+     "url": "/blog/posts/tea-drunk",
+     "query": "茶醉（近 28 天 1,361 曝光、6.74 名、3 點擊）",
+     "period": "近 28 天 vs 前 28 天",
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "what": "黑茶由哪些網頁出現（/pages/tea-type-hei-cha 12/18 改 SEO，1/1 觀察期結束）",
+     "url": "",
+     "query": "黑茶",
+     "period": "近 28 天 vs 前 28 天",
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "what": "此頁所有查詢字詞，找出掉的字",
+     "url": "/blog/posts/formosana",
+     "query": "",
+     "period": "近 28 天 vs 前 28 天（點擊 85→40）",
+     "status": "pending",
+     "result": ""
+    },
+    {
+     "what": "冷泡茶比例每日排名與承接網頁（文章 vs /pages/cold-brew-tea 12/28 改標題）",
+     "url": "/blog/posts/cold-brew-tea",
+     "query": "冷泡茶比例",
+     "period": "12/15–12/30 每日",
+     "status": "pending",
+     "result": ""
+    }
+   ],
+   "progress": ""
   }
  ]
 }
