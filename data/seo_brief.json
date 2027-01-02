@@ -1,21 +1,21 @@
 {
- "generated": "2026-12-31T08:49+08:00",
- "week_end": "2026-12-29",
+ "generated": "2027-01-02T08:49+08:00",
+ "week_end": "2026-12-31",
  "site_week": {
   "this": {
-   "clicks": 2014,
-   "imp": 126055,
-   "pos": 6.9
+   "clicks": 2066,
+   "imp": 128702,
+   "pos": 6.83
   },
   "last": {
-   "clicks": 1899,
-   "imp": 116857,
-   "pos": 6.77
+   "clicks": 1790,
+   "imp": 118644,
+   "pos": 6.89
   },
   "last_year": {
-   "clicks": 4016,
-   "imp": 228326,
-   "pos": 5.4
+   "clicks": 3884,
+   "imp": 229962,
+   "pos": 5.84
   }
  },
  "keywords": [
@@ -23,33 +23,33 @@
    "q": "金萱茶",
    "zh_hant_share": 0.08,
    "baseline": 4.5,
-   "pos": 5.74,
-   "pos_last_week": 6.14,
+   "pos": 5.23,
+   "pos_last_week": 5.82,
    "pos_prev4w": 4.39,
-   "imp": 323,
+   "imp": 367,
    "clicks": 7,
-   "clicks_last_week": 3,
+   "clicks_last_week": 4,
    "main_page": null,
    "top_pages": [
     {
      "page": "/blog/posts/jingsyuan",
-     "clicks": 46,
-     "imp": 1122,
-     "pos": 3.62,
-     "share": 0.72
+     "clicks": 48,
+     "imp": 1164,
+     "pos": 3.44,
+     "share": 0.7
     },
     {
      "page": "/ja/blog/posts/jingsyuan",
      "clicks": 0,
-     "imp": 252,
-     "pos": 8.56,
-     "share": 0.16
+     "imp": 295,
+     "pos": 8.33,
+     "share": 0.18
     },
     {
      "page": "/zh-hant/blog/posts/jingsyuan",
      "clicks": 0,
-     "imp": 121,
-     "pos": 1.64,
+     "imp": 141,
+     "pos": 1.76,
      "share": 0.08
     },
     {
@@ -62,8 +62,8 @@
     {
      "page": "/pages/jsy-winter-tea",
      "clicks": 0,
-     "imp": 7,
-     "pos": 1,
+     "imp": 8,
+     "pos": 3.75,
      "share": 0.0
     }
    ],
@@ -75,40 +75,40 @@
    "q": "金萱",
    "zh_hant_share": 0.05,
    "baseline": 6.1,
-   "pos": 6.09,
-   "pos_last_week": 5.21,
-   "pos_prev4w": 5.42,
-   "imp": 423,
-   "clicks": 2,
-   "clicks_last_week": 2,
+   "pos": 6.04,
+   "pos_last_week": 5.36,
+   "pos_prev4w": 5.38,
+   "imp": 437,
+   "clicks": 4,
+   "clicks_last_week": 1,
    "main_page": null,
    "top_pages": [
     {
      "page": "/blog/posts/jingsyuan",
-     "clicks": 19,
-     "imp": 2085,
-     "pos": 5.42,
+     "clicks": 21,
+     "imp": 2155,
+     "pos": 5.33,
      "share": 0.89
     },
     {
      "page": "/zh-hant/blog/posts/jingsyuan",
      "clicks": 1,
-     "imp": 122,
-     "pos": 2.25,
+     "imp": 133,
+     "pos": 2.54,
      "share": 0.05
     },
     {
      "page": "/pages/jingsyuan",
-     "clicks": 1,
-     "imp": 72,
-     "pos": 4.14,
+     "clicks": 0,
+     "imp": 63,
+     "pos": 3.57,
      "share": 0.03
     },
     {
      "page": "/ja/blog/posts/jingsyuan",
      "clicks": 0,
-     "imp": 51,
-     "pos": 7.98,
+     "imp": 60,
+     "pos": 8.13,
      "share": 0.02
     },
     {
@@ -127,10 +127,10 @@
    "q": "金萱是什麼茶",
    "zh_hant_share": 0.08,
    "baseline": 6.0,
-   "pos": 3.95,
-   "pos_last_week": 6.69,
-   "pos_prev4w": 4.87,
-   "imp": 250,
+   "pos": 4.03,
+   "pos_last_week": 5.53,
+   "pos_prev4w": 4.7,
+   "imp": 285,
    "clicks": 0,
    "clicks_last_week": 2,
    "main_page": null,
@@ -138,22 +138,22 @@
     {
      "page": "/blog/posts/jingsyuan",
      "clicks": 12,
-     "imp": 1192,
-     "pos": 5.03,
-     "share": 0.74
+     "imp": 1307,
+     "pos": 4.95,
+     "share": 0.75
     },
     {
      "page": "/pages/jingsyuan",
      "clicks": 1,
-     "imp": 282,
-     "pos": 1.18,
-     "share": 0.18
+     "imp": 298,
+     "pos": 1.17,
+     "share": 0.17
     },
     {
      "page": "/zh-hant/blog/posts/jingsyuan",
      "clicks": 1,
-     "imp": 133,
-     "pos": 1.08,
+     "imp": 141,
+     "pos": 1.15,
      "share": 0.08
     },
     {
@@ -171,16 +171,18 @@
      "share": 0.0
     }
    ],
-   "flags": []
+   "flags": [
+    "striking_distance"
+   ]
   },
   {
    "q": "四季春",
    "zh_hant_share": 0.0,
    "baseline": 7.6,
-   "pos": 9.67,
-   "pos_last_week": 9.28,
-   "pos_prev4w": 8.21,
-   "imp": 193,
+   "pos": 9.57,
+   "pos_last_week": 9.51,
+   "pos_prev4w": 8.31,
+   "imp": 232,
    "clicks": 1,
    "clicks_last_week": 1,
    "main_page": "/blog/posts/si-ji-chun-tea",
@@ -188,22 +190,22 @@
     {
      "page": "/blog/posts/si-ji-chun-tea",
      "clicks": 2,
-     "imp": 664,
-     "pos": 8.29,
-     "share": 0.83
+     "imp": 738,
+     "pos": 8.42,
+     "share": 0.85
     },
     {
      "page": "/pages/lightly-roasted-shiji-oolong",
      "clicks": 0,
-     "imp": 119,
-     "pos": 8.73,
-     "share": 0.15
+     "imp": 118,
+     "pos": 8.72,
+     "share": 0.14
     },
     {
      "page": "/pages/si-ji-chun",
      "clicks": 0,
-     "imp": 12,
-     "pos": 18.25,
+     "imp": 6,
+     "pos": 27.67,
      "share": 0.01
     },
     {
@@ -222,7 +224,6 @@
     }
    ],
    "flags": [
-    "below_baseline",
     "striking_distance"
    ]
   },
@@ -230,48 +231,48 @@
    "q": "高山烏龍茶",
    "zh_hant_share": 0.06,
    "baseline": 7.4,
-   "pos": 7.24,
+   "pos": 6.74,
    "pos_last_week": 7.89,
-   "pos_prev4w": 7.8,
-   "imp": 88,
+   "pos_prev4w": 7.63,
+   "imp": 90,
    "clicks": 0,
-   "clicks_last_week": 1,
+   "clicks_last_week": 0,
    "main_page": "/pages/alpine-tea",
    "top_pages": [
     {
      "page": "/blog/posts/mountaintea-meaning",
      "clicks": 3,
-     "imp": 244,
-     "pos": 7.39,
-     "share": 0.5
+     "imp": 267,
+     "pos": 7.26,
+     "share": 0.55
     },
     {
      "page": "/ja/categories/highmoutain-tea",
      "clicks": 1,
-     "imp": 135,
-     "pos": 8.32,
-     "share": 0.28
+     "imp": 126,
+     "pos": 8.4,
+     "share": 0.26
     },
     {
      "page": "/pages/alpine-tea",
      "clicks": 0,
-     "imp": 46,
-     "pos": 12.39,
-     "share": 0.1
+     "imp": 29,
+     "pos": 16.31,
+     "share": 0.06
+    },
+    {
+     "page": "/zh-hant/blog/posts/mountaintea-meaning",
+     "clicks": 0,
+     "imp": 29,
+     "pos": 1.03,
+     "share": 0.06
     },
     {
      "page": "/categories/highmoutain-tea",
      "clicks": 0,
      "imp": 23,
-     "pos": 9.87,
+     "pos": 10.26,
      "share": 0.05
-    },
-    {
-     "page": "/zh-hant/blog/posts/mountaintea-meaning",
-     "clicks": 0,
-     "imp": 19,
-     "pos": 1,
-     "share": 0.04
     }
    ],
    "flags": [
@@ -282,20 +283,20 @@
    "q": "梨山烏龍茶",
    "zh_hant_share": 0.09,
    "baseline": 4.7,
-   "pos": 3.52,
-   "pos_last_week": 7.55,
-   "pos_prev4w": 6.15,
-   "imp": 54,
-   "clicks": 1,
+   "pos": 3.2,
+   "pos_last_week": 4.82,
+   "pos_prev4w": 5.67,
+   "imp": 56,
+   "clicks": 2,
    "clicks_last_week": 0,
    "main_page": null,
    "top_pages": [
     {
      "page": "/pages/lishan-oolong",
      "clicks": 3,
-     "imp": 147,
-     "pos": 5.74,
-     "share": 0.85
+     "imp": 152,
+     "pos": 5.36,
+     "share": 0.84
     },
     {
      "page": "/zh-hant/pages/lishan-oolong",
@@ -305,6 +306,13 @@
      "share": 0.09
     },
     {
+     "page": "/blog/posts/lishan-tea",
+     "clicks": 0,
+     "imp": 4,
+     "pos": 42.75,
+     "share": 0.02
+    },
+    {
      "page": "/categories/lishan-oolong",
      "clicks": 1,
      "imp": 3,
@@ -312,18 +320,11 @@
      "share": 0.02
     },
     {
-     "page": "/blog/posts/lishan-tea",
-     "clicks": 0,
-     "imp": 3,
-     "pos": 42,
-     "share": 0.02
-    },
-    {
      "page": "/ja/blog/posts/lishan-tea",
      "clicks": 0,
-     "imp": 2,
-     "pos": 1,
-     "share": 0.01
+     "imp": 3,
+     "pos": 2.67,
+     "share": 0.02
     }
    ],
    "flags": [
@@ -334,10 +335,10 @@
    "q": "梨山茶",
    "zh_hant_share": 0.02,
    "baseline": 12.2,
-   "pos": 9.41,
-   "pos_last_week": 9.55,
-   "pos_prev4w": 9.8,
-   "imp": 232,
+   "pos": 9.4,
+   "pos_last_week": 10.07,
+   "pos_prev4w": 9.77,
+   "imp": 237,
    "clicks": 1,
    "clicks_last_week": 1,
    "main_page": "/blog/posts/lishan-tea",
@@ -345,23 +346,23 @@
     {
      "page": "/blog/posts/lishan-tea",
      "clicks": 3,
-     "imp": 566,
-     "pos": 9.75,
-     "share": 0.85
-    },
-    {
-     "page": "/pages/divine-lishan-oolong",
-     "clicks": 0,
-     "imp": 33,
-     "pos": 13.73,
-     "share": 0.05
+     "imp": 638,
+     "pos": 9.7,
+     "share": 0.88
     },
     {
      "page": "/ja/blog/posts/lishan-tea",
      "clicks": 0,
-     "imp": 21,
-     "pos": 9.67,
+     "imp": 24,
+     "pos": 10.21,
      "share": 0.03
+    },
+    {
+     "page": "/pages/divine-lishan-oolong",
+     "clicks": 0,
+     "imp": 17,
+     "pos": 16,
+     "share": 0.02
     },
     {
      "page": "/ja/products/divine-lishan-oolong-tin-can",
@@ -384,12 +385,12 @@
   },
   {
    "q": "東方美人",
-   "zh_hant_share": 0.05,
+   "zh_hant_share": 0.02,
    "baseline": 9.0,
-   "pos": 7.15,
-   "pos_last_week": 5.67,
-   "pos_prev4w": 7.55,
-   "imp": 54,
+   "pos": 6.09,
+   "pos_last_week": 5.69,
+   "pos_prev4w": 7.31,
+   "imp": 56,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -397,36 +398,36 @@
     {
      "page": "/blog/posts/oriental-beauty",
      "clicks": 3,
-     "imp": 283,
-     "pos": 5.65,
-     "share": 0.52
+     "imp": 310,
+     "pos": 5.58,
+     "share": 0.63
     },
     {
      "page": "/categories/oriental-beauty",
      "clicks": 1,
-     "imp": 223,
-     "pos": 10.59,
-     "share": 0.41
-    },
-    {
-     "page": "/zh-hant/categories/oriental-beauty",
-     "clicks": 0,
-     "imp": 20,
-     "pos": 1,
-     "share": 0.04
+     "imp": 155,
+     "pos": 11.06,
+     "share": 0.32
     },
     {
      "page": "/zh-hant/blog/posts/oriental-beauty",
      "clicks": 0,
-     "imp": 9,
-     "pos": 2.67,
+     "imp": 10,
+     "pos": 2.5,
      "share": 0.02
     },
     {
      "page": "/ja/blog/posts/oriental-beauty",
      "clicks": 0,
-     "imp": 7,
-     "pos": 9.14,
+     "imp": 8,
+     "pos": 8.12,
+     "share": 0.02
+    },
+    {
+     "page": "/ko/blog/posts/oriental-beauty",
+     "clicks": 0,
+     "imp": 3,
+     "pos": 5.33,
      "share": 0.01
     }
    ],
@@ -438,48 +439,48 @@
    "q": "東方美人茶",
    "zh_hant_share": 0.02,
    "baseline": 8.9,
-   "pos": 8.19,
-   "pos_last_week": 7.41,
-   "pos_prev4w": 8.93,
-   "imp": 198,
-   "clicks": 5,
+   "pos": 8.12,
+   "pos_last_week": 7.8,
+   "pos_prev4w": 8.96,
+   "imp": 248,
+   "clicks": 4,
    "clicks_last_week": 4,
    "main_page": null,
    "top_pages": [
     {
      "page": "/blog/posts/oriental-beauty",
      "clicks": 8,
-     "imp": 788,
-     "pos": 9.38,
-     "share": 0.91
+     "imp": 858,
+     "pos": 9.28,
+     "share": 0.92
     },
     {
      "page": "/ja/blog/posts/oriental-beauty",
      "clicks": 0,
-     "imp": 37,
-     "pos": 3.38,
+     "imp": 39,
+     "pos": 3.59,
      "share": 0.04
     },
     {
      "page": "/zh-hant/blog/posts/oriental-beauty",
      "clicks": 0,
-     "imp": 18,
-     "pos": 1.61,
+     "imp": 20,
+     "pos": 1.55,
      "share": 0.02
-    },
-    {
-     "page": "/categories/oriental-beauty",
-     "clicks": 0,
-     "imp": 8,
-     "pos": 12.12,
-     "share": 0.01
     },
     {
      "page": "/pages/oriental-beauty",
      "clicks": 0,
-     "imp": 7,
-     "pos": 20.86,
+     "imp": 5,
+     "pos": 23.6,
      "share": 0.01
+    },
+    {
+     "page": "/blog/posts/tea-expired",
+     "clicks": 1,
+     "imp": 3,
+     "pos": 2.33,
+     "share": 0.0
     }
    ],
    "flags": [
@@ -490,10 +491,10 @@
    "q": "東方美人茶是什麼茶",
    "zh_hant_share": 0.04,
    "baseline": 6.8,
-   "pos": 7.64,
-   "pos_last_week": 7.33,
-   "pos_prev4w": 7.78,
-   "imp": 73,
+   "pos": 6.62,
+   "pos_last_week": 7.64,
+   "pos_prev4w": 7.69,
+   "imp": 87,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": "/blog/posts/oriental-beauty",
@@ -501,23 +502,23 @@
     {
      "page": "/blog/posts/oriental-beauty",
      "clicks": 0,
-     "imp": 432,
-     "pos": 7.6,
-     "share": 0.91
-    },
-    {
-     "page": "/pages/oriental-beauty",
-     "clicks": 0,
-     "imp": 20,
-     "pos": 10.2,
-     "share": 0.04
+     "imp": 467,
+     "pos": 7.43,
+     "share": 0.94
     },
     {
      "page": "/zh-hant/blog/posts/oriental-beauty",
      "clicks": 0,
-     "imp": 18,
-     "pos": 1.06,
+     "imp": 19,
+     "pos": 1.05,
      "share": 0.04
+    },
+    {
+     "page": "/pages/oriental-beauty",
+     "clicks": 0,
+     "imp": 9,
+     "pos": 10,
+     "share": 0.02
     },
     {
      "page": "/ja/blog/posts/oriental-beauty",
@@ -525,13 +526,6 @@
      "imp": 3,
      "pos": 8.33,
      "share": 0.01
-    },
-    {
-     "page": "/en/blog/posts/oriental-beauty",
-     "clicks": 0,
-     "imp": 1,
-     "pos": 10,
-     "share": 0.0
     }
    ],
    "flags": []
@@ -540,25 +534,25 @@
    "q": "包種茶",
    "zh_hant_share": 0.03,
    "baseline": 9.7,
-   "pos": 6.07,
-   "pos_last_week": 6.78,
-   "pos_prev4w": 8.04,
-   "imp": 96,
-   "clicks": 2,
+   "pos": 6.24,
+   "pos_last_week": 5.73,
+   "pos_prev4w": 7.92,
+   "imp": 89,
+   "clicks": 3,
    "clicks_last_week": 2,
    "main_page": null,
    "top_pages": [
     {
      "page": "/blog/posts/baojhong-tea",
      "clicks": 7,
-     "imp": 690,
-     "pos": 8.25,
-     "share": 0.9
+     "imp": 654,
+     "pos": 8.07,
+     "share": 0.88
     },
     {
      "page": "/ja/blog/posts/baojhong-tea",
      "clicks": 1,
-     "imp": 44,
+     "imp": 47,
      "pos": 8.43,
      "share": 0.06
     },
@@ -572,8 +566,8 @@
     {
      "page": "/blog/posts/bao-brew",
      "clicks": 0,
-     "imp": 7,
-     "pos": 2.29,
+     "imp": 10,
+     "pos": 2.3,
      "share": 0.01
     },
     {
@@ -592,34 +586,34 @@
    "q": "大禹嶺",
    "zh_hant_share": 0.0,
    "baseline": 9.2,
-   "pos": 10.17,
-   "pos_last_week": 9.41,
-   "pos_prev4w": 8.76,
-   "imp": 72,
+   "pos": 8.14,
+   "pos_last_week": 9.53,
+   "pos_prev4w": 8.8,
+   "imp": 80,
    "clicks": 0,
    "clicks_last_week": 1,
    "main_page": null,
    "top_pages": [
     {
      "page": "/blog/posts/dayuling-oolong-tea",
-     "clicks": 3,
-     "imp": 717,
-     "pos": 9.1,
+     "clicks": 2,
+     "imp": 664,
+     "pos": 8.9,
      "share": 0.83
     },
     {
      "page": "/ja/blog/posts/dayuling-oolong-tea",
      "clicks": 0,
-     "imp": 68,
-     "pos": 8.88,
-     "share": 0.08
+     "imp": 71,
+     "pos": 8.92,
+     "share": 0.09
     },
     {
      "page": "/ko/blog/posts/dayuling-oolong-tea",
      "clicks": 1,
-     "imp": 67,
-     "pos": 8.78,
-     "share": 0.08
+     "imp": 54,
+     "pos": 9.11,
+     "share": 0.07
     },
     {
      "page": "/pages/lishan-dayuling",
@@ -631,8 +625,8 @@
     {
      "page": "/en/blog/posts/dayuling-oolong-tea",
      "clicks": 0,
-     "imp": 3,
-     "pos": 13,
+     "imp": 2,
+     "pos": 6,
      "share": 0.0
     }
    ],
@@ -642,90 +636,92 @@
    "q": "紅玉紅茶",
    "zh_hant_share": 0.01,
    "baseline": 9.8,
-   "pos": 8.1,
-   "pos_last_week": 7.51,
-   "pos_prev4w": 9.43,
-   "imp": 98,
-   "clicks": 2,
+   "pos": 7.15,
+   "pos_last_week": 7.54,
+   "pos_prev4w": 9.56,
+   "imp": 94,
+   "clicks": 1,
    "clicks_last_week": 2,
    "main_page": null,
    "top_pages": [
     {
      "page": "/pages/ruby-black-tea",
      "clicks": 2,
-     "imp": 659,
-     "pos": 10.57,
-     "share": 0.71
+     "imp": 544,
+     "pos": 10.78,
+     "share": 0.65
     },
     {
      "page": "/ja/blog/posts/ruby-black-tea-guide",
      "clicks": 3,
-     "imp": 106,
-     "pos": 7.92,
-     "share": 0.11
+     "imp": 118,
+     "pos": 7.94,
+     "share": 0.14
     },
     {
      "page": "/blog/posts/ruby-black-tea-guide",
      "clicks": 1,
-     "imp": 99,
-     "pos": 7.41,
-     "share": 0.11
-    },
-    {
-     "page": "/blog/posts/ruby-brew",
-     "clicks": 0,
-     "imp": 23,
-     "pos": 10.3,
-     "share": 0.02
+     "imp": 109,
+     "pos": 7.22,
+     "share": 0.13
     },
     {
      "page": "/ja/blog/posts/ruby-brew",
      "clicks": 0,
      "imp": 22,
      "pos": 10.82,
+     "share": 0.03
+    },
+    {
+     "page": "/blog/posts/ruby-brew",
+     "clicks": 0,
+     "imp": 20,
+     "pos": 11.3,
      "share": 0.02
     }
    ],
-   "flags": []
+   "flags": [
+    "improved"
+   ]
   },
   {
    "q": "鐵觀音",
-   "zh_hant_share": 0.5,
+   "zh_hant_share": 0.41,
    "baseline": 8.8,
-   "pos": 5.64,
-   "pos_last_week": 17.75,
-   "pos_prev4w": 8.96,
+   "pos": 7.18,
+   "pos_last_week": 20.57,
+   "pos_prev4w": 9.15,
    "imp": 11,
    "clicks": 0,
-   "clicks_last_week": 1,
+   "clicks_last_week": 0,
    "main_page": null,
    "top_pages": [
     {
-     "page": "/zh-hant/blog/posts/tieguanyin",
-     "clicks": 3,
-     "imp": 311,
-     "pos": 9.46,
+     "page": "/blog/posts/tieguanyin",
+     "clicks": 1,
+     "imp": 252,
+     "pos": 7.71,
      "share": 0.5
     },
     {
-     "page": "/blog/posts/tieguanyin",
-     "clicks": 1,
-     "imp": 251,
-     "pos": 7.67,
-     "share": 0.4
+     "page": "/zh-hant/blog/posts/tieguanyin",
+     "clicks": 2,
+     "imp": 208,
+     "pos": 10.05,
+     "share": 0.41
     },
     {
      "page": "/pages/tie-guan-yin",
      "clicks": 0,
-     "imp": 47,
-     "pos": 12.4,
-     "share": 0.07
+     "imp": 30,
+     "pos": 13.67,
+     "share": 0.06
     },
     {
      "page": "/pages/aged-tie-guan-yin",
      "clicks": 0,
-     "imp": 11,
-     "pos": 9.55,
+     "imp": 10,
+     "pos": 9.8,
      "share": 0.02
     },
     {
@@ -745,10 +741,10 @@
    "q": "冷泡茶",
    "zh_hant_share": 0.0,
    "baseline": 39.0,
-   "pos": 21.61,
-   "pos_last_week": 18.25,
-   "pos_prev4w": 35.46,
-   "imp": 18,
+   "pos": 20.16,
+   "pos_last_week": 19.82,
+   "pos_prev4w": 35.42,
+   "imp": 19,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -756,30 +752,30 @@
     {
      "page": "/pages/cold-brew-tea",
      "clicks": 0,
-     "imp": 30,
-     "pos": 21.03,
-     "share": 0.32
+     "imp": 31,
+     "pos": 20.9,
+     "share": 0.34
     },
     {
      "page": "/blog/posts/cold-brew-tea",
      "clicks": 0,
-     "imp": 22,
-     "pos": 55.91,
-     "share": 0.24
+     "imp": 27,
+     "pos": 50.3,
+     "share": 0.29
     },
     {
      "page": "/en/blog/posts/cold-brew-tea",
      "clicks": 0,
-     "imp": 18,
-     "pos": 37.11,
-     "share": 0.19
+     "imp": 14,
+     "pos": 34.64,
+     "share": 0.15
     },
     {
      "page": "/ko/blog/posts/cold-brew-tea",
      "clicks": 0,
-     "imp": 16,
-     "pos": 75.69,
-     "share": 0.17
+     "imp": 13,
+     "pos": 75.54,
+     "share": 0.14
     },
     {
      "page": "/ja/pages/cold-brew-tea",
@@ -811,10 +807,10 @@
    "q": "紅玉紅茶是什麼",
    "zh_hant_share": 0.0,
    "baseline": null,
-   "pos": 3.6,
+   "pos": 4.25,
    "pos_last_week": 1.17,
-   "pos_prev4w": 1.44,
-   "imp": 5,
+   "pos_prev4w": 1.4,
+   "imp": 4,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -833,10 +829,10 @@
    "q": "台茶18號",
    "zh_hant_share": 0.0,
    "baseline": null,
-   "pos": 8.94,
-   "pos_last_week": 8.71,
-   "pos_prev4w": 10.26,
-   "imp": 19,
+   "pos": 7.72,
+   "pos_last_week": 9.68,
+   "pos_prev4w": 10.05,
+   "imp": 18,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -844,15 +840,15 @@
     {
      "page": "/blog/posts/ruby-black-tea-guide",
      "clicks": 0,
-     "imp": 114,
-     "pos": 9.21,
+     "imp": 118,
+     "pos": 9.17,
      "share": 0.81
     },
     {
      "page": "/pages/ruby-black-tea",
      "clicks": 1,
-     "imp": 24,
-     "pos": 12.38,
+     "imp": 25,
+     "pos": 12.28,
      "share": 0.17
     },
     {
@@ -877,16 +873,18 @@
      "share": 0.01
     }
    ],
-   "flags": []
+   "flags": [
+    "improved"
+   ]
   },
   {
    "q": "冷泡茶比例",
    "zh_hant_share": 0.1,
    "baseline": null,
-   "pos": 7.7,
-   "pos_last_week": 6.32,
-   "pos_prev4w": 5.07,
-   "imp": 33,
+   "pos": 8.18,
+   "pos_last_week": 6.31,
+   "pos_prev4w": 5.36,
+   "imp": 28,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -894,14 +892,14 @@
     {
      "page": "/blog/posts/cold-brew-tea",
      "clicks": 0,
-     "imp": 154,
-     "pos": 6.2,
+     "imp": 152,
+     "pos": 6.46,
      "share": 0.89
     },
     {
      "page": "/zh-hant/blog/posts/cold-brew-tea",
      "clicks": 0,
-     "imp": 18,
+     "imp": 17,
      "pos": 1,
      "share": 0.1
     },
@@ -913,17 +911,15 @@
      "share": 0.01
     }
    ],
-   "flags": [
-    "dropped"
-   ]
+   "flags": []
   },
   {
    "q": "冷泡茶怎麼泡",
    "zh_hant_share": 0.0,
    "baseline": null,
    "pos": 13.5,
-   "pos_last_week": 13.5,
-   "pos_prev4w": 13.9,
+   "pos_last_week": 17.0,
+   "pos_prev4w": 12.78,
    "imp": 2,
    "clicks": 0,
    "clicks_last_week": 0,
@@ -962,43 +958,43 @@
   },
   {
    "q": "金萱烏龍",
-   "zh_hant_share": 0.17,
+   "zh_hant_share": 0.15,
    "baseline": null,
-   "pos": 7.5,
-   "pos_last_week": 9.0,
-   "pos_prev4w": 12.87,
-   "imp": 4,
+   "pos": 3.4,
+   "pos_last_week": 11.0,
+   "pos_prev4w": 11.87,
+   "imp": 5,
    "clicks": 0,
-   "clicks_last_week": 1,
+   "clicks_last_week": 0,
    "main_page": null,
    "top_pages": [
     {
      "page": "/blog/posts/jingsyuan",
      "clicks": 0,
-     "imp": 13,
-     "pos": 13.46,
-     "share": 0.72
+     "imp": 15,
+     "pos": 10.6,
+     "share": 0.75
     },
     {
      "page": "/zh-hant/blog/posts/jingsyuan",
      "clicks": 0,
      "imp": 3,
      "pos": 3,
-     "share": 0.17
+     "share": 0.15
     },
     {
      "page": "/products/alishan-jingsyuan-tin-can",
      "clicks": 1,
      "imp": 1,
      "pos": 1,
-     "share": 0.06
+     "share": 0.05
     },
     {
      "page": "/ja/blog/posts/jingsyuan",
      "clicks": 0,
      "imp": 1,
      "pos": 6,
-     "share": 0.06
+     "share": 0.05
     }
    ],
    "flags": [
@@ -1031,10 +1027,10 @@
    "q": "高山茶",
    "zh_hant_share": 0.0,
    "baseline": null,
-   "pos": 7.73,
-   "pos_last_week": 16.96,
-   "pos_prev4w": 16.75,
-   "imp": 15,
+   "pos": 9.67,
+   "pos_last_week": 13.65,
+   "pos_prev4w": 15.69,
+   "imp": 9,
    "clicks": 1,
    "clicks_last_week": 0,
    "main_page": "/blog/posts/mountaintea-meaning",
@@ -1042,37 +1038,37 @@
     {
      "page": "/blog/posts/tea-plantation",
      "clicks": 0,
-     "imp": 31,
-     "pos": 32.35,
-     "share": 0.23
+     "imp": 26,
+     "pos": 34.85,
+     "share": 0.21
     },
     {
      "page": "/blog/posts/mountaintea-meaning",
      "clicks": 2,
      "imp": 25,
      "pos": 27.76,
-     "share": 0.19
+     "share": 0.2
     },
     {
      "page": "/en/blog/posts/mountaintea-meaning",
      "clicks": 0,
-     "imp": 25,
-     "pos": 10.84,
+     "imp": 24,
+     "pos": 10.25,
      "share": 0.19
     },
     {
      "page": "/pages/alpine-tea",
      "clicks": 0,
-     "imp": 21,
-     "pos": 17.14,
+     "imp": 20,
+     "pos": 17,
      "share": 0.16
     },
     {
      "page": "/ja/blog/posts/mountaintea-meaning",
      "clicks": 1,
      "imp": 18,
-     "pos": 17.22,
-     "share": 0.14
+     "pos": 15.33,
+     "share": 0.15
     }
    ],
    "flags": [
@@ -1083,10 +1079,10 @@
    "q": "高山茶推薦",
    "zh_hant_share": 0.01,
    "baseline": null,
-   "pos": 7.47,
-   "pos_last_week": 8.51,
-   "pos_prev4w": 9.17,
-   "imp": 34,
+   "pos": 7.52,
+   "pos_last_week": 7.72,
+   "pos_prev4w": 8.85,
+   "imp": 31,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -1094,8 +1090,8 @@
     {
      "page": "/pages/alpine-tea",
      "clicks": 0,
-     "imp": 124,
-     "pos": 8.4,
+     "imp": 128,
+     "pos": 8.23,
      "share": 0.95
     },
     {
@@ -1127,18 +1123,16 @@
      "share": 0.01
     }
    ],
-   "flags": [
-    "improved"
-   ]
+   "flags": []
   },
   {
    "q": "冷泡茶推薦",
    "zh_hant_share": 0.03,
    "baseline": null,
-   "pos": 2.0,
-   "pos_last_week": 12.0,
-   "pos_prev4w": 4.94,
-   "imp": 1,
+   "pos": 6.0,
+   "pos_last_week": 10.5,
+   "pos_prev4w": 5.27,
+   "imp": 3,
    "clicks": 0,
    "clicks_last_week": 0,
    "main_page": null,
@@ -1147,7 +1141,7 @@
      "page": "/pages/cold-brew-tea",
      "clicks": 0,
      "imp": 28,
-     "pos": 5.79,
+     "pos": 6.18,
      "share": 0.88
     },
     {
@@ -1172,56 +1166,54 @@
      "share": 0.03
     }
    ],
-   "flags": [
-    "improved"
-   ]
+   "flags": []
   },
   {
    "q": "老茶",
-   "zh_hant_share": 0.09,
+   "zh_hant_share": 0.08,
    "baseline": null,
-   "pos": 5.46,
-   "pos_last_week": 7.39,
+   "pos": 6.03,
+   "pos_last_week": 7.44,
    "pos_prev4w": 7.68,
-   "imp": 65,
+   "imp": 73,
    "clicks": 2,
-   "clicks_last_week": 2,
+   "clicks_last_week": 1,
    "main_page": null,
    "top_pages": [
     {
      "page": "/blog/posts/aged-tea",
      "clicks": 4,
-     "imp": 280,
-     "pos": 8.14,
-     "share": 0.82
+     "imp": 279,
+     "pos": 8.17,
+     "share": 0.81
     },
     {
      "page": "/zh-hant/blog/posts/aged-tea",
      "clicks": 1,
-     "imp": 30,
+     "imp": 29,
      "pos": 1,
-     "share": 0.09
+     "share": 0.08
     },
     {
      "page": "/ja/blog/posts/aged-tea",
      "clicks": 1,
-     "imp": 22,
-     "pos": 8,
-     "share": 0.06
-    },
-    {
-     "page": "/en/blog/posts/aged-tea",
-     "clicks": 0,
-     "imp": 5,
-     "pos": 6.2,
-     "share": 0.01
+     "imp": 26,
+     "pos": 7.38,
+     "share": 0.08
     },
     {
      "page": "/pages/aged-dongding",
      "clicks": 0,
-     "imp": 3,
+     "imp": 7,
      "pos": 1,
-     "share": 0.01
+     "share": 0.02
+    },
+    {
+     "page": "/blog/posts/puer-tea-raw-ripe",
+     "clicks": 0,
+     "imp": 1,
+     "pos": 1,
+     "share": 0.0
     }
    ],
    "flags": [
@@ -1230,458 +1222,458 @@
   }
  ],
  "zh_hant_duplicates": {
-  "clicks_28d": 509,
-  "imp_28d": 31521,
-  "share_of_chinese_clicks": 0.088,
+  "clicks_28d": 529,
+  "imp_28d": 32452,
+  "share_of_chinese_clicks": 0.091,
   "top": [
    {
     "page": "/zh-hant/blog/posts/scenting-tea",
-    "clicks": 30,
-    "imp": 2204,
-    "pos": 2.72
+    "clicks": 33,
+    "imp": 2168,
+    "pos": 2.82
    },
    {
     "page": "/zh-hant/",
-    "clicks": 50,
-    "imp": 1516,
-    "pos": 1.76
+    "clicks": 54,
+    "imp": 1616,
+    "pos": 1.75
    },
    {
     "page": "/zh-hant/blog/posts/puer-brew",
-    "clicks": 6,
-    "imp": 1443,
-    "pos": 1.04
-   },
-   {
-    "page": "/zh-hant/blog/posts/tieguanyin",
-    "clicks": 13,
-    "imp": 1110,
-    "pos": 7.71
-   },
-   {
-    "page": "/zh-hant/blog/posts/boston",
-    "clicks": 14,
-    "imp": 1042,
-    "pos": 6.55
-   },
-   {
-    "page": "/zh-hant/blog/posts/easy-tea-brew",
-    "clicks": 28,
-    "imp": 1024,
-    "pos": 7.39
-   },
-   {
-    "page": "/zh-hant/blog/posts/tea-brewing",
-    "clicks": 8,
-    "imp": 983,
-    "pos": 7.24
+    "clicks": 7,
+    "imp": 1588,
+    "pos": 1.05
    },
    {
     "page": "/zh-hant/blog/posts/kombucha",
-    "clicks": 3,
-    "imp": 965,
-    "pos": 9.53
+    "clicks": 6,
+    "imp": 1226,
+    "pos": 8.88
+   },
+   {
+    "page": "/zh-hant/blog/posts/boston",
+    "clicks": 16,
+    "imp": 1225,
+    "pos": 6.46
+   },
+   {
+    "page": "/zh-hant/blog/posts/white-tea-brew",
+    "clicks": 7,
+    "imp": 1041,
+    "pos": 2.53
+   },
+   {
+    "page": "/zh-hant/blog/posts/easy-tea-brew",
+    "clicks": 27,
+    "imp": 989,
+    "pos": 7.51
    },
    {
     "page": "/zh-hant/blog/posts/puer-tea-benefit",
-    "clicks": 8,
-    "imp": 888,
-    "pos": 1.06
+    "clicks": 9,
+    "imp": 988,
+    "pos": 1.07
    },
    {
     "page": "/zh-hant/blog/posts/jingsyuan",
     "clicks": 4,
-    "imp": 871,
-    "pos": 1.43
+    "imp": 972,
+    "pos": 1.49
+   },
+   {
+    "page": "/zh-hant/blog/posts/tieguanyin",
+    "clicks": 8,
+    "imp": 804,
+    "pos": 7.93
    }
   ]
  },
  "languages": {
   "zh": {
-   "clicks": 5381,
-   "prev_clicks": 6933,
-   "yoy_clicks": 15389,
-   "imp": 330752,
-   "prev_imp": 357807
+   "clicks": 5346,
+   "prev_clicks": 6730,
+   "yoy_clicks": 15211,
+   "imp": 334124,
+   "prev_imp": 348334
   },
   "en": {
-   "clicks": 538,
-   "prev_clicks": 524,
-   "yoy_clicks": 125,
-   "imp": 66710,
-   "prev_imp": 44206
-  },
-  "ja": {
-   "clicks": 1124,
-   "prev_clicks": 780,
-   "yoy_clicks": 244,
-   "imp": 60843,
-   "prev_imp": 41920
+   "clicks": 552,
+   "prev_clicks": 517,
+   "yoy_clicks": 127,
+   "imp": 70295,
+   "prev_imp": 44434
   },
   "zh-hant": {
-   "clicks": 570,
-   "prev_clicks": 549,
-   "yoy_clicks": 90,
-   "imp": 33343,
-   "prev_imp": 41463
+   "clicks": 589,
+   "prev_clicks": 517,
+   "yoy_clicks": 95,
+   "imp": 34290,
+   "prev_imp": 39731
+  },
+  "ja": {
+   "clicks": 1142,
+   "prev_clicks": 780,
+   "yoy_clicks": 248,
+   "imp": 62867,
+   "prev_imp": 42420
   },
   "ko": {
-   "clicks": 365,
-   "prev_clicks": 182,
+   "clicks": 388,
+   "prev_clicks": 186,
    "yoy_clicks": 0,
-   "imp": 27334,
-   "prev_imp": 19752
+   "imp": 27978,
+   "prev_imp": 20428
   },
   "id": {
-   "clicks": 27,
+   "clicks": 35,
    "prev_clicks": 0,
    "yoy_clicks": 5,
-   "imp": 8195,
+   "imp": 9864,
    "prev_imp": 40
   },
   "th": {
-   "clicks": 45,
+   "clicks": 50,
    "prev_clicks": 0,
-   "yoy_clicks": 15,
-   "imp": 5965,
-   "prev_imp": 19
+   "yoy_clicks": 14,
+   "imp": 6885,
+   "prev_imp": 20
   },
   "de": {
-   "clicks": 9,
+   "clicks": 12,
    "prev_clicks": 3,
    "yoy_clicks": 0,
-   "imp": 1269,
-   "prev_imp": 168
+   "imp": 1401,
+   "prev_imp": 181
   },
   "fr": {
-   "clicks": 1,
+   "clicks": 2,
    "prev_clicks": 0,
    "yoy_clicks": 10,
-   "imp": 137,
+   "imp": 162,
    "prev_imp": 1
   }
  },
  "blog_languages": {
   "zh": {
-   "clicks": 2471,
-   "imp": 195796,
-   "pages": 134
+   "clicks": 2441,
+   "imp": 198232,
+   "pages": 135
   },
   "en": {
-   "clicks": 221,
-   "imp": 51546,
-   "pages": 131
+   "clicks": 231,
+   "imp": 53179,
+   "pages": 134
   },
   "ja": {
-   "clicks": 611,
-   "imp": 46077,
+   "clicks": 654,
+   "imp": 48250,
    "pages": 130
   },
   "zh-hant": {
-   "clicks": 265,
-   "imp": 25188,
-   "pages": 128
+   "clicks": 283,
+   "imp": 25917,
+   "pages": 122
   },
   "ko": {
-   "clicks": 236,
-   "imp": 19376,
-   "pages": 131
+   "clicks": 251,
+   "imp": 19619,
+   "pages": 133
   },
   "id": {
-   "clicks": 27,
-   "imp": 7992,
-   "pages": 115
+   "clicks": 34,
+   "imp": 9610,
+   "pages": 120
   },
   "th": {
-   "clicks": 34,
-   "imp": 5575,
-   "pages": 104
+   "clicks": 38,
+   "imp": 6448,
+   "pages": 110
   },
   "de": {
-   "clicks": 3,
-   "imp": 1149,
+   "clicks": 5,
+   "imp": 1269,
    "pages": 10
   },
   "fr": {
    "clicks": 0,
-   "imp": 88,
-   "pages": 2
+   "imp": 109,
+   "pages": 7
   }
  },
  "pages_losing_clicks": [
   {
    "page": "/",
    "lang": "zh",
-   "clicks": 708,
-   "prev_clicks": 1017,
-   "pos": 6.74,
-   "prev_pos": 6.5
+   "clicks": 697,
+   "prev_clicks": 1013,
+   "pos": 6.75,
+   "prev_pos": 6.53
   },
   {
    "page": "/blog/posts/white-tea-benefit",
    "lang": "zh",
-   "clicks": 166,
-   "prev_clicks": 460,
-   "pos": 5.32,
-   "prev_pos": 4.63
+   "clicks": 153,
+   "prev_clicks": 447,
+   "pos": 5.31,
+   "prev_pos": 4.68
   },
   {
    "page": "/blog/posts/tea-expired",
    "lang": "zh",
-   "clicks": 67,
-   "prev_clicks": 174,
-   "pos": 6.41,
-   "prev_pos": 5.4
-  },
-  {
-   "page": "/pages/jsy-loose-tea",
-   "lang": "zh",
-   "clicks": 32,
-   "prev_clicks": 122,
-   "pos": 9.74,
-   "prev_pos": 6.02
+   "clicks": 61,
+   "prev_clicks": 159,
+   "pos": 6.49,
+   "prev_pos": 5.45
   },
   {
    "page": "/blog/posts/tea-type",
    "lang": "zh",
-   "clicks": 106,
-   "prev_clicks": 188,
-   "pos": 5.69,
-   "prev_pos": 5.19
+   "clicks": 100,
+   "prev_clicks": 181,
+   "pos": 5.61,
+   "prev_pos": 5.28
+  },
+  {
+   "page": "/pages/jsy-loose-tea",
+   "lang": "zh",
+   "clicks": 30,
+   "prev_clicks": 109,
+   "pos": 10.07,
+   "prev_pos": 6.22
   },
   {
    "page": "/ja/categories/view-all-products",
    "lang": "ja",
-   "clicks": 27,
-   "prev_clicks": 82,
-   "pos": 5.42,
-   "prev_pos": 3.74
-  },
-  {
-   "page": "/blog/posts/puer-tea-brew",
-   "lang": "zh",
-   "clicks": 117,
-   "prev_clicks": 162,
-   "pos": 3.39,
-   "prev_pos": 3.54
+   "clicks": 20,
+   "prev_clicks": 84,
+   "pos": 5.28,
+   "prev_pos": 4.0
   },
   {
    "page": "/blog/posts/formosana",
    "lang": "zh",
    "clicks": 40,
-   "prev_clicks": 85,
-   "pos": 5.62,
-   "prev_pos": 4.97
-  },
-  {
-   "page": "/blog/posts/tea-cultivar",
-   "lang": "zh",
-   "clicks": 68,
-   "prev_clicks": 112,
-   "pos": 5.99,
-   "prev_pos": 5.28
-  },
-  {
-   "page": "/en/blog/posts/brown-rice-tea",
-   "lang": "en",
-   "clicks": 3,
-   "prev_clicks": 46,
-   "pos": 9.02,
-   "prev_pos": 7.7
+   "prev_clicks": 88,
+   "pos": 5.56,
+   "prev_pos": 5.03
   },
   {
    "page": "/blog/posts/scenting-tea",
    "lang": "zh",
-   "clicks": 171,
-   "prev_clicks": 208,
+   "clicks": 169,
+   "prev_clicks": 215,
    "pos": 3.98,
-   "prev_pos": 3.81
+   "prev_pos": 3.82
   },
   {
-   "page": "/blog/posts/japanese-tea-ceremony",
+   "page": "/blog/posts/tea-cultivar",
    "lang": "zh",
-   "clicks": 12,
-   "prev_clicks": 45,
-   "pos": 7.58,
-   "prev_pos": 6.43
+   "clicks": 69,
+   "prev_clicks": 108,
+   "pos": 6.02,
+   "prev_pos": 5.3
+  },
+  {
+   "page": "/blog/posts/tea-recycle",
+   "lang": "zh",
+   "clicks": 44,
+   "prev_clicks": 82,
+   "pos": 4.81,
+   "prev_pos": 4.13
+  },
+  {
+   "page": "/pages/overseashipping-korea",
+   "lang": "zh",
+   "clicks": 50,
+   "prev_clicks": 84,
+   "pos": 4.85,
+   "prev_pos": 4.02
+  },
+  {
+   "page": "/en/blog/posts/brown-rice-tea",
+   "lang": "en",
+   "clicks": 2,
+   "prev_clicks": 35,
+   "pos": 9.6,
+   "prev_pos": 7.67
   }
  ],
  "striking_distance_queries": [
   {
    "q": "普洱茶",
-   "clicks": 30,
-   "imp": 8000,
-   "pos": 7.39
+   "clicks": 31,
+   "imp": 7999,
+   "pos": 7.37
   },
   {
    "q": "白茶",
    "clicks": 27,
-   "imp": 5240,
-   "pos": 6.61
+   "imp": 5079,
+   "pos": 6.66
   },
   {
    "q": "普洱茶功效",
-   "clicks": 13,
-   "imp": 2743,
-   "pos": 6.49
+   "clicks": 14,
+   "imp": 2943,
+   "pos": 6.56
   },
   {
    "q": "京盛宇 茶包",
-   "clicks": 32,
-   "imp": 2518,
-   "pos": 5.85
-  },
-  {
-   "q": "紅茶",
-   "clicks": 1,
-   "imp": 2513,
-   "pos": 5.76
+   "clicks": 37,
+   "imp": 2557,
+   "pos": 5.6
   },
   {
    "q": "茶包",
-   "clicks": 19,
-   "imp": 2432,
-   "pos": 7.2
-  },
-  {
-   "q": "普洱",
-   "clicks": 11,
-   "imp": 2182,
-   "pos": 7.43
-  },
-  {
-   "q": "金萱",
-   "clicks": 20,
-   "imp": 2162,
-   "pos": 5.37
+   "clicks": 16,
+   "imp": 2324,
+   "pos": 7.4
   },
   {
    "q": "紫砂壺",
    "clicks": 8,
-   "imp": 2136,
-   "pos": 8.03
+   "imp": 2288,
+   "pos": 8.08
+  },
+  {
+   "q": "金萱",
+   "clicks": 21,
+   "imp": 2223,
+   "pos": 5.27
+  },
+  {
+   "q": "普洱",
+   "clicks": 12,
+   "imp": 2201,
+   "pos": 7.34
+  },
+  {
+   "q": "紅茶",
+   "clicks": 1,
+   "imp": 2133,
+   "pos": 5.67
   },
   {
    "q": "茶葉禮盒",
-   "clicks": 59,
-   "imp": 1993,
-   "pos": 7.6
+   "clicks": 63,
+   "imp": 2000,
+   "pos": 7.33
   },
   {
    "q": "白茶是什麼",
-   "clicks": 34,
-   "imp": 1651,
-   "pos": 4.0
+   "clicks": 30,
+   "imp": 1687,
+   "pos": 4.13
   },
   {
    "q": "京盛宇門市",
-   "clicks": 42,
-   "imp": 1629,
-   "pos": 5.62
-  },
-  {
-   "q": "香片",
-   "clicks": 40,
-   "imp": 1561,
-   "pos": 4.4
+   "clicks": 39,
+   "imp": 1630,
+   "pos": 5.53
   },
   {
    "q": "金萱是什麼茶",
    "clicks": 13,
-   "imp": 1475,
-   "pos": 4.29
+   "imp": 1606,
+   "pos": 4.25
+  },
+  {
+   "q": "香片",
+   "clicks": 34,
+   "imp": 1579,
+   "pos": 4.45
   },
   {
    "q": "小綠葉蟬",
-   "clicks": 13,
-   "imp": 1468,
-   "pos": 5.07
+   "clicks": 11,
+   "imp": 1458,
+   "pos": 4.96
   },
   {
    "q": "白茶功效",
-   "clicks": 30,
-   "imp": 1384,
-   "pos": 4.31
+   "clicks": 29,
+   "imp": 1391,
+   "pos": 4.4
   },
   {
    "q": "茶醉",
    "clicks": 3,
-   "imp": 1361,
-   "pos": 6.74
+   "imp": 1375,
+   "pos": 6.72
   },
   {
    "q": "茶葉",
-   "clicks": 7,
-   "imp": 1238,
-   "pos": 11.82
-  },
-  {
-   "q": "不知春茶",
-   "clicks": 4,
-   "imp": 1140,
-   "pos": 4.59
+   "clicks": 13,
+   "imp": 1279,
+   "pos": 11.47
   },
   {
    "q": "黑茶",
    "clicks": 4,
-   "imp": 1139,
-   "pos": 9.54
+   "imp": 1185,
+   "pos": 9.34
+  },
+  {
+   "q": "不知春茶",
+   "clicks": 4,
+   "imp": 1148,
+   "pos": 4.64
   }
  ],
  "ga4_channels_28d": {
   "cur": {
-   "Organic Search": 9925.0,
-   "Paid Social": 8478.0,
-   "Cross-network": 8232.0,
-   "Direct": 7685.0,
-   "Organic Social": 3406.0,
-   "Unassigned": 3009.0,
-   "Paid Search": 2464.0,
-   "Paid Other": 1525.0,
-   "Referral": 930.0,
-   "Email": 757.0,
-   "AI Assistant": 539.0,
+   "Organic Search": 10055.0,
+   "Paid Social": 9126.0,
+   "Direct": 8129.0,
+   "Cross-network": 7890.0,
+   "Organic Social": 3637.0,
+   "Unassigned": 3042.0,
+   "Paid Search": 2595.0,
+   "Paid Other": 1690.0,
+   "Referral": 989.0,
+   "Email": 771.0,
+   "AI Assistant": 548.0,
    "Organic Shopping": 135.0,
-   "Organic Video": 66.0,
+   "Organic Video": 64.0,
+   "Mobile Push Notifications": 10.0,
    "SMS": 8.0,
-   "Paid Shopping": 7.0,
-   "Mobile Push Notifications": 5.0,
+   "Paid Shopping": 6.0,
    "Display": 0.0
   },
   "prev": {
-   "Cross-network": 11583.0,
-   "Organic Search": 10962.0,
-   "Direct": 9160.0,
-   "Organic Social": 7144.0,
-   "Unassigned": 4410.0,
-   "Paid Social": 2218.0,
-   "Paid Search": 1206.0,
-   "Referral": 844.0,
-   "Paid Shopping": 584.0,
-   "AI Assistant": 500.0,
-   "Paid Other": 408.0,
-   "Email": 356.0,
-   "Organic Shopping": 138.0,
-   "Display": 11.0,
-   "Organic Video": 9.0,
+   "Cross-network": 11746.0,
+   "Organic Search": 10766.0,
+   "Direct": 8544.0,
+   "Organic Social": 6948.0,
+   "Unassigned": 4392.0,
+   "Paid Social": 2330.0,
+   "Paid Search": 1231.0,
+   "Referral": 793.0,
+   "Paid Shopping": 498.0,
+   "AI Assistant": 494.0,
+   "Paid Other": 388.0,
+   "Email": 367.0,
+   "Organic Shopping": 145.0,
+   "Organic Video": 12.0,
+   "Display": 7.0,
    "Mobile Push Notifications": 4.0,
    "SMS": 0.0
   }
  },
  "ai_sources_28d": {
   "cur": {
-   "chatgpt.com": 522.0,
-   "gemini.google.com": 15.0,
-   "l.meta.ai": 10.0,
-   "claude.ai": 6.0,
+   "chatgpt.com": 530.0,
+   "gemini.google.com": 18.0,
+   "l.meta.ai": 12.0,
+   "claude.ai": 5.0,
    "perplexity": 2.0,
    "openai": 1.0,
    "perplexity.ai": 0.0
   },
   "prev": {
-   "chatgpt.com": 480.0,
-   "gemini.google.com": 18.0,
-   "claude.ai": 3.0,
+   "chatgpt.com": 476.0,
+   "gemini.google.com": 16.0,
+   "claude.ai": 4.0,
    "perplexity.ai": 3.0,
    "openai": 1.0,
    "l.meta.ai": 0.0,
